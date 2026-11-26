@@ -1,0 +1,59 @@
+site_name: "Network Notes"
+site_description: "Kişisel teknik notlar ve hızlı tekrar kütüphanem"
+site_author: "Zülbiye Nur Göç"
+
+theme:
+  name: material
+  language: tr
+
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+
+  font:
+    text: Inter
+    code: Roboto Mono
+
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+
+
+nav:
+  - Ana Sayfa: index.md
+
+  - Networking:
+      - Network Fundamentals: networking/ag-temelleri.md
+      - Network Devices: networking/ag-cihazlari.md
+      - OSI & TCP/IP: networking/ag-modelleri.md
+      - IP Addressing: networking/ip-adresleri.md
+      - Subnetting & CIDR: networking/subnetting.md
+      - TCP & UDP: networking/tcp-udp.md
+      - Application Protocols: networking/application-protocols.md
+      - DNS: networking/dns.md
+      - Ports & Network Services: networking/ports.md
+      - Routing & NAT: networking/routing-nat.md
+      - Network Security: networking/network-security.md
+      - Proxy & Load Balancer: networking/proxy-load-balancer.md
+      - Docker Networking: networking/docker-networking.md
+      - Kubernetes Networking: networking/kubernetes-networking.md
+
+  - Linux & DevOps: devops/index.md
