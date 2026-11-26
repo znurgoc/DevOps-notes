@@ -1,0 +1,4851 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../network-security/">
+      
+      
+        <link rel="next" href="../docker-networking/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Proxy & Load Balancer - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proxy-load-balancer" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proxy & Load Balancer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Proxy nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-forward-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Forward Proxy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Forward Proxy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reverse-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reverse Proxy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Reverse Proxy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reverse-proxy-kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse Proxy kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-reverse-proxy-araclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın Reverse Proxy araçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-forward-proxy-ve-reverse-proxy-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Forward Proxy ve Reverse Proxy farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nginx-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Nginx nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Nginx nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-uzerinde-kurulum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu üzerinde kurulum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servis-durumunu-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servis durumunu kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmay-test-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmayı test etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmay-yeniden-yukleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmayı yeniden yükleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-dosya-ve-klasorler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli dosya ve klasörler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-django-ve-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Django ve Reverse Proxy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Django ve Reverse Proxy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bilesenlerin-gorevleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bileşenlerin görevleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-nginx-reverse-proxy-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Nginx Reverse Proxy yapılandırması
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Nginx Reverse Proxy yapılandırması">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmann-anlam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmanın anlamı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-proxy-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Proxy Headers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Proxy Headers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x-real-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Real-IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-forwarded-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Forwarded-For
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-forwarded-proto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Forwarded-Proto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-load-balancer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Load Balancer nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Load Balancer nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reverse-proxy-ve-load-balancer-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Reverse Proxy ve Load Balancer farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-load-balancing-algoritmalar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Load Balancing algoritmaları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Load Balancing algoritmaları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#least-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Least Connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Hash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-layer-4-ve-layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Layer 4 ve Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Layer 4 ve Layer 7 Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-nginx-load-balancer-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Nginx Load Balancer yapılandırması
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Nginx Load Balancer yapılandırması">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upstream-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upstream nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#least-connections-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Least Connections örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-round-robin-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Round Robin örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-health-check-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Health Check nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Health Check nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#health-check-endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check Endpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-high-availability-ve-single-point-of-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. High Availability ve Single Point of Failure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. High Availability ve Single Point of Failure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-availability-ha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High Availability (HA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#single-point-of-failure-spof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Point of Failure (SPOF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-vertical-ve-horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Vertical ve Horizontal Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Vertical ve Horizontal Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertical-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizontal Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-sticky-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Sticky Sessions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Sticky Sessions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternatif-yaklasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatif yaklaşım
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-tls-termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. TLS Termination
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. TLS Termination">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avantajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-passthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Passthrough
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-re-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Re-encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-path-based-ve-host-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Path-Based ve Host-Based Routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Path-Based ve Host-Based Routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#path-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path-Based Routing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host-Based Routing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-caching-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Caching nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Caching nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avantajlar_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-rate-limiting-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Rate Limiting nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-aws-load-balancer-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. AWS Load Balancer türleri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. AWS Load Balancer türleri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-load-balancer-alb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Load Balancer (ALB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-load-balancer-nlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Load Balancer (NLB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gateway-load-balancer-gwlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gateway Load Balancer (GWLB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-kubernetes-ve-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Kubernetes ve Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. Kubernetes ve Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#service-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service türleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-onemli-http-hata-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Önemli HTTP hata kodları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Önemli HTTP hata kodları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#502-bad-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        502 Bad Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#503-service-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        503 Service Unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#504-gateway-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        504 Gateway Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-nginx-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Nginx Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Nginx Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-nginx-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Nginx durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-yaplandrmay-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Yapılandırmayı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-backend-portunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Backend portunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-backende-dogrudan-istek-gonder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Backend'e doğrudan istek gönder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-nginx-loglarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Nginx loglarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-backend-loglarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Backend loglarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-ag-yaplandrmasn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Ağ yapılandırmasını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-mini-lab-docker-ile-nginx-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Mini Lab — Docker ile Nginx Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Mini Lab — Docker ile Nginx Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proje-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proje yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-server-a-icerigi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Server A içeriği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-server-b-icerigi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Server B içeriği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-nginx-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Nginx yapılandırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-sistemi-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Sistemi başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-container-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Container durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-istek-gonder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — İstek gönder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-8-bir-backendi-durdur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 8 — Bir backend'i durdur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-9-loglar-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 9 — Logları incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-10-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 10 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Proxy nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-forward-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Forward Proxy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Forward Proxy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-reverse-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reverse Proxy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Reverse Proxy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reverse-proxy-kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse Proxy kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-reverse-proxy-araclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın Reverse Proxy araçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-forward-proxy-ve-reverse-proxy-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Forward Proxy ve Reverse Proxy farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nginx-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Nginx nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Nginx nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-uzerinde-kurulum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu üzerinde kurulum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servis-durumunu-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servis durumunu kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmay-test-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmayı test etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmay-yeniden-yukleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmayı yeniden yükleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-dosya-ve-klasorler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli dosya ve klasörler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-django-ve-reverse-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Django ve Reverse Proxy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Django ve Reverse Proxy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bilesenlerin-gorevleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bileşenlerin görevleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-nginx-reverse-proxy-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Nginx Reverse Proxy yapılandırması
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Nginx Reverse Proxy yapılandırması">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaplandrmann-anlam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yapılandırmanın anlamı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-proxy-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Proxy Headers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Proxy Headers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#x-real-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Real-IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-forwarded-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Forwarded-For
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#x-forwarded-proto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        X-Forwarded-Proto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-load-balancer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Load Balancer nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Load Balancer nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reverse-proxy-ve-load-balancer-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Reverse Proxy ve Load Balancer farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-load-balancing-algoritmalar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Load Balancing algoritmaları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Load Balancing algoritmaları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#least-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Least Connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Hash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-layer-4-ve-layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Layer 4 ve Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Layer 4 ve Layer 7 Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-nginx-load-balancer-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Nginx Load Balancer yapılandırması
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Nginx Load Balancer yapılandırması">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#upstream-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        upstream nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#least-connections-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Least Connections örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weighted-round-robin-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weighted Round Robin örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-health-check-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Health Check nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Health Check nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#health-check-endpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check Endpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Health Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-high-availability-ve-single-point-of-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. High Availability ve Single Point of Failure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. High Availability ve Single Point of Failure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-availability-ha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High Availability (HA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#single-point-of-failure-spof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Point of Failure (SPOF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-vertical-ve-horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Vertical ve Horizontal Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Vertical ve Horizontal Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertical-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Horizontal Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-sticky-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Sticky Sessions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Sticky Sessions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternatif-yaklasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatif yaklaşım
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-tls-termination" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. TLS Termination
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. TLS Termination">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avantajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-passthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Passthrough
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-re-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Re-encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-path-based-ve-host-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Path-Based ve Host-Based Routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Path-Based ve Host-Based Routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#path-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path-Based Routing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#host-based-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host-Based Routing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-caching-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Caching nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Caching nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#avantajlar_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avantajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-rate-limiting-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Rate Limiting nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-aws-load-balancer-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. AWS Load Balancer türleri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. AWS Load Balancer türleri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-load-balancer-alb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Load Balancer (ALB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-load-balancer-nlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Load Balancer (NLB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gateway-load-balancer-gwlb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gateway Load Balancer (GWLB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-kubernetes-ve-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Kubernetes ve Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. Kubernetes ve Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#service-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service türleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-onemli-http-hata-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Önemli HTTP hata kodları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Önemli HTTP hata kodları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#502-bad-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        502 Bad Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#503-service-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        503 Service Unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#504-gateway-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        504 Gateway Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-nginx-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Nginx Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Nginx Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-nginx-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Nginx durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-yaplandrmay-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Yapılandırmayı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-backend-portunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Backend portunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-backende-dogrudan-istek-gonder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Backend'e doğrudan istek gönder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-nginx-loglarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Nginx loglarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-backend-loglarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Backend loglarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-ag-yaplandrmasn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Ağ yapılandırmasını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-mini-lab-docker-ile-nginx-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Mini Lab — Docker ile Nginx Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Mini Lab — Docker ile Nginx Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proje-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proje yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-server-a-icerigi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Server A içeriği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-server-b-icerigi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Server B içeriği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-nginx-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Nginx yapılandırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-sistemi-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Sistemi başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-container-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Container durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-istek-gonder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — İstek gönder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-8-bir-backendi-durdur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 8 — Bir backend'i durdur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-9-loglar-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 9 — Logları incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-10-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 10 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="proxy-load-balancer">Proxy &amp; Load Balancer</h1>
+<h2 id="1-proxy-nedir">1. Proxy nedir?</h2>
+<p>Proxy, istemci ile hedef sunucu
+arasında aracılık yapan sistemdir.</p>
+<p>İstemci ve sunucu arasındaki
+iletişim proxy üzerinden
+gerçekleştirilebilir.</p>
+<div class="highlight"><pre><span></span><code>Client -&gt; Proxy -&gt; Server
+</code></pre></div>
+<p>Proxy kullanım amaçları:</p>
+<ul>
+<li>Güvenlik</li>
+<li>Erişim kontrolü</li>
+<li>Caching</li>
+<li>Trafik yönetimi</li>
+<li>İstek yönlendirme</li>
+<li>IP adreslerini gizleme</li>
+</ul>
+<p>İki önemli proxy türü vardır:</p>
+<ul>
+<li>Forward Proxy</li>
+<li>Reverse Proxy</li>
+</ul>
+<hr />
+<h2 id="2-forward-proxy-nedir">2. Forward Proxy nedir?</h2>
+<p>Forward Proxy, istemciler adına
+hedef sunuculara istek gönderen
+aracı sistemdir.</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+   v
+Forward Proxy
+   |
+   v
+Internet
+</code></pre></div>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir şirketin çalışanlarının
+internet erişimi proxy üzerinden
+gerçekleştiriliyor.</p>
+<p>Şirket, proxy aracılığıyla:</p>
+<ul>
+<li>Belirli sitelere erişimi engelleyebilir.</li>
+<li>İnternet trafiğini kontrol edebilir.</li>
+<li>Erişim kayıtlarını tutabilir.</li>
+<li>İçerikleri cache üzerinde saklayabilir.</li>
+</ul>
+<p>Hedef sunucu, ağ bağlantısının
+kaynağı olarak proxy adresini
+görebilir.</p>
+<p>Ancak bu durum istemcinin tamamen
+anonim olduğunu garanti etmez.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Forward Proxy, istemci adına çalışır.</p>
+</div>
+<hr />
+<h2 id="3-reverse-proxy-nedir">3. Reverse Proxy nedir?</h2>
+<p>Reverse Proxy, sunucuların önünde
+bulunan ve istemcilerden gelen
+istekleri uygun backend sunucusuna
+ileten aracı sistemdir.</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+   v
+Reverse Proxy
+   |
+   v
+Backend Server
+</code></pre></div>
+<p>Kullanıcı doğrudan backend
+sunucusuyla iletişim kurmak yerine
+reverse proxy üzerinden erişebilir.</p>
+<h3 id="reverse-proxy-kullanm-amaclar">Reverse Proxy kullanım amaçları</h3>
+<ul>
+<li>Backend sunucularını doğrudan
+  dış erişime açmamak.</li>
+<li>HTTPS ve TLS yönetimi.</li>
+<li>Load Balancing.</li>
+<li>Caching.</li>
+<li>Rate Limiting.</li>
+<li>URL ve domain bazlı yönlendirme.</li>
+<li>Merkezi trafik yönetimi.</li>
+</ul>
+<h3 id="yaygn-reverse-proxy-araclar">Yaygın Reverse Proxy araçları</h3>
+<ul>
+<li>Nginx</li>
+<li>HAProxy</li>
+<li>Traefik</li>
+<li>Caddy</li>
+<li>Envoy</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">DevOps için önemli</p>
+<p>Reverse Proxy mantığını mutlaka
+uygulamalı olarak öğren.</p>
+</div>
+<hr />
+<h2 id="4-forward-proxy-ve-reverse-proxy-fark">4. Forward Proxy ve Reverse Proxy farkı</h2>
+<table>
+<thead>
+<tr>
+<th>Forward Proxy</th>
+<th>Reverse Proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>İstemci adına çalışır</td>
+<td>Sunucular adına çalışır</td>
+</tr>
+<tr>
+<td>İstemcilerin önündedir</td>
+<td>Sunucuların önündedir</td>
+</tr>
+<tr>
+<td>Dışarıya giden istekleri yönetir</td>
+<td>Gelen istekleri yönetir</td>
+</tr>
+<tr>
+<td>İstemci erişimini kontrol edebilir</td>
+<td>Backend erişimini yönetebilir</td>
+</tr>
+<tr>
+<td>Kurumsal internet erişimi</td>
+<td>Web uygulaması yayınlama</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Ezberleme yöntemi</p>
+<p>Forward Proxy = Client tarafı.</p>
+<p>Reverse Proxy = Server tarafı.</p>
+</div>
+<hr />
+<h2 id="5-nginx-nedir">5. Nginx nedir?</h2>
+<p>Nginx, yüksek performanslı bir
+web server ve reverse proxy
+yazılımıdır.</p>
+<p>Nginx farklı amaçlarla
+kullanılabilir:</p>
+<ul>
+<li>Web Server</li>
+<li>Reverse Proxy</li>
+<li>Load Balancer</li>
+<li>TLS Termination</li>
+<li>Static File Serving</li>
+<li>Caching</li>
+<li>Rate Limiting</li>
+</ul>
+<h3 id="ubuntu-uzerinde-kurulum">Ubuntu üzerinde kurulum</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="servis-durumunu-kontrol-etme">Servis durumunu kontrol etme</h3>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="yaplandrmay-test-etme">Yapılandırmayı test etme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+</code></pre></div>
+<h3 id="yaplandrmay-yeniden-yukleme">Yapılandırmayı yeniden yükleme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="onemli-dosya-ve-klasorler">Önemli dosya ve klasörler</h3>
+<table>
+<thead>
+<tr>
+<th>Dosya / Klasör</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/etc/nginx/nginx.conf</td>
+<td>Ana yapılandırma</td>
+</tr>
+<tr>
+<td>/etc/nginx/conf.d/</td>
+<td>Ek yapılandırmalar</td>
+</tr>
+<tr>
+<td>/etc/nginx/sites-available/</td>
+<td>Site yapılandırmaları</td>
+</tr>
+<tr>
+<td>/etc/nginx/sites-enabled/</td>
+<td>Etkin site yapılandırmaları</td>
+</tr>
+<tr>
+<td>/var/log/nginx/access.log</td>
+<td>Erişim kayıtları</td>
+</tr>
+<tr>
+<td>/var/log/nginx/error.log</td>
+<td>Hata kayıtları</td>
+</tr>
+</tbody>
+</table>
+<p>Dosya yapısı işletim sistemine
+ve kurulum yöntemine göre değişebilir.</p>
+<p>sites-available ve sites-enabled
+özellikle Debian ve Ubuntu
+kurulumlarında yaygındır.</p>
+<hr />
+<h2 id="6-django-ve-reverse-proxy">6. Django ve Reverse Proxy</h2>
+<p>Bir Django uygulamasının
+production ortamında çalıştığını
+düşünelim.</p>
+<p>Uygulama Gunicorn üzerinden
+8000 portunda çalışıyor.</p>
+<div class="highlight"><pre><span></span><code>User
+   |
+   v
+Nginx :443
+   |
+   v
+Gunicorn :8000
+   |
+   v
+Django Application
+   |
+   v
+PostgreSQL :5432
+</code></pre></div>
+<h3 id="bilesenlerin-gorevleri">Bileşenlerin görevleri</h3>
+<table>
+<thead>
+<tr>
+<th>Bileşen</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nginx</td>
+<td>Gelen HTTP/HTTPS isteklerini yönetir</td>
+</tr>
+<tr>
+<td>Gunicorn</td>
+<td>Python WSGI uygulamasını çalıştırır</td>
+</tr>
+<tr>
+<td>Django</td>
+<td>Uygulama mantığını gerçekleştirir</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Verileri saklar</td>
+</tr>
+</tbody>
+</table>
+<p>Kullanıcı doğrudan Gunicorn'un
+8000 portuna erişmek zorunda değildir.</p>
+<p>Nginx, gelen istekleri Gunicorn'a
+iletebilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Production ortamı</p>
+<p>Django runserver geliştirme
+amaçlıdır.</p>
+<p>Production ortamında uygun
+bir WSGI veya ASGI sunucusu
+kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="7-nginx-reverse-proxy-yaplandrmas">7. Nginx Reverse Proxy yapılandırması</h2>
+<p>Örnek Nginx yapılandırması:</p>
+<div class="highlight"><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">example.com</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://127.0.0.1:8000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">Host</span><span class="w"> </span><span class="nv">$host</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Real-IP</span>
+<span class="w">                         </span><span class="nv">$remote_addr</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-For</span>
+<span class="w">                         </span><span class="nv">$proxy_add_x_forwarded_for</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kn">proxy_set_header</span><span class="w"> </span><span class="s">X-Forwarded-Proto</span>
+<span class="w">                         </span><span class="nv">$scheme</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="yaplandrmann-anlam">Yapılandırmanın anlamı</h3>
+<table>
+<thead>
+<tr>
+<th>Direktif</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>listen</td>
+<td>Dinlenecek port</td>
+</tr>
+<tr>
+<td>server_name</td>
+<td>İlgili domain adı</td>
+</tr>
+<tr>
+<td>location</td>
+<td>İstek yoluna göre işlem</td>
+</tr>
+<tr>
+<td>proxy_pass</td>
+<td>İsteğin iletileceği backend</td>
+</tr>
+<tr>
+<td>proxy_set_header</td>
+<td>Backend'e gönderilen header bilgileri</td>
+</tr>
+</tbody>
+</table>
+<p>Kullanıcı example.com adresine
+istek gönderdiğinde Nginx,
+isteği yerel 8000 portundaki
+uygulamaya iletir.</p>
+<p>Bu örnek yalnızca HTTP
+yapılandırmasıdır.</p>
+<p>Production ortamında HTTPS,
+uygulama güvenliği ve gerekli
+domain yapılandırmaları ayrıca
+yapılmalıdır.</p>
+<hr />
+<h2 id="8-proxy-headers">8. Proxy Headers</h2>
+<p>Reverse Proxy kullanıldığında
+backend sunucusu doğrudan
+istemci yerine proxy ile
+iletişim kurabilir.</p>
+<p>Bu nedenle bazı HTTP header
+bilgileri backend'e iletilir.</p>
+<h3 id="x-real-ip">X-Real-IP</h3>
+<p>Proxy'nin gördüğü istemci
+IP adresini iletebilir.</p>
+<h3 id="x-forwarded-for">X-Forwarded-For</h3>
+<p>İstemci ve aradaki proxy
+adresleri hakkında bilgi
+taşıyabilir.</p>
+<h3 id="x-forwarded-proto">X-Forwarded-Proto</h3>
+<p>İsteğin HTTP veya HTTPS
+üzerinden geldiğini belirtmek
+için kullanılabilir.</p>
+<h3 id="host">Host</h3>
+<p>İsteğin hedef host bilgisini
+backend'e iletmek için
+kullanılabilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Forwarded header bilgileri
+istemci tarafından da
+gönderilebilir.</p>
+<p>Backend yalnızca güvenilir
+proxy'lerden gelen ve uygun
+şekilde işlenen header
+bilgilerine güvenmelidir.</p>
+</div>
+<hr />
+<h2 id="9-load-balancer-nedir">9. Load Balancer nedir?</h2>
+<p>Load Balancer (Yük Dengeleyici),
+gelen ağ trafiğini birden fazla
+sunucu veya uygulama instance'ı
+arasında dağıtan sistemdir.</p>
+<div class="highlight"><pre><span></span><code>              Client
+                 |
+                 v
+           Load Balancer
+           /     |     \
+          v      v      v
+       Server1 Server2 Server3
+</code></pre></div>
+<h3 id="kullanm-amaclar">Kullanım amaçları</h3>
+<ul>
+<li>Trafiği dağıtmak.</li>
+<li>Tek sunucunun aşırı yüklenmesini
+  önlemeye yardımcı olmak.</li>
+<li>High Availability sağlamak.</li>
+<li>Ölçeklenebilirliği desteklemek.</li>
+<li>Sağlıksız sunuculara trafik
+  gönderilmesini önlemek.</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir e-ticaret sitesine aynı anda
+binlerce kullanıcı erişiyor.</p>
+<p>Tüm istekleri tek bir sunucunun
+karşılaması performans sorunlarına
+neden olabilir.</p>
+<p>Load Balancer, istekleri uygun
+sunucular arasında dağıtabilir.</p>
+<hr />
+<h2 id="10-reverse-proxy-ve-load-balancer-fark">10. Reverse Proxy ve Load Balancer farkı</h2>
+<table>
+<thead>
+<tr>
+<th>Reverse Proxy</th>
+<th>Load Balancer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gelen istekleri backend'e iletir</td>
+<td>Trafiği birden fazla hedefe dağıtır</td>
+</tr>
+<tr>
+<td>Tek backend ile çalışabilir</td>
+<td>Genellikle birden fazla hedef vardır</td>
+</tr>
+<tr>
+<td>TLS yönetimi yapabilir</td>
+<td>Yük dağıtımı yapar</td>
+</tr>
+<tr>
+<td>URL bazlı yönlendirme yapabilir</td>
+<td>Sağlıklı hedefleri seçebilir</td>
+</tr>
+</tbody>
+</table>
+<p>Bu iki kavram birbirini dışlamaz.</p>
+<p>Nginx aynı anda hem Reverse Proxy
+hem de Load Balancer olarak
+kullanılabilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>Her reverse proxy'nin yük
+dengelemesi yapması gerekmez.</p>
+<p>Bir Layer 7 load balancer
+reverse proxy olarak da
+çalışabilir.</p>
+</div>
+<hr />
+<h2 id="11-load-balancing-algoritmalar">11. Load Balancing algoritmaları</h2>
+<h3 id="round-robin">Round Robin</h3>
+<p>İstekler sırayla sunuculara
+dağıtılır.</p>
+<div class="highlight"><pre><span></span><code>Request 1 -&gt; Server A
+Request 2 -&gt; Server B
+Request 3 -&gt; Server C
+Request 4 -&gt; Server A
+</code></pre></div>
+<p>Basit ve yaygın bir yöntemdir.</p>
+<h3 id="weighted-round-robin">Weighted Round Robin</h3>
+<p>Sunuculara farklı ağırlıklar
+verilir.</p>
+<div class="highlight"><pre><span></span><code>Server A: Weight 3
+Server B: Weight 1
+</code></pre></div>
+<p>Server A, Server B'ye göre
+daha fazla istek alabilir.</p>
+<p>Farklı kapasitelere sahip
+sunucularda kullanılabilir.</p>
+<h3 id="least-connections">Least Connections</h3>
+<p>Aktif bağlantı sayısı daha az
+olan uygun sunucu tercih edilir.</p>
+<p>Uzun süreli bağlantıların
+bulunduğu sistemlerde
+faydalı olabilir.</p>
+<h3 id="ip-hash">IP Hash</h3>
+<p>İstemci IP adresine dayalı
+bir seçim mekanizmasıdır.</p>
+<p>Aynı istemcinin aynı backend'e
+yönlendirilmesine yardımcı olabilir.</p>
+<p>Backend değişiklikleri ve NAT
+gibi durumlar sonucu etkileyebilir.</p>
+<table>
+<thead>
+<tr>
+<th>Algoritma</th>
+<th>Çalışma mantığı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round Robin</td>
+<td>Sırayla dağıtır</td>
+</tr>
+<tr>
+<td>Weighted Round Robin</td>
+<td>Ağırlığa göre dağıtır</td>
+</tr>
+<tr>
+<td>Least Connections</td>
+<td>Daha az aktif bağlantısı olanı seçer</td>
+</tr>
+<tr>
+<td>IP Hash</td>
+<td>IP bilgisine göre seçim yapar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-layer-4-ve-layer-7-load-balancer">12. Layer 4 ve Layer 7 Load Balancer</h2>
+<h3 id="layer-4-load-balancer">Layer 4 Load Balancer</h3>
+<p>Transport Layer seviyesinde
+çalışır.</p>
+<p>TCP ve UDP trafiğini IP,
+port ve bağlantı bilgilerine
+göre yönlendirebilir.</p>
+<p>HTTP içeriğini incelemesi
+gerekmez.</p>
+<h3 id="layer-7-load-balancer">Layer 7 Load Balancer</h3>
+<p>Application Layer seviyesinde
+çalışır.</p>
+<p>HTTP isteklerini anlayabilir.</p>
+<p>Şu bilgilere göre yönlendirme
+yapabilir:</p>
+<ul>
+<li>URL path</li>
+<li>Domain / Host</li>
+<li>HTTP headers</li>
+<li>Cookies</li>
+</ul>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<div class="highlight"><pre><span></span><code>example.com/api/
+        |
+        v
+Backend API
+
+example.com/images/
+        |
+        v
+Image Service
+</code></pre></div>
+<p>Layer 7 Load Balancer,
+isteğin URL yoluna göre farklı
+servislere yönlendirme yapabilir.</p>
+<table>
+<thead>
+<tr>
+<th>Layer 4</th>
+<th>Layer 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport Layer</td>
+<td>Application Layer</td>
+</tr>
+<tr>
+<td>TCP / UDP</td>
+<td>HTTP / HTTPS gibi protokoller</td>
+</tr>
+<tr>
+<td>IP ve port bazlı</td>
+<td>İçerik ve URL bazlı</td>
+</tr>
+<tr>
+<td>HTTP içeriğini bilmesi gerekmez</td>
+<td>HTTP bilgilerini değerlendirebilir</td>
+</tr>
+<tr>
+<td>AWS NLB</td>
+<td>AWS ALB</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-nginx-load-balancer-yaplandrmas">13. Nginx Load Balancer yapılandırması</h2>
+<div class="highlight"><pre><span></span><code><span class="k">upstream</span><span class="w"> </span><span class="s">backend_servers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.11</span><span class="p">:</span><span class="mi">8000</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.12</span><span class="p">:</span><span class="mi">8000</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.13</span><span class="p">:</span><span class="mi">8000</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://backend_servers</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="upstream-nedir">upstream nedir?</h3>
+<p>Nginx içerisinde backend
+sunucularından oluşan bir
+grubu tanımlamak için
+kullanılabilir.</p>
+<p>Varsayılan olarak Round Robin
+yük dağıtımı kullanılır.</p>
+<h3 id="least-connections-ornegi">Least Connections örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="k">upstream</span><span class="w"> </span><span class="s">backend_servers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">least_conn</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.11</span><span class="p">:</span><span class="mi">8000</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.12</span><span class="p">:</span><span class="mi">8000</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="weighted-round-robin-ornegi">Weighted Round Robin örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="k">upstream</span><span class="w"> </span><span class="s">backend_servers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.11</span><span class="p">:</span><span class="mi">8000</span><span class="w"> </span><span class="s">weight=3</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="n">10.0.0.12</span><span class="p">:</span><span class="mi">8000</span><span class="w"> </span><span class="s">weight=1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Bu örnekte ilk sunucuya daha
+yüksek trafik ağırlığı verilmiştir.</p>
+<hr />
+<h2 id="14-health-check-nedir">14. Health Check nedir?</h2>
+<p>Health Check, bir servisin
+trafik almaya uygun durumda
+olup olmadığını kontrol etmek
+için yapılan testtir.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<div class="highlight"><pre><span></span><code>Server A -&gt; Healthy
+Server B -&gt; Unhealthy
+Server C -&gt; Healthy
+</code></pre></div>
+<p>Load Balancer, uygun sağlık
+kontrolü mekanizmasıyla Server B'yi
+trafik dağıtımından çıkarabilir.</p>
+<h3 id="health-check-endpoint">Health Check Endpoint</h3>
+<p>Bir uygulama sağlık durumunu
+göstermek için özel bir HTTP
+endpoint sağlayabilir.</p>
+<div class="highlight"><pre><span></span><code>GET /health
+</code></pre></div>
+<p>Örnek cevap:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"healthy"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>HTTP Status Code:</p>
+<div class="highlight"><pre><span></span><code>200 OK
+</code></pre></div>
+<h3 id="active-health-check">Active Health Check</h3>
+<p>Load Balancer belirli aralıklarla
+backend sunucularına test
+istekleri gönderir.</p>
+<h3 id="passive-health-check">Passive Health Check</h3>
+<p>Gerçek trafik sırasında oluşan
+bağlantı hataları ve başarısız
+istekler değerlendirilir.</p>
+<p>Nginx Open Source temel olarak
+passive health check mekanizmaları
+sağlar.</p>
+<p>Nginx Plus ve diğer bazı load
+balancer çözümleri active health
+check özellikleri de sunar.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>Kubernetes Readiness Probe,
+uygulamanın trafik almaya
+hazır olup olmadığını
+değerlendirmek için kullanılır.</p>
+</div>
+<hr />
+<h2 id="15-high-availability-ve-single-point-of-failure">15. High Availability ve Single Point of Failure</h2>
+<h3 id="high-availability-ha">High Availability (HA)</h3>
+<p>Bir sistemin bileşen arızalarına
+rağmen hizmet vermeye devam
+edebilmesini hedefleyen
+mimari yaklaşımdır.</p>
+<h3 id="single-point-of-failure-spof">Single Point of Failure (SPOF)</h3>
+<p>Arızalandığında tüm sistemin
+çalışmasını durdurabilecek
+tek bir bileşendir.</p>
+<h3 id="ornek">Örnek</h3>
+<div class="highlight"><pre><span></span><code>Client -&gt; Single Server
+</code></pre></div>
+<p>Sunucu arızalanırsa uygulama
+erişilemez hale gelebilir.</p>
+<p>Alternatif:</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+Load Balancer
+   |
+   +-- Server A
+   +-- Server B
+   +-- Server C
+</code></pre></div>
+<p>Bir backend sunucusu arızalansa
+bile diğer sağlıklı sunucular
+hizmet vermeye devam edebilir.</p>
+<p>Ancak tek bir Load Balancer da
+Single Point of Failure olabilir.</p>
+<p>Load Balancer katmanının da
+yüksek erişilebilirliği
+sağlanmalıdır.</p>
+<hr />
+<h2 id="16-vertical-ve-horizontal-scaling">16. Vertical ve Horizontal Scaling</h2>
+<h3 id="vertical-scaling">Vertical Scaling</h3>
+<p>Mevcut sunucunun kaynaklarının
+artırılmasıdır.</p>
+<div class="highlight"><pre><span></span><code>2 CPU / 4 GB RAM
+        |
+        v
+8 CPU / 16 GB RAM
+</code></pre></div>
+<p>Scale Up olarak da adlandırılır.</p>
+<h3 id="horizontal-scaling">Horizontal Scaling</h3>
+<p>Sisteme yeni sunucular veya
+uygulama instance'ları eklenmesidir.</p>
+<div class="highlight"><pre><span></span><code>1 Server -&gt; 3 Servers
+</code></pre></div>
+<p>Scale Out olarak da adlandırılır.</p>
+<table>
+<thead>
+<tr>
+<th>Vertical Scaling</th>
+<th>Horizontal Scaling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunucu güçlendirilir</td>
+<td>Sunucu sayısı artırılır</td>
+</tr>
+<tr>
+<td>Scale Up</td>
+<td>Scale Out</td>
+</tr>
+<tr>
+<td>Donanım sınırları bulunur</td>
+<td>Dağıtık mimari gerektirebilir</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>Docker, Kubernetes, Auto Scaling
+ve Load Balancer sistemleri
+horizontal scaling yaklaşımında
+önemli rol oynar.</p>
+</div>
+<hr />
+<h2 id="17-sticky-sessions">17. Sticky Sessions</h2>
+<p>Sticky Session, bir istemcinin
+isteklerinin mümkün olduğunca
+aynı backend sunucusuna
+yönlendirilmesidir.</p>
+<p>Session Affinity olarak da
+adlandırılır.</p>
+<h3 id="neden-kullanlr">Neden kullanılır?</h3>
+<p>Bir uygulama kullanıcı oturumunu
+yalnızca kendi sunucusunun
+belleğinde saklıyor olabilir.</p>
+<p>Kullanıcının başka bir sunucuya
+yönlendirilmesi durumunda oturum
+bilgisi kaybolabilir.</p>
+<h3 id="alternatif-yaklasm">Alternatif yaklaşım</h3>
+<p>Session bilgilerinin ortak
+bir veri deposunda saklanması.</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>Server A ----\
+Server B ----- Redis
+Server C ----/
+</code></pre></div>
+<p>Bu sayede farklı backend
+sunucuları ortak oturum
+bilgilerine erişebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps yaklaşımı</p>
+<p>Uygulamanın stateless olması
+veya oturum bilgilerinin ortak
+bir depoda tutulması horizontal
+scaling işlemini kolaylaştırabilir.</p>
+</div>
+<hr />
+<h2 id="18-tls-termination">18. TLS Termination</h2>
+<p>TLS Termination, istemciden
+gelen TLS bağlantısının proxy
+veya load balancer üzerinde
+sonlandırılmasıdır.</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+   | HTTPS
+   v
+Load Balancer
+   |
+   | HTTP veya HTTPS
+   v
+Backend Server
+</code></pre></div>
+<h3 id="avantajlar">Avantajları</h3>
+<ul>
+<li>Sertifika yönetimini merkezileştirir.</li>
+<li>Backend sunucularının TLS
+  işlem yükünü azaltabilir.</li>
+<li>HTTP içeriğine göre yönlendirme
+  yapılmasını kolaylaştırabilir.</li>
+</ul>
+<h3 id="tls-passthrough">TLS Passthrough</h3>
+<p>Şifreli trafik TLS bağlantısı
+sonlandırılmadan backend'e
+iletilir.</p>
+<h3 id="tls-re-encryption">TLS Re-encryption</h3>
+<p>İstemcinin TLS bağlantısı proxy
+üzerinde sonlandırılır.</p>
+<p>Proxy ile backend arasında yeni
+bir TLS bağlantısı oluşturulur.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Proxy ile backend arasındaki
+trafik HTTP ise bu bölümde
+TLS şifrelemesi bulunmaz.</p>
+<p>Güvenlik gereksinimlerine göre
+backend bağlantıları da TLS
+ile korunmalıdır.</p>
+</div>
+<hr />
+<h2 id="19-path-based-ve-host-based-routing">19. Path-Based ve Host-Based Routing</h2>
+<h3 id="path-based-routing">Path-Based Routing</h3>
+<p>URL yoluna göre farklı
+servislere yönlendirme yapılır.</p>
+<div class="highlight"><pre><span></span><code>example.com/api/   -&gt; API Service
+example.com/blog/  -&gt; Blog Service
+example.com/media/ -&gt; Media Service
+</code></pre></div>
+<p>Nginx örneği:</p>
+<div class="highlight"><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/api/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://api:8000</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/blog/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://blog:8000</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Bu örnekte ilgili servis
+isimlerinin DNS üzerinden
+çözümlenebilmesi gerekir.</p>
+<h3 id="host-based-routing">Host-Based Routing</h3>
+<p>Domain veya subdomain bilgisine
+göre yönlendirme yapılır.</p>
+<div class="highlight"><pre><span></span><code>api.example.com  -&gt; API Server
+blog.example.com -&gt; Blog Server
+</code></pre></div>
+<p>Bu yöntem mikroservis
+mimarilerinde yaygın olarak
+kullanılabilir.</p>
+<hr />
+<h2 id="20-caching-nedir">20. Caching nedir?</h2>
+<p>Caching, sık kullanılan
+verilerin geçici olarak
+saklanmasıdır.</p>
+<p>Reverse Proxy bazı cevapları
+cache üzerinde saklayarak
+backend'e gönderilen istek
+sayısını azaltabilir.</p>
+<h3 id="avantajlar_1">Avantajları</h3>
+<ul>
+<li>Daha hızlı cevap süresi.</li>
+<li>Backend yükünün azalması.</li>
+<li>Ağ trafiğinin azalması.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Kullanıcıya özel veya hassas
+veriler yanlış yapılandırılmış
+ortak cache üzerinde
+saklanmamalıdır.</p>
+</div>
+<hr />
+<h2 id="21-rate-limiting-nedir">21. Rate Limiting nedir?</h2>
+<p>Rate Limiting, belirli bir
+süre içerisinde kabul edilen
+istek sayısını sınırlandırır.</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>Maximum: 10 requests/second
+</code></pre></div>
+<p>Kullanım amaçları:</p>
+<ul>
+<li>API kaynaklarını korumak.</li>
+<li>Aşırı istekleri sınırlandırmak.</li>
+<li>Brute force riskini azaltmak.</li>
+<li>Hizmetin erişilebilirliğini
+  korumaya yardımcı olmak.</li>
+</ul>
+<p>HTTP 429 Too Many Requests,
+istek sınırının aşıldığını
+belirtmek için kullanılabilir.</p>
+<p>Rate Limiting tek başına
+eksiksiz DDoS koruması değildir.</p>
+<hr />
+<h2 id="22-aws-load-balancer-turleri">22. AWS Load Balancer türleri</h2>
+<p>AWS Elastic Load Balancing
+farklı yük dengeleme
+seçenekleri sunar.</p>
+<h3 id="application-load-balancer-alb">Application Load Balancer (ALB)</h3>
+<ul>
+<li>Layer 7 seviyesinde çalışır.</li>
+<li>HTTP ve HTTPS trafiğini yönetir.</li>
+<li>Path-based routing destekler.</li>
+<li>Host-based routing destekler.</li>
+<li>Web uygulamalarında yaygındır.</li>
+</ul>
+<h3 id="network-load-balancer-nlb">Network Load Balancer (NLB)</h3>
+<ul>
+<li>Layer 4 seviyesinde çalışır.</li>
+<li>TCP, UDP ve TLS listener
+  seçenekleri bulunur.</li>
+<li>Ağ bağlantıları seviyesinde
+  trafik dağıtımı yapar.</li>
+</ul>
+<h3 id="gateway-load-balancer-gwlb">Gateway Load Balancer (GWLB)</h3>
+<p>Firewall gibi sanal ağ güvenliği
+bileşenlerinin ölçeklenebilir
+şekilde kullanılmasına yardımcı olur.</p>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALB</td>
+<td>Web uygulamaları ve HTTP API</td>
+</tr>
+<tr>
+<td>NLB</td>
+<td>Transport seviyesinde trafik</td>
+</tr>
+<tr>
+<td>GWLB</td>
+<td>Ağ güvenliği bileşenleri</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Başlangıç seviyesinde ALB
+ve NLB farkını öğrenmek
+yeterlidir.</p>
+<p>AWS kaynakları ücret
+oluşturabilir.</p>
+</div>
+<hr />
+<h2 id="23-kubernetes-ve-load-balancing">23. Kubernetes ve Load Balancing</h2>
+<p>Kubernetes içerisinde Service,
+uygun Pod'lara ağ erişimi
+sağlayan bir mekanizmadır.</p>
+<h3 id="service-turleri">Service türleri</h3>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClusterIP</td>
+<td>Cluster içi erişim</td>
+</tr>
+<tr>
+<td>NodePort</td>
+<td>Node portu üzerinden erişim</td>
+</tr>
+<tr>
+<td>LoadBalancer</td>
+<td>Harici load balancer entegrasyonu</td>
+</tr>
+</tbody>
+</table>
+<p>LoadBalancer türünün harici
+yük dengeleyici oluşturabilmesi
+için uygun altyapı desteği gerekir.</p>
+<h3 id="ingress">Ingress</h3>
+<p>HTTP ve HTTPS trafiğinin
+Kubernetes Service'lerine
+yönlendirilmesi için kurallar
+tanımlamayı sağlar.</p>
+<p>Ingress kurallarının uygulanması
+için bir Ingress Controller
+gereklidir.</p>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+   v
+Ingress Controller
+   |
+   +-- API Service
+   |       |
+   |       +-- API Pods
+   |
+   +-- Web Service
+           |
+           +-- Web Pods
+</code></pre></div>
+<p>Gateway API de Kubernetes
+trafik yönetiminde kullanılan
+daha gelişmiş bir yaklaşımdır.</p>
+<hr />
+<h2 id="24-onemli-http-hata-kodlar">24. Önemli HTTP hata kodları</h2>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Moved Permanently</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error</td>
+</tr>
+<tr>
+<td>502</td>
+<td>Bad Gateway</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Service Unavailable</td>
+</tr>
+<tr>
+<td>504</td>
+<td>Gateway Timeout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="502-bad-gateway">502 Bad Gateway</h3>
+<p>Proxy, upstream sunucusundan
+geçerli bir cevap alamadığında
+oluşabilir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Backend servisi çalışmıyor.</li>
+<li>Yanlış upstream portu.</li>
+<li>Bağlantı reddediliyor.</li>
+<li>Backend bağlantıyı kapatıyor.</li>
+<li>Geçersiz upstream cevabı.</li>
+</ul>
+<h3 id="503-service-unavailable">503 Service Unavailable</h3>
+<p>Servisin geçici olarak istek
+karşılayamadığını belirtir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Bakım çalışması.</li>
+<li>Aşırı yük.</li>
+<li>Sağlıklı hedef bulunmaması.</li>
+</ul>
+<h3 id="504-gateway-timeout">504 Gateway Timeout</h3>
+<p>Proxy veya gateway, upstream
+sunucusundan zamanında cevap
+alamadığında oluşabilir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Backend çok yavaş.</li>
+<li>Ağ bağlantısı problemi.</li>
+<li>Veritabanı sorguları yavaş.</li>
+<li>Timeout yapılandırması.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>502: Geçerli upstream cevabı
+alınamadı.</p>
+<p>503: Servis şu anda
+kullanılabilir değil.</p>
+<p>504: Upstream zamanında
+cevap vermedi.</p>
+</div>
+<hr />
+<h2 id="25-nginx-troubleshooting">25. Nginx Troubleshooting</h2>
+<h3 id="senaryo">Senaryo</h3>
+<p>Kullanıcı web sitesine erişiyor
+ancak 502 Bad Gateway hatası
+alıyor.</p>
+<h3 id="adm-1-nginx-durumunu-kontrol-et">Adım 1 — Nginx durumunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="adm-2-yaplandrmay-test-et">Adım 2 — Yapılandırmayı test et</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+</code></pre></div>
+<h3 id="adm-3-backend-portunu-kontrol-et">Adım 3 — Backend portunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp
+</code></pre></div>
+<h3 id="adm-4-backende-dogrudan-istek-gonder">Adım 4 — Backend'e doğrudan istek gönder</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:8000
+</code></pre></div>
+<h3 id="adm-5-nginx-loglarn-incele">Adım 5 — Nginx loglarını incele</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>/var/log/nginx/error.log
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>/var/log/nginx/access.log
+</code></pre></div>
+<h3 id="adm-6-backend-loglarn-incele">Adım 6 — Backend loglarını incele</h3>
+<p>Gunicorn bir systemd servisi
+olarak yapılandırılmışsa:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>gunicorn<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span>
+</code></pre></div>
+<p>Docker kullanılıyorsa:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">50</span><span class="w"> </span>backend
+</code></pre></div>
+<h3 id="adm-7-ag-yaplandrmasn-incele">Adım 7 — Ağ yapılandırmasını incele</h3>
+<ul>
+<li>Backend IP adresi doğru mu?</li>
+<li>Backend portu doğru mu?</li>
+<li>DNS çözümlemesi çalışıyor mu?</li>
+<li>Firewall bağlantıya izin veriyor mu?</li>
+<li>Container'lar aynı ağda mı?</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">DevOps yaklaşımı</p>
+<p>Hatayı çözmek için önce
+isteğin hangi bileşende
+başarısız olduğunu belirle.</p>
+</div>
+<hr />
+<h2 id="26-mini-lab-docker-ile-nginx-load-balancer">26. Mini Lab — Docker ile Nginx Load Balancer</h2>
+<h3 id="amac">Amaç</h3>
+<p>İki farklı backend container'ı
+oluşturmak ve Nginx ile
+istekleri bu container'lar
+arasında dağıtmak.</p>
+<p>Docker Desktop çalışıyor
+olmalıdır.</p>
+<h3 id="proje-yaps">Proje yapısı</h3>
+<div class="highlight"><pre><span></span><code>proxy-lab/
+    compose.yaml
+    nginx.conf
+    server-a/
+        index.html
+    server-b/
+        index.html
+</code></pre></div>
+<h3 id="adm-1-server-a-icerigi">Adım 1 — Server A içeriği</h3>
+<p>server-a/index.html:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Response from Server A<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="adm-2-server-b-icerigi">Adım 2 — Server B içeriği</h3>
+<p>server-b/index.html:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Response from Server B<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+</code></pre></div>
+<h3 id="adm-3-nginx-yaplandrmas">Adım 3 — Nginx yapılandırması</h3>
+<p>nginx.conf:</p>
+<div class="highlight"><pre><span></span><code><span class="k">events</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="k">http</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">upstream</span><span class="w"> </span><span class="s">backend_servers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">server</span><span class="w"> </span><span class="n">server-a</span><span class="p">:</span><span class="mi">80</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">server</span><span class="w"> </span><span class="n">server-b</span><span class="p">:</span><span class="mi">80</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kn">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kn">proxy_pass</span><span class="w"> </span><span class="s">http://backend_servers</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="adm-4-docker-compose">Adım 4 — Docker Compose</h3>
+<p>compose.yaml:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">server-a</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./server-a/index.html:/usr/share/nginx/html/index.html:ro</span>
+
+<span class="w">  </span><span class="nt">server-b</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./server-b/index.html:/usr/share/nginx/html/index.html:ro</span>
+
+<span class="w">  </span><span class="nt">load-balancer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:80"</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./nginx.conf:/etc/nginx/nginx.conf:ro</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">server-a</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">server-b</span>
+</code></pre></div>
+<p>Backend container'larının
+portları host üzerinde
+yayınlanmamıştır.</p>
+<p>Yalnızca Load Balancer
+host üzerinden erişilebilir.</p>
+<h3 id="adm-5-sistemi-baslat">Adım 5 — Sistemi başlat</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<h3 id="adm-6-container-durumunu-kontrol-et">Adım 6 — Container durumunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div>
+<h3 id="adm-7-istek-gonder">Adım 7 — İstek gönder</h3>
+<p>Windows PowerShell:</p>
+<div class="highlight"><pre><span></span><code><span class="n">1</span><span class="p">..</span><span class="n">6</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+    <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8080</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Linux:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..6<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>curl<span class="w"> </span>-s<span class="w"> </span>http://localhost:8080
+<span class="k">done</span>
+</code></pre></div>
+<p>Beklenen örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>&lt;h1&gt;Response from Server A&lt;/h1&gt;
+&lt;h1&gt;Response from Server B&lt;/h1&gt;
+&lt;h1&gt;Response from Server A&lt;/h1&gt;
+&lt;h1&gt;Response from Server B&lt;/h1&gt;
+</code></pre></div>
+<p>İsteklerin tam sırası başlangıç
+durumu ve worker yapılandırması
+gibi etkenlere göre değişebilir.</p>
+<h3 id="adm-8-bir-backendi-durdur">Adım 8 — Bir backend'i durdur</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>server-a
+</code></pre></div>
+<p>Tekrar istek gönder.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8080
+</code></pre></div>
+<p>Nginx, passive health check ve
+upstream hata yönetimi sayesinde
+uygun koşullarda diğer backend'e
+istek gönderebilir.</p>
+<h3 id="adm-9-loglar-incele">Adım 9 — Logları incele</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>load-balancer
+</code></pre></div>
+<h3 id="adm-10-laboratuvar-temizle">Adım 10 — Laboratuvarı temizle</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Lab kazanımları</p>
+<p>Docker Compose.</p>
+<p>Reverse Proxy.</p>
+<p>Nginx yapılandırması.</p>
+<p>Round Robin Load Balancing.</p>
+<p>Container DNS.</p>
+<p>Network Isolation.</p>
+<p>Backend arızası testi.</p>
+<p>Log analizi.</p>
+</div>
+<hr />
+<h2 id="27-sozlu-mulakat-sorular">27. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Proxy nedir?</summary>
+<p>İstemci ve hedef sunucu
+arasında aracılık yapan
+sistemdir.</p>
+</details>
+<details class="question">
+<summary>Forward Proxy nedir?</summary>
+<p>İstemciler adına hedef
+sunuculara istek gönderen
+aracı sistemdir.</p>
+</details>
+<details class="question">
+<summary>Reverse Proxy nedir?</summary>
+<p>Sunucuların önünde bulunan
+ve gelen istekleri uygun
+backend'e ileten sistemdir.</p>
+</details>
+<details class="question">
+<summary>Nginx nedir?</summary>
+<p>Web server, reverse proxy
+ve load balancer olarak
+kullanılabilen yazılımdır.</p>
+</details>
+<details class="question">
+<summary>Load Balancer nedir?</summary>
+<p>Gelen trafiği birden fazla
+uygun sunucu veya uygulama
+instance'ı arasında dağıtır.</p>
+</details>
+<details class="question">
+<summary>Round Robin nedir?</summary>
+<p>İsteklerin sunuculara
+sırayla dağıtılmasıdır.</p>
+</details>
+<details class="question">
+<summary>Least Connections nedir?</summary>
+<p>Aktif bağlantı sayısı daha
+az olan uygun sunucunun
+tercih edilmesidir.</p>
+</details>
+<details class="question">
+<summary>Layer 4 ve Layer 7 farkı nedir?</summary>
+<p>Layer 4 transport seviyesinde
+IP, port ve bağlantı bilgilerini
+kullanır.</p>
+<p>Layer 7 uygulama seviyesinde
+HTTP bilgilerine göre
+yönlendirme yapabilir.</p>
+</details>
+<details class="question">
+<summary>Health Check nedir?</summary>
+<p>Bir servisin trafik almaya
+uygun durumda olup olmadığını
+değerlendiren kontroldür.</p>
+</details>
+<details class="question">
+<summary>High Availability nedir?</summary>
+<p>Bileşen arızalarına rağmen
+sistemin erişilebilirliğini
+korumayı hedefleyen yaklaşımdır.</p>
+</details>
+<details class="question">
+<summary>Horizontal Scaling nedir?</summary>
+<p>Sisteme yeni sunucular veya
+uygulama instance'ları
+eklenmesidir.</p>
+</details>
+<details class="question">
+<summary>TLS Termination nedir?</summary>
+<p>TLS bağlantısının proxy
+veya load balancer üzerinde
+sonlandırılmasıdır.</p>
+</details>
+<details class="question">
+<summary>Sticky Session nedir?</summary>
+<p>Bir istemcinin isteklerinin
+mümkün olduğunca aynı backend'e
+yönlendirilmesidir.</p>
+</details>
+<details class="question">
+<summary>502 Bad Gateway hatası neden oluşur?</summary>
+<p>Proxy'nin upstream sunucusundan
+geçerli cevap alamaması
+nedeniyle oluşabilir.</p>
+</details>
+<details class="question">
+<summary>504 Gateway Timeout nedir?</summary>
+<p>Upstream sunucusunun zamanında
+cevap vermemesi durumunda
+oluşabilir.</p>
+</details>
+<details class="question">
+<summary>AWS ALB ve NLB farkı nedir?</summary>
+<p>ALB Layer 7 seviyesinde,
+NLB Layer 4 seviyesinde
+trafik yönetimi sağlar.</p>
+</details>
+<details class="question">
+<summary>Nginx yapılandırmasını nasıl test edersin?</summary>
+<p>sudo nginx -t komutuyla.</p>
+</details>
+<details class="question">
+<summary>Nginx loglarını nerede bulursun?</summary>
+<p>Yaygın Linux kurulumlarında:</p>
+<p>/var/log/nginx/access.log</p>
+<p>/var/log/nginx/error.log</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward Proxy</td>
+<td>İstemci adına aracılık</td>
+</tr>
+<tr>
+<td>Reverse Proxy</td>
+<td>Sunucu adına aracılık</td>
+</tr>
+<tr>
+<td>Nginx</td>
+<td>Web server ve proxy</td>
+</tr>
+<tr>
+<td>Load Balancer</td>
+<td>Trafik dağıtımı</td>
+</tr>
+<tr>
+<td>Round Robin</td>
+<td>Sırayla dağıtım</td>
+</tr>
+<tr>
+<td>Least Connections</td>
+<td>Bağlantı sayısına göre dağıtım</td>
+</tr>
+<tr>
+<td>Health Check</td>
+<td>Servis sağlık kontrolü</td>
+</tr>
+<tr>
+<td>Layer 4</td>
+<td>Transport seviyesinde dağıtım</td>
+</tr>
+<tr>
+<td>Layer 7</td>
+<td>Application seviyesinde dağıtım</td>
+</tr>
+<tr>
+<td>High Availability</td>
+<td>Yüksek erişilebilirlik</td>
+</tr>
+<tr>
+<td>SPOF</td>
+<td>Tek hata noktası</td>
+</tr>
+<tr>
+<td>Horizontal Scaling</td>
+<td>Instance sayısını artırma</td>
+</tr>
+<tr>
+<td>Vertical Scaling</td>
+<td>Instance kaynaklarını artırma</td>
+</tr>
+<tr>
+<td>Sticky Session</td>
+<td>Backend oturum bağlılığı</td>
+</tr>
+<tr>
+<td>TLS Termination</td>
+<td>TLS bağlantısını sonlandırma</td>
+</tr>
+<tr>
+<td>Rate Limiting</td>
+<td>İstek sayısını sınırlandırma</td>
+</tr>
+<tr>
+<td>ALB</td>
+<td>AWS Layer 7 Load Balancer</td>
+</tr>
+<tr>
+<td>NLB</td>
+<td>AWS Layer 4 Load Balancer</td>
+</tr>
+<tr>
+<td>Ingress</td>
+<td>Kubernetes HTTP/HTTPS routing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nginx -t</td>
+<td>Yapılandırma testi</td>
+</tr>
+<tr>
+<td>systemctl status nginx</td>
+<td>Servis durumu</td>
+</tr>
+<tr>
+<td>systemctl reload nginx</td>
+<td>Yapılandırmayı yeniden yükleme</td>
+</tr>
+<tr>
+<td>curl -v URL</td>
+<td>HTTP bağlantı analizi</td>
+</tr>
+<tr>
+<td>ss -ltnp</td>
+<td>Dinlenen TCP portları</td>
+</tr>
+<tr>
+<td>docker compose ps</td>
+<td>Container durumları</td>
+</tr>
+<tr>
+<td>docker compose logs</td>
+<td>Container logları</td>
+</tr>
+<tr>
+<td>docker compose up -d</td>
+<td>Servisleri başlatma</td>
+</tr>
+<tr>
+<td>docker compose down</td>
+<td>Servisleri kaldırma</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>Forward ve Reverse Proxy farkı.</p>
+<p>Nginx yapılandırması.</p>
+<p>Load Balancing algoritmaları.</p>
+<p>Layer 4 ve Layer 7 farkı.</p>
+<p>Health Check.</p>
+<p>High Availability.</p>
+<p>Horizontal Scaling.</p>
+<p>TLS Termination.</p>
+<p>HTTP 502, 503 ve 504 hataları.</p>
+<p>Docker ile Load Balancer kurulumu.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

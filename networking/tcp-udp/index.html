@@ -1,0 +1,3372 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../subnetting/">
+      
+      
+        <link rel="next" href="../application-protocols/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>TCP & UDP - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tcp-udp-transport-layer-protocols" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              TCP & UDP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-transport-layer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Transport Layer nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Transport Layer nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tcp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TCP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. TCP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-nerelerde-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP nerelerde kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-udp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. UDP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. UDP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-nerelerde-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP nerelerde kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp-ve-udp-arasndaki-farklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. TCP ve UDP arasındaki farklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-three-way-handshake-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Three-Way Handshake nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Three-Way Handshake nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syn-synchronize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYN (Synchronize)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syn-ack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYN-ACK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ack-acknowledgment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACK (Acknowledgment)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-tcp-baglants-nasl-sonlandrlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. TCP bağlantısı nasıl sonlandırılır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. TCP bağlantısı nasıl sonlandırılır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fin-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FIN nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rst-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RST nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sequence-number-ve-ack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sequence Number ve ACK
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Sequence Number ve ACK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-port-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Port nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Port nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-ve-udp-portlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP ve UDP portları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-source-port-ve-destination-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Source Port ve Destination Port
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Source Port ve Destination Port">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-socket-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Socket nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Socket nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tcp-connection-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. TCP Connection States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. TCP Connection States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-connection-refused-ve-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Connection Refused ve Timeout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Connection Refused ve Timeout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connection-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Refused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Reset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ping-calsyor-ama-uygulama-aclmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Ping çalışıyor ama uygulama açılmıyor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Ping çalışıyor ama uygulama açılmıyor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-devops-icin-baglant-test-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. DevOps için bağlantı test komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. DevOps için bağlantı test komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#netcat-nc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        netcat (nc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-dockerda-tcp-ve-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Docker'da TCP ve UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Docker&#39;da TCP ve UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP port yayınlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP port yayınlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-kuberneteste-tcp-ve-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Kubernetes'te TCP ve UDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-mini-lab-tcp-baglantsn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Mini Lab — TCP bağlantısını inceleme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Mini Lab — TCP bağlantısını inceleme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-test-klasoru-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Test klasörü oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-http-server-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — HTTP server başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-yeni-terminal-ac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Yeni terminal aç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-baglanty-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Bağlantıyı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-tcp-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — TCP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-server-durdur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Server'ı durdur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-mini-lab-python-ile-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Mini Lab — Python ile UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Mini Lab — Python ile UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#udp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#burada-ne-oldu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burada ne oldu?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-transport-layer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Transport Layer nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Transport Layer nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-tcp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. TCP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. TCP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-nerelerde-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP nerelerde kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-udp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. UDP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. UDP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-nerelerde-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP nerelerde kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tcp-ve-udp-arasndaki-farklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. TCP ve UDP arasındaki farklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-three-way-handshake-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Three-Way Handshake nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Three-Way Handshake nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syn-synchronize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYN (Synchronize)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syn-ack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SYN-ACK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ack-acknowledgment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACK (Acknowledgment)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-tcp-baglants-nasl-sonlandrlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. TCP bağlantısı nasıl sonlandırılır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. TCP bağlantısı nasıl sonlandırılır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fin-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FIN nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rst-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RST nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-sequence-number-ve-ack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Sequence Number ve ACK
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Sequence Number ve ACK">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-port-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Port nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Port nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-ve-udp-portlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP ve UDP portları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-source-port-ve-destination-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Source Port ve Destination Port
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Source Port ve Destination Port">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-socket-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Socket nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Socket nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tcp-connection-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. TCP Connection States
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. TCP Connection States">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-connection-refused-ve-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Connection Refused ve Timeout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Connection Refused ve Timeout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connection-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Refused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection Reset
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ping-calsyor-ama-uygulama-aclmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Ping çalışıyor ama uygulama açılmıyor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Ping çalışıyor ama uygulama açılmıyor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-devops-icin-baglant-test-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. DevOps için bağlantı test komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. DevOps için bağlantı test komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#netcat-nc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        netcat (nc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-dockerda-tcp-ve-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Docker'da TCP ve UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Docker&#39;da TCP ve UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP port yayınlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP port yayınlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-kuberneteste-tcp-ve-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Kubernetes'te TCP ve UDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-mini-lab-tcp-baglantsn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Mini Lab — TCP bağlantısını inceleme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Mini Lab — TCP bağlantısını inceleme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-test-klasoru-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Test klasörü oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-http-server-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — HTTP server başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-yeni-terminal-ac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Yeni terminal aç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-baglanty-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Bağlantıyı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-tcp-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — TCP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-server-durdur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Server'ı durdur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-mini-lab-python-ile-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Mini Lab — Python ile UDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Mini Lab — Python ile UDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#udp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#burada-ne-oldu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burada ne oldu?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tcp-udp-transport-layer-protocols">TCP &amp; UDP — Transport Layer Protocols</h1>
+<h2 id="1-transport-layer-nedir">1. Transport Layer nedir?</h2>
+<p>Transport Layer, OSI modelinin 4. katmanıdır.</p>
+<p>Farklı cihazlarda çalışan uygulamalar arasında
+veri iletişimini sağlar.</p>
+<p>Bu katmanın en önemli iki protokolü:</p>
+<ul>
+<li>TCP (Transmission Control Protocol)</li>
+<li>UDP (User Datagram Protocol)</li>
+</ul>
+<p>IP adresi verinin hangi cihaza gideceğini,
+port numarası ise hangi uygulamaya veya
+servise ulaşacağını belirlemeye yardımcı olur.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir şirkete kargo gönderdiğimizi düşünelim.</p>
+<ul>
+<li>IP adresi: Şirketin adresi.</li>
+<li>Port numarası: İlgili departman.</li>
+<li>TCP/UDP: Gönderim yöntemi.</li>
+</ul>
+<hr />
+<h2 id="2-tcp-nedir">2. TCP nedir?</h2>
+<p>TCP (Transmission Control Protocol),
+bağlantı odaklı ve güvenilir veri iletimi
+sağlayan bir taşıma katmanı protokolüdür.</p>
+<p>Veri gönderilmeden önce bağlantı kurulur.</p>
+<p>TCP'nin özellikleri:</p>
+<ul>
+<li>Connection-oriented (bağlantı odaklı).</li>
+<li>Verilerin sıralı iletilmesini sağlar.</li>
+<li>Kayıp verileri yeniden gönderebilir.</li>
+<li>Alındı onayı (ACK) kullanır.</li>
+<li>Akış kontrolü sağlar.</li>
+<li>Ağ yoğunluğuna göre gönderim hızını ayarlar.</li>
+</ul>
+<p>TCP, bağlantı devam ettiği sürece güvenilir
+bir byte akışı sağlamayı amaçlar.</p>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir arkadaşımıza önemli belgeler gönderiyoruz.</p>
+<p>Her belgenin ulaştığını kontrol ediyoruz.
+Eksik belge varsa yeniden gönderiyoruz.</p>
+<p>TCP'nin çalışma mantığı buna benzer.</p>
+<h3 id="tcp-nerelerde-kullanlr">TCP nerelerde kullanılır?</h3>
+<table>
+<thead>
+<tr>
+<th>Protokol / Servis</th>
+<th>Yaygın port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>80</td>
+</tr>
+<tr>
+<td>HTTPS (HTTP/1.1 ve HTTP/2)</td>
+<td>443</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>22</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>5432</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>3306</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>6379</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Bir Django uygulamasının PostgreSQL
+veritabanına bağlandığını düşünelim.</p>
+<div class="highlight"><pre><span></span><code>Django Backend
+      |
+      | TCP 5432
+      |
+PostgreSQL Database
+</code></pre></div>
+<p>Veritabanına gönderilen sorguların eksiksiz
+ve doğru sırayla iletilmesi önemlidir.</p>
+<p>Bu nedenle PostgreSQL ağ bağlantılarında
+TCP kullanılır.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>TCP'nin güvenilir olması, verilerin
+şifrelendiği anlamına gelmez.</p>
+<p>Şifreleme için TLS gibi ek mekanizmalar
+kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="3-udp-nedir">3. UDP nedir?</h2>
+<p>UDP (User Datagram Protocol),
+bağlantısız bir taşıma katmanı protokolüdür.</p>
+<p>Veri göndermeden önce TCP gibi bir
+bağlantı kurmaz.</p>
+<p>UDP'nin özellikleri:</p>
+<ul>
+<li>Connectionless (bağlantısız).</li>
+<li>Teslim garantisi vermez.</li>
+<li>Sıralı teslim garantisi vermez.</li>
+<li>Kendiliğinden yeniden gönderim yapmaz.</li>
+<li>Düşük protokol yüküne sahiptir.</li>
+<li>Gecikmeye duyarlı uygulamalarda kullanılabilir.</li>
+</ul>
+<p>Gerekli durumlarda uygulamalar kendi
+güvenilirlik mekanizmalarını oluşturabilir.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Canlı bir futbol karşılaşması izlediğimizi
+düşünelim.</p>
+<p>Görüntünün küçük bir bölümü kaybolduğunda
+yayının sürekli durup eksik görüntüyü
+beklemesini istemeyiz.</p>
+<p>Yayının devam etmesi daha önemli olabilir.</p>
+<p>UDP bu tür gecikmeye duyarlı iletişimlerde
+tercih edilebilir.</p>
+<h3 id="udp-nerelerde-kullanlr">UDP nerelerde kullanılır?</h3>
+<table>
+<thead>
+<tr>
+<th>Protokol / Servis</th>
+<th>Yaygın port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS sorguları</td>
+<td>53</td>
+</tr>
+<tr>
+<td>DHCP Server</td>
+<td>67</td>
+</tr>
+<tr>
+<td>DHCP Client</td>
+<td>68</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>123</td>
+</tr>
+<tr>
+<td>HTTP/3 (QUIC üzerinden)</td>
+<td>443</td>
+</tr>
+<tr>
+<td>Bazı VPN protokolleri</td>
+<td>Değişken</td>
+</tr>
+</tbody>
+</table>
+<p>Canlı ses, görüntü ve çevrim içi oyunlarda
+da UDP kullanılabilir.</p>
+<div class="admonition note">
+<p class="admonition-title">DNS</p>
+<p>DNS yalnızca UDP kullanmaz.</p>
+<p>TCP üzerinden de çalışabilir.
+Yaygın DNS sorgularında UDP kullanılırken
+bazı büyük yanıtlar ve zone transferleri
+için TCP kullanılabilir.</p>
+</div>
+<hr />
+<h2 id="4-tcp-ve-udp-arasndaki-farklar">4. TCP ve UDP arasındaki farklar</h2>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bağlantı</td>
+<td>Bağlantı odaklı</td>
+<td>Bağlantısız</td>
+</tr>
+<tr>
+<td>Teslim kontrolü</td>
+<td>Var</td>
+<td>Yerleşik değil</td>
+</tr>
+<tr>
+<td>Sıralı teslim</td>
+<td>Var</td>
+<td>Garanti edilmez</td>
+</tr>
+<tr>
+<td>Yeniden gönderim</td>
+<td>Var</td>
+<td>Yerleşik değil</td>
+</tr>
+<tr>
+<td>Handshake</td>
+<td>Var</td>
+<td>Yok</td>
+</tr>
+<tr>
+<td>Protokol yükü</td>
+<td>Daha yüksek</td>
+<td>Daha düşük</td>
+</tr>
+<tr>
+<td>Kullanım</td>
+<td>Web, SSH, DB</td>
+<td>DNS, NTP, canlı iletişim</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>TCP = Kontrollü ve güvenilir veri akışı.</p>
+<p>UDP = Bağlantısız ve düşük protokol yükü.</p>
+<p>UDP her durumda TCP'den daha hızlı değildir.
+Gerçek performans uygulamaya ve ağ koşullarına
+bağlıdır.</p>
+</div>
+<hr />
+<h2 id="5-three-way-handshake-nedir">5. Three-Way Handshake nedir?</h2>
+<p>TCP bağlantısının kurulması için kullanılan
+üç aşamalı bağlantı mekanizmasıdır.</p>
+<p>Aşamalar:</p>
+<ol>
+<li>SYN</li>
+<li>SYN-ACK</li>
+<li>ACK</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Client                    Server
+   |                         |
+   | -------- SYN ---------&gt; |
+   |                         |
+   | &lt;----- SYN + ACK ------ |
+   |                         |
+   | -------- ACK ---------&gt; |
+   |                         |
+   |   Connection Established
+   |                         |
+   | &lt;====== DATA =========&gt; |
+</code></pre></div>
+<h3 id="syn-synchronize">SYN (Synchronize)</h3>
+<p>Client, server ile bağlantı kurmak ister.</p>
+<h3 id="syn-ack">SYN-ACK</h3>
+<p>Server bağlantı isteğini aldığını bildirir
+ve kendi bağlantı parametrelerini gönderir.</p>
+<h3 id="ack-acknowledgment">ACK (Acknowledgment)</h3>
+<p>Client, server'ın cevabını onaylar.</p>
+<p>TCP bağlantısı kurulmuş olur.</p>
+<h3 id="gercek-hayat-ornegi_3">Gerçek hayat örneği</h3>
+<p>Telefon görüşmesi başlatmak gibi düşünebiliriz.</p>
+<ul>
+<li>Client: Alo, beni duyuyor musun?</li>
+<li>Server: Evet, seni duyuyorum. Sen beni duyuyor musun?</li>
+<li>Client: Evet, duyuyorum.</li>
+</ul>
+<p>Artık iletişim başlayabilir.</p>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Linux sunucusuna SSH ile bağlanırken:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>user@192.168.1.10
+</code></pre></div>
+<p>SSH protokolü çalışmaya başlamadan önce
+TCP bağlantısı kurulur.</p>
+<p>TCP bağlantısı kurulamazsa SSH oturumu
+da başlatılamaz.</p>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>Three-Way Handshake:</p>
+<p>SYN -&gt; SYN-ACK -&gt; ACK</p>
+<p>TCP bağlantısı kurmak için kullanılır.</p>
+<p>UDP'de bu mekanizma bulunmaz.</p>
+</div>
+<hr />
+<h2 id="6-tcp-baglants-nasl-sonlandrlr">6. TCP bağlantısı nasıl sonlandırılır?</h2>
+<p>TCP bağlantıları normal şekilde
+sonlandırılırken FIN ve ACK mesajları
+kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>Client                    Server
+   | -------- FIN ---------&gt; |
+   | &lt;------- ACK ---------- |
+   | &lt;------- FIN ---------- |
+   | -------- ACK ---------&gt; |
+</code></pre></div>
+<p>Bu yaygın bir bağlantı sonlandırma örneğidir.</p>
+<p>Gerçek bağlantılarda bazı mesajlar
+birleştirilebilir.</p>
+<h3 id="fin-nedir">FIN nedir?</h3>
+<p>Gönderen tarafın artık veri göndermeyeceğini
+belirtir.</p>
+<h3 id="rst-nedir">RST nedir?</h3>
+<p>TCP bağlantısının reddedilmesi veya
+aniden sonlandırılması için kullanılabilir.</p>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Bir uygulamanın loglarında şu hatayı görebiliriz:</p>
+<div class="highlight"><pre><span></span><code>Connection reset by peer
+</code></pre></div>
+<p>Bu hata TCP bağlantısının karşı taraf
+veya aradaki bir ağ bileşeni tarafından
+resetlenmiş olabileceğini gösterir.</p>
+<p>Uygulama logları, proxy ve ağ
+yapılandırmaları incelenmelidir.</p>
+<hr />
+<h2 id="7-sequence-number-ve-ack">7. Sequence Number ve ACK</h2>
+<p>TCP, verilerin sırasını takip etmek için
+sequence number kullanır.</p>
+<p>ACK numarası ise alıcının sıradaki
+beklediği byte numarasını belirtir.</p>
+<p>Veri kaybolursa TCP gerekli verileri
+yeniden gönderebilir.</p>
+<p>Bu işleme retransmission adı verilir.</p>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>Ağ üzerinde sürekli TCP retransmission
+görülmesi şu problemlere işaret edebilir:</p>
+<ul>
+<li>Paket kaybı.</li>
+<li>Ağ yoğunluğu.</li>
+<li>Ağ bağlantısı problemleri.</li>
+</ul>
+<p>Wireshark veya tcpdump gibi araçlarla
+bu durumlar incelenebilir.</p>
+<hr />
+<h2 id="8-port-nedir">8. Port nedir?</h2>
+<p>Port, ağ iletişiminde uygulamaların
+ve servislerin ayırt edilmesini sağlayan
+16 bitlik sayısal bir tanımlayıcıdır.</p>
+<p>Port numaraları 0 ile 65535 arasındadır.</p>
+<p>Port 0 normal servis bağlantıları için
+kullanılmaz.</p>
+<p>Bir sunucu üzerinde aynı anda farklı
+uygulamalar çalışabilir.</p>
+<div class="highlight"><pre><span></span><code>Server IP: 192.168.1.10
+
+SSH:         22
+Nginx:       80
+HTTPS:       443
+PostgreSQL:  5432
+Django:      8000
+</code></pre></div>
+<p>IP adresi aynı olsa bile farklı portlar
+üzerinden farklı servislere erişilebilir.</p>
+<h3 id="tcp-ve-udp-portlar">TCP ve UDP portları</h3>
+<p>TCP ve UDP ayrı port numarası alanlarına
+sahiptir.</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>53/TCP
+53/UDP
+</code></pre></div>
+<p>aynı port numarasını kullanmalarına rağmen
+farklı transport protokolleridir.</p>
+<p>Firewall kurallarında port numarasının
+yanında protokol de önemlidir.</p>
+<hr />
+<h2 id="9-source-port-ve-destination-port">9. Source Port ve Destination Port</h2>
+<p>Bir client, server'a bağlantı kurarken
+kaynak ve hedef port numaraları kullanılır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>Client IP:        192.168.1.15
+Source Port:      51234
+
+Server IP:        192.168.1.20
+Destination Port: 443
+
+Protocol:         TCP
+</code></pre></div>
+<p>Client'ın kaynak portu genellikle işletim
+sistemi tarafından geçici olarak atanır.</p>
+<p>Bu tür portlara ephemeral port denir.</p>
+<p>Server ise belirli bir port üzerinde
+bağlantı bekleyebilir.</p>
+<h3 id="devops-ornegi_3">DevOps örneği</h3>
+<p>Bir web sunucusuna aynı anda binlerce
+kullanıcı bağlanabilir.</p>
+<p>Hepsi server'ın 443 portuna bağlansa bile
+kaynak IP ve port bilgileri farklı
+olabileceğinden bağlantılar ayırt edilir.</p>
+<hr />
+<h2 id="10-socket-nedir">10. Socket nedir?</h2>
+<p>Socket, uygulamaların ağ üzerinden
+veri gönderip alabilmesi için işletim
+sisteminin sunduğu iletişim uç noktasıdır.</p>
+<p>Bir ağ uç noktası genellikle IP adresi
+ve port numarasıyla ifade edilir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10:8000
+</code></pre></div>
+<p>Bir TCP bağlantısı şu dört bilgiyle
+ayırt edilebilir:</p>
+<ul>
+<li>Source IP</li>
+<li>Source Port</li>
+<li>Destination IP</li>
+<li>Destination Port</li>
+</ul>
+<p>Transport protokolü de dahil edildiğinde
+bu bilgilere 5-tuple adı verilir.</p>
+<h3 id="devops-ornegi_4">DevOps örneği</h3>
+<div class="highlight"><pre><span></span><code>192.168.1.15:51234
+         |
+         | TCP
+         |
+192.168.1.10:8000
+</code></pre></div>
+<p>Client, Django uygulamasının çalıştığı
+server'a TCP bağlantısı kurmaktadır.</p>
+<hr />
+<h2 id="11-tcp-connection-states">11. TCP Connection States</h2>
+<p>Linux sunucularında TCP bağlantılarının
+durumlarını inceleyebiliriz.</p>
+<table>
+<thead>
+<tr>
+<th>Durum</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LISTEN</td>
+<td>Yeni bağlantı bekleniyor</td>
+</tr>
+<tr>
+<td>SYN-SENT</td>
+<td>Bağlantı isteği gönderildi</td>
+</tr>
+<tr>
+<td>SYN-RECV</td>
+<td>Bağlantı isteği alındı</td>
+</tr>
+<tr>
+<td>ESTABLISHED</td>
+<td>Bağlantı kuruldu</td>
+</tr>
+<tr>
+<td>CLOSE-WAIT</td>
+<td>Karşı taraf bağlantıyı kapatıyor, yerel uygulamanın kapatması bekleniyor</td>
+</tr>
+<tr>
+<td>TIME-WAIT</td>
+<td>Kapanan bağlantı için geçici bekleme</td>
+</tr>
+</tbody>
+</table>
+<h3 id="linux-komutlar">Linux komutları</h3>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tan
+</code></pre></div>
+<p>TCP bağlantılarını ve durumlarını gösterir.</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lnt
+</code></pre></div>
+<p>Dinleme durumundaki TCP socket'lerini gösterir.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-lntp
+</code></pre></div>
+<p>Dinleyen TCP portlarını ve ilgili process
+bilgilerini gösterir.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-lnup
+</code></pre></div>
+<p>UDP socket'lerini ve ilgili process
+bilgilerini gösterir.</p>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>Bir Django uygulamasının çalışmadığı
+bildiriliyor.</p>
+<p>İlk olarak uygulamanın beklenen portta
+dinleyip dinlemediğini kontrol ederiz.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-lntp
+</code></pre></div>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>LISTEN  0  128  127.0.0.1:8000
+</code></pre></div>
+<p>Uygulama yalnızca localhost üzerinde
+dinlemektedir.</p>
+<p>Başka bir cihazdan doğrudan erişim
+sağlanamamasının nedeni bu olabilir.</p>
+<hr />
+<h2 id="12-connection-refused-ve-timeout">12. Connection Refused ve Timeout</h2>
+<p>DevOps çalışmalarında en sık
+karşılaşılabilecek bağlantı hatalarındandır.</p>
+<h3 id="connection-refused">Connection Refused</h3>
+<div class="highlight"><pre><span></span><code>Connection refused
+</code></pre></div>
+<p>TCP bağlantı isteğinin reddedildiğini
+gösterir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Hedef servis çalışmıyor.</li>
+<li>İlgili portta dinleyen uygulama yok.</li>
+<li>Yanlış port kullanılıyor.</li>
+<li>Firewall bağlantıyı aktif olarak reddediyor.</li>
+</ul>
+<h3 id="connection-timeout">Connection Timeout</h3>
+<div class="highlight"><pre><span></span><code>Connection timed out
+</code></pre></div>
+<p>Beklenen süre içerisinde bağlantı
+kurulamadığını veya yanıt alınamadığını
+gösterir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Firewall paketleri sessizce düşürüyor.</li>
+<li>Routing problemi var.</li>
+<li>Hedef sunucuya ulaşılamıyor.</li>
+<li>Ağ üzerinde paket kaybı var.</li>
+</ul>
+<h3 id="connection-reset">Connection Reset</h3>
+<div class="highlight"><pre><span></span><code>Connection reset by peer
+</code></pre></div>
+<p>TCP bağlantısının resetlendiğini gösterir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Uygulama bağlantıyı aniden kapattı.</li>
+<li>Proxy bağlantıyı sonlandırdı.</li>
+<li>Servis yeniden başlatıldı.</li>
+<li>Aradaki ağ bileşeni bağlantıyı resetledi.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Troubleshooting</p>
+<p>Bu hatalar tek başına problemin kesin
+nedenini göstermez.</p>
+<p>Ağ, firewall ve uygulama logları
+birlikte incelenmelidir.</p>
+</div>
+<hr />
+<h2 id="13-ping-calsyor-ama-uygulama-aclmyor">13. Ping çalışıyor ama uygulama açılmıyor</h2>
+<p>Ping, ICMP protokolünü kullanır.</p>
+<p>Bir sunucunun ping isteğine cevap vermesi,
+TCP veya UDP servislerinin çalıştığını
+kanıtlamaz.</p>
+<h3 id="gercek-devops-senaryosu_1">Gerçek DevOps senaryosu</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.1.10
+</code></pre></div>
+<p>Ping başarılı.</p>
+<p>Ancak:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://192.168.1.10:8000
+</code></pre></div>
+<p>Connection refused hatası veriyor.</p>
+<p>Bu durumda IP seviyesinde erişim mevcut
+olabilir ancak uygulamanın TCP portunda
+bir problem vardır.</p>
+<p>Kontrol edilmesi gerekenler:</p>
+<ul>
+<li>Uygulama çalışıyor mu?</li>
+<li>Doğru portta dinliyor mu?</li>
+<li>Firewall erişime izin veriyor mu?</li>
+<li>Dinleme adresi doğru mu?</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Ping başarılı = ICMP iletişimi başarılı.</p>
+<p>Uygulamanın çalıştığı anlamına gelmez.</p>
+</div>
+<hr />
+<h2 id="14-devops-icin-baglant-test-komutlar">14. DevOps için bağlantı test komutları</h2>
+<h3 id="ping">ping</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.1.10
+</code></pre></div>
+<p>ICMP üzerinden ağ erişimini test eder.</p>
+<h3 id="curl">curl</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span>https://example.com
+</code></pre></div>
+<p>HTTP/HTTPS bağlantısını test eder.</p>
+<p>Bağlantı ve protokol ayrıntılarını gösterir.</p>
+<h3 id="netcat-nc">netcat (nc)</h3>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>-w<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span><span class="m">5432</span>
+</code></pre></div>
+<p>PostgreSQL'in TCP portuna bağlantı
+kurulup kurulamadığını test eder.</p>
+<p>Başarılı olması veritabanı kullanıcı
+bilgilerinin doğru olduğunu kanıtlamaz.</p>
+<p>Yalnızca TCP bağlantısının kurulabildiğini
+gösterir.</p>
+<h3 id="tcpdump">tcpdump</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'tcp port 8000'</span>
+</code></pre></div>
+<p>8000 numaralı TCP portuyla ilişkili
+ağ trafiğini görüntüler.</p>
+<p>TCP handshake ve bağlantı problemlerini
+incelemek için kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'udp port 53'</span>
+</code></pre></div>
+<p>UDP üzerinden gerçekleşen DNS trafiğini
+incelemek için kullanılabilir.</p>
+<p>Yalnızca yetkili olduğumuz sistemlerde
+ağ trafiği yakalamalıyız.</p>
+<hr />
+<h2 id="15-dockerda-tcp-ve-udp">15. Docker'da TCP ve UDP</h2>
+<p>Docker container portları host
+bilgisayara yayınlanabilir.</p>
+<h3 id="tcp-port-yaynlama">TCP port yayınlama</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:8080:80/tcp<span class="w"> </span>nginx
+</code></pre></div>
+<p>Host bilgisayarın 8080 numaralı TCP
+portunu container'ın 80 numaralı
+TCP portuna yönlendirir.</p>
+<div class="highlight"><pre><span></span><code>Host:      127.0.0.1:8080
+Container: 80/TCP
+</code></pre></div>
+<p>Tarayıcıdan:</p>
+<div class="highlight"><pre><span></span><code>http://127.0.0.1:8080
+</code></pre></div>
+<p>adresine erişebiliriz.</p>
+<h3 id="udp-port-yaynlama">UDP port yayınlama</h3>
+<p>UDP kullanan bir uygulama için port
+yayınlama biçimi şu şekildedir:</p>
+<div class="highlight"><pre><span></span><code>-p 5353:53/udp
+</code></pre></div>
+<p>Docker'da protokol belirtilmezse
+varsayılan olarak TCP kullanılır.</p>
+<h3 id="docker-compose-ornegi">Docker Compose örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">web</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:80/tcp"</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Dockerfile içerisindeki EXPOSE komutu
+tek başına portu host üzerinde yayınlamaz.</p>
+<p>Bunun için port publishing yapılandırması
+gerekir.</p>
+</div>
+<hr />
+<h2 id="16-kuberneteste-tcp-ve-udp">16. Kubernetes'te TCP ve UDP</h2>
+<p>Kubernetes Service kaynaklarında
+transport protokolü belirtilebilir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web-service</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+</code></pre></div>
+<p>Bu Service, kendisine 80 numaralı TCP
+portundan gelen trafiği uygun Pod'ların
+8080 numaralı portuna yönlendirir.</p>
+<ul>
+<li>port: Service'in portu.</li>
+<li>targetPort: Hedef Pod portu.</li>
+<li>protocol: Transport protokolü.</li>
+</ul>
+<p>Kubernetes Service kaynaklarında
+varsayılan protokol TCP'dir.</p>
+<p>UDP de yapılandırılabilir.</p>
+<hr />
+<h2 id="17-mini-lab-tcp-baglantsn-inceleme">17. Mini Lab — TCP bağlantısını inceleme</h2>
+<p>Bu uygulamayı Python kurulu bir Linux
+veya WSL ortamında yapabiliriz.</p>
+<h3 id="adm-1-test-klasoru-olustur">Adım 1 — Test klasörü oluştur</h3>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>tcp-lab
+<span class="nb">cd</span><span class="w"> </span>tcp-lab
+</code></pre></div>
+<h3 id="adm-2-http-server-baslat">Adım 2 — HTTP server başlat</h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1
+</code></pre></div>
+<h3 id="adm-3-yeni-terminal-ac">Adım 3 — Yeni terminal aç</h3>
+<p>Dinleyen portu kontrol et:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lntp
+</code></pre></div>
+<p>Beklenen dinleme adresi:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1:8000
+</code></pre></div>
+<h3 id="adm-4-baglanty-test-et">Adım 4 — Bağlantıyı test et</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:8000
+</code></pre></div>
+<p>HTTP isteğinin başarılı olduğunu gözlemle.</p>
+<h3 id="adm-5-tcp-baglantsn-test-et">Adım 5 — TCP bağlantısını test et</h3>
+<p>Netcat kuruluysa:</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">8000</span>
+</code></pre></div>
+<p>TCP bağlantısı başarılı olmalıdır.</p>
+<h3 id="adm-6-server-durdur">Adım 6 — Server'ı durdur</h3>
+<p>İlk terminalde Ctrl+C tuşlarına bas.</p>
+<p>Ardından tekrar dene:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://127.0.0.1:8000
+</code></pre></div>
+<p>Başka bir servis aynı portta çalışmıyorsa
+connection refused hatası alınabilir.</p>
+<div class="admonition success">
+<p class="admonition-title">Bu deneyde ne öğrendik?</p>
+<p>Bir uygulamanın portta dinlemesini,
+TCP bağlantısının kurulmasını ve
+servis durduğunda bağlantının
+neden reddedilebildiğini gözlemledik.</p>
+</div>
+<hr />
+<h2 id="18-mini-lab-python-ile-udp">18. Mini Lab — Python ile UDP</h2>
+<h3 id="udp-server">UDP Server</h3>
+<p>udp_server.py isimli dosya oluştur.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">server</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span>
+    <span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span>
+    <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span>
+<span class="p">)</span>
+
+<span class="n">server</span><span class="o">.</span><span class="n">bind</span><span class="p">((</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">9999</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"UDP Server listening..."</span><span class="p">)</span>
+
+<span class="n">data</span><span class="p">,</span> <span class="n">address</span> <span class="o">=</span> <span class="n">server</span><span class="o">.</span><span class="n">recvfrom</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Received:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Client:"</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span>
+
+<span class="n">server</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="udp-client">UDP Client</h3>
+<p>udp_client.py isimli dosya oluştur.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span>
+    <span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span>
+    <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span>
+<span class="p">)</span>
+
+<span class="n">client</span><span class="o">.</span><span class="n">sendto</span><span class="p">(</span>
+    <span class="sa">b</span><span class="s2">"Hello DevOps!"</span><span class="p">,</span>
+    <span class="p">(</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">9999</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">client</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+<p>İlk terminalde:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>udp_server.py
+</code></pre></div>
+<p>İkinci terminalde:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>udp_client.py
+</code></pre></div>
+<p>Server tarafında beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>UDP Server listening...
+Received: Hello DevOps!
+Client: ('127.0.0.1', ...)
+</code></pre></div>
+<h3 id="burada-ne-oldu">Burada ne oldu?</h3>
+<p>Client, TCP handshake gerçekleştirmeden
+UDP datagramı gönderdi.</p>
+<p>UDP server mesajı aldı.</p>
+<p>Client tarafında sendto işleminin
+başarılı olması mesajın karşı tarafa
+kesinlikle ulaştığını kanıtlamaz.</p>
+<hr />
+<h2 id="19-sozlu-mulakat-sorular">19. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>TCP ve UDP hangi OSI katmanında çalışır?</summary>
+<p>Transport Layer, yani Layer 4.</p>
+</details>
+<details class="question">
+<summary>TCP ve UDP arasındaki temel fark nedir?</summary>
+<p>TCP bağlantı odaklıdır ve güvenilir,
+sıralı veri akışı sağlar.</p>
+<p>UDP bağlantısızdır ve yerleşik teslim
+garantisi sağlamaz.</p>
+</details>
+<details class="question">
+<summary>Three-Way Handshake nedir?</summary>
+<p>TCP bağlantısı kurmak için kullanılan
+SYN, SYN-ACK ve ACK aşamalarından oluşan
+mekanizmadır.</p>
+</details>
+<details class="question">
+<summary>UDP neden tercih edilir?</summary>
+<p>Düşük protokol yükü ve bağlantı kurma
+zorunluluğunun bulunmaması nedeniyle
+gecikmeye duyarlı uygulamalarda
+tercih edilebilir.</p>
+</details>
+<details class="question">
+<summary>TCP şifreleme sağlar mı?</summary>
+<p>Hayır. Şifreleme için TLS gibi ek
+mekanizmalar kullanılmalıdır.</p>
+</details>
+<details class="question">
+<summary>DNS TCP mi UDP mi kullanır?</summary>
+<p>Her ikisini de kullanabilir.
+Yaygın sorgularda UDP 53 kullanılır.</p>
+</details>
+<details class="question">
+<summary>HTTPS hangi transport protokolünü kullanır?</summary>
+<p>HTTP/1.1 ve HTTP/2 genellikle TCP kullanır.
+HTTP/3 ise UDP üzerinde çalışan QUIC kullanır.</p>
+</details>
+<details class="question">
+<summary>Port nedir?</summary>
+<p>Ağ iletişiminde uygulamaları ve
+servisleri ayırt etmeye yarayan
+sayısal tanımlayıcıdır.</p>
+</details>
+<details class="question">
+<summary>Socket nedir?</summary>
+<p>Uygulamaların ağ iletişimi için
+kullandığı iletişim uç noktasıdır.</p>
+</details>
+<details class="question">
+<summary>TCP LISTEN durumu ne anlama gelir?</summary>
+<p>Bir uygulamanın yeni TCP bağlantıları
+beklediğini gösterir.</p>
+</details>
+<details class="question">
+<summary>ESTABLISHED ne demektir?</summary>
+<p>TCP bağlantısının kurulmuş olduğunu
+gösterir.</p>
+</details>
+<details class="question">
+<summary>Linux'ta dinleyen TCP portlarını nasıl görürsün?</summary>
+<p>ss -lnt veya process bilgileri için
+sudo ss -lntp komutunu kullanırım.</p>
+</details>
+<details class="question">
+<summary>Connection refused hatası neden oluşabilir?</summary>
+<p>Hedef portta dinleyen servis bulunmaması
+veya bağlantının aktif olarak
+reddedilmesi nedeniyle oluşabilir.</p>
+</details>
+<details class="question">
+<summary>Connection timeout neden oluşabilir?</summary>
+<p>Firewall, routing, paket kaybı veya
+hedefe erişim problemleri nedeniyle
+oluşabilir.</p>
+</details>
+<details class="question">
+<summary>Ping başarılı ama web sitesi açılmıyor. Neden?</summary>
+<p>Ping ICMP kullanır. Web servisi farklı
+bir protokol ve port üzerinden çalışır.</p>
+<p>Uygulama, port, firewall ve routing
+ayarlarını kontrol ederim.</p>
+</details>
+<details class="question">
+<summary>Bir veritabanının TCP portunu nasıl test edersin?</summary>
+<p>nc -vz komutuyla hedef IP ve port
+üzerinden TCP bağlantısını test ederim.</p>
+</details>
+<details class="question">
+<summary>Docker'da varsayılan port protokolü nedir?</summary>
+<p>TCP. UDP kullanmak için port eşlemesinde
+/udp belirtilebilir.</p>
+</details>
+<details class="question">
+<summary>TCP retransmission nedir?</summary>
+<p>TCP'nin kaybolduğu düşünülen verileri
+yeniden göndermesidir.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>Güvenilir, bağlantı odaklı</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>Bağlantısız</td>
+</tr>
+<tr>
+<td>Transport Layer</td>
+<td>OSI Layer 4</td>
+</tr>
+<tr>
+<td>SYN</td>
+<td>Bağlantı başlatma</td>
+</tr>
+<tr>
+<td>SYN-ACK</td>
+<td>Bağlantı isteğine cevap</td>
+</tr>
+<tr>
+<td>ACK</td>
+<td>Alındı onayı</td>
+</tr>
+<tr>
+<td>FIN</td>
+<td>Veri gönderimini sonlandırma</td>
+</tr>
+<tr>
+<td>RST</td>
+<td>Bağlantıyı resetleme</td>
+</tr>
+<tr>
+<td>Retransmission</td>
+<td>Yeniden veri gönderimi</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>Servis tanımlayıcısı</td>
+</tr>
+<tr>
+<td>Socket</td>
+<td>İletişim uç noktası</td>
+</tr>
+<tr>
+<td>LISTEN</td>
+<td>Bağlantı bekleniyor</td>
+</tr>
+<tr>
+<td>ESTABLISHED</td>
+<td>Bağlantı kuruldu</td>
+</tr>
+<tr>
+<td>Connection Refused</td>
+<td>Bağlantı reddedildi</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Beklenen sürede yanıt alınamadı</td>
+</tr>
+<tr>
+<td>ss -lntp</td>
+<td>Dinleyen TCP portları</td>
+</tr>
+<tr>
+<td>ss -lnup</td>
+<td>UDP socket'leri</td>
+</tr>
+<tr>
+<td>nc -vz</td>
+<td>TCP port testi</td>
+</tr>
+<tr>
+<td>curl -v</td>
+<td>HTTP/HTTPS bağlantı testi</td>
+</tr>
+<tr>
+<td>tcpdump</td>
+<td>Ağ trafiği analizi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>TCP ve UDP arasındaki fark.</p>
+<p>Three-Way Handshake.</p>
+<p>Port ve socket mantığı.</p>
+<p>Connection refused ve timeout farkı.</p>
+<p>Linux üzerinde port kontrolü.</p>
+<p>Docker port publishing.</p>
+<p>Ping başarısının uygulama erişimini
+garanti etmediği.</p>
+</div>
+<hr />
+<p><strong>Kaynak:</strong> Cisco Networking Essentials,
+Module 5 — Network Communication Models.</p>
+<p>TCP/UDP ayrıntıları, socket, Linux komutları,
+Docker, Kubernetes, Python uygulamaları ve
+troubleshooting senaryoları DevOps odaklı
+ek çalışma notlarıdır.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

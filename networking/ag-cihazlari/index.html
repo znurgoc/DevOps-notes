@@ -1,0 +1,2934 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../ag-temelleri/">
+      
+      
+        <link rel="next" href="../ag-modelleri/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Network Devices - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#network-devices-ag-cihazlar" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Network Devices
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-end-devices-ve-intermediary-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. End Devices ve Intermediary Devices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. End Devices ve Intermediary Devices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#end-devices-uc-cihazlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End Devices (Uç Cihazlar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermediary-devices-ara-cihazlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intermediary Devices (Ara Cihazlar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-switch-anahtar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Switch (Anahtar)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Switch (Anahtar)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl çalışır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-router-yonlendirici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Router (Yönlendirici)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Router (Yönlendirici)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-calsr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl çalışır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-router-ve-switch-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Router ve Switch Arasındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nic-network-interface-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. NIC — Network Interface Card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. NIC — Network Interface Card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-access-point-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Access Point (AP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Access Point (AP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#router-ile-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Router ile farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Modem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Modem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISP nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modem-ve-router-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modem ve Router farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-virtual-network-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Virtual Network Devices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Virtual Network Devices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mini-lab-ag-sorunu-tespit-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Mini Lab — Ağ Sorunu Tespit Etme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Mini Lab — Ağ Sorunu Tespit Etme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-ag-arayuzlerini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Ağ arayüzlerini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-routing-tablosunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Routing tablosunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-gateway-erisimini-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Gateway erişimini test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-harici-ip-adresine-erisimi-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Harici IP adresine erişimi test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-alan-ad-uzerinden-erisimi-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Alan adı üzerinden erişimi test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-mac-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MAC Address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ip-address-ve-mac-address-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Address ve MAC Address Farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-address-resolution-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP (Address Resolution Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Nasıl Çalışır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP Nasıl Çalışır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arp-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ARP Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-arp-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ARP Reply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-arp-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ARP Cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-data-transmission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Data Transmission
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-cache-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Cache Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP Cache Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-uzerinde-arp-tablosunu-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux Üzerinde ARP Tablosunu Görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-uzerinde-arp-tablosunu-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Üzerinde ARP Tablosunu Görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hedef-farkl-bir-agdaysa-ne-olur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hedef Farklı Bir Ağdaysa Ne Olur?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-ve-dns-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP ve DNS Farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Spoofing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipv6-ve-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 ve ARP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gercek-hayatta-devops-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek Hayatta DevOps — Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gerçek Hayatta DevOps — Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-routing-table-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Routing Table kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-baglanty-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bağlantıyı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-neighbor-table-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Neighbor Table kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-end-devices-ve-intermediary-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. End Devices ve Intermediary Devices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. End Devices ve Intermediary Devices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#end-devices-uc-cihazlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        End Devices (Uç Cihazlar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermediary-devices-ara-cihazlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intermediary Devices (Ara Cihazlar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-switch-anahtar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Switch (Anahtar)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Switch (Anahtar)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl çalışır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-router-yonlendirici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Router (Yönlendirici)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Router (Yönlendirici)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-calsr_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl çalışır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-router-ve-switch-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Router ve Switch Arasındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-nic-network-interface-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. NIC — Network Interface Card
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. NIC — Network Interface Card">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-access-point-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Access Point (AP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Access Point (AP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#router-ile-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Router ile farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-modem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Modem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Modem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISP nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modem-ve-router-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modem ve Router farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-virtual-network-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Virtual Network Devices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Virtual Network Devices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-mini-lab-ag-sorunu-tespit-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Mini Lab — Ağ Sorunu Tespit Etme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Mini Lab — Ağ Sorunu Tespit Etme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-ag-arayuzlerini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Ağ arayüzlerini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-routing-tablosunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Routing tablosunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-gateway-erisimini-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Gateway erişimini test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-harici-ip-adresine-erisimi-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Harici IP adresine erişimi test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-alan-ad-uzerinden-erisimi-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Alan adı üzerinden erişimi test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-mac-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MAC Address
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ip-address-ve-mac-address-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Address ve MAC Address Farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-address-resolution-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP (Address Resolution Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Nasıl Çalışır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP Nasıl Çalışır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arp-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ARP Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-arp-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ARP Reply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-arp-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ARP Cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-data-transmission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Data Transmission
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-cache-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Cache Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP Cache Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-uzerinde-arp-tablosunu-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux Üzerinde ARP Tablosunu Görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-uzerinde-arp-tablosunu-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Üzerinde ARP Tablosunu Görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hedef-farkl-bir-agdaysa-ne-olur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hedef Farklı Bir Ağdaysa Ne Olur?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-ve-dns-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP ve DNS Farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arp-spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP Spoofing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipv6-ve-arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 ve ARP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gercek-hayatta-devops-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek Hayatta DevOps — Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Gerçek Hayatta DevOps — Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-routing-table-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Routing Table kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-baglanty-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Bağlantıyı test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-neighbor-table-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Neighbor Table kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="network-devices-ag-cihazlar">Network Devices — Ağ Cihazları</h1>
+<p>Ağ cihazları, bilgisayarların ve sunucuların birbirleriyle
+iletişim kurmasını sağlayan fiziksel veya sanal bileşenlerdir.</p>
+<h2 id="1-end-devices-ve-intermediary-devices">1. End Devices ve Intermediary Devices</h2>
+<h3 id="end-devices-uc-cihazlar">End Devices (Uç Cihazlar)</h3>
+<p>Verinin kaynağı veya hedefi olan cihazlardır.</p>
+<ul>
+<li>Bilgisayar</li>
+<li>Sunucu</li>
+<li>Akıllı telefon</li>
+<li>Sanal makine</li>
+</ul>
+<h3 id="intermediary-devices-ara-cihazlar">Intermediary Devices (Ara Cihazlar)</h3>
+<p>Uç cihazlar arasındaki veri iletişimini sağlayan
+ve yöneten cihazlardır.</p>
+<ul>
+<li>Router</li>
+<li>Switch</li>
+<li>Access Point</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Uç cihazlar veriyi gönderir veya alır.
+Ara cihazlar verinin hedefe ulaşmasına yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="2-switch-anahtar">2. Switch (Anahtar)</h2>
+<p>Aynı yerel ağdaki cihazları birbirine bağlayan
+ve Ethernet frame'lerini ileten ağ cihazıdır.</p>
+<h3 id="nasl-calsr">Nasıl çalışır?</h3>
+<p>Switch, cihazların MAC adreslerini öğrenerek
+MAC Address Table adı verilen bir tablo oluşturur.</p>
+<p>Bu tablo sayesinde hedef MAC adresini bildiğinde
+veriyi ilgili porta yönlendirir.</p>
+<p>Temel olarak OSI modelinin 2. katmanında
+(Data Link Layer) çalışır.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir apartmanda her dairenin farklı bir numarası
+olduğunu düşünelim.</p>
+<p>Postacı, mektubu bütün dairelere bırakmak yerine
+doğru daireye teslim eder.</p>
+<p>Switch de benzer şekilde veriyi ilgili cihaza iletir.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Bir veri merkezinde aynı yerel ağda bulunan:</p>
+<ul>
+<li>Web sunucusu</li>
+<li>Backend sunucusu</li>
+<li>Veritabanı sunucusu</li>
+</ul>
+<p>switch üzerinden haberleşebilir.</p>
+<p>Sanal makinelerde de fiziksel switch yerine
+virtual switch kullanılabilir.</p>
+<div class="admonition note">
+<p class="admonition-title">Bilinmesi gereken</p>
+<p>Switch temel olarak MAC adresleriyle çalışır.
+Layer 3 switch'ler ayrıca routing yapabilir.</p>
+</div>
+<hr />
+<h2 id="3-router-yonlendirici">3. Router (Yönlendirici)</h2>
+<p>Farklı ağları birbirine bağlayan ve IP paketlerini
+hedef ağa doğru yönlendiren cihazdır.</p>
+<h3 id="nasl-calsr_1">Nasıl çalışır?</h3>
+<p>Router, paketin hedef IP adresini inceler.</p>
+<p>Routing Table (yönlendirme tablosu) üzerinden
+paketin hangi yola gönderileceğini belirler.</p>
+<p>OSI modelinin 3. katmanında (Network Layer) çalışır.</p>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Switch'i bir apartmanın içindeki posta dağıtımı,
+router'ı ise farklı şehirler arasındaki posta
+dağıtım merkezi gibi düşünebiliriz.</p>
+<p>Switch aynı yerel ağdaki iletişimi sağlar.
+Router farklı ağlar arasındaki iletişimi sağlar.</p>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Bir şirketin iki farklı ağı olduğunu düşünelim:</p>
+<ul>
+<li>Uygulama ağı: 192.168.1.0/24</li>
+<li>Veritabanı ağı: 192.168.2.0/24</li>
+</ul>
+<p>Bu ağlar arasındaki iletişim için routing gerekir.</p>
+<p>Router veya sanal yönlendirme bileşenleri,
+paketlerin doğru ağa ulaşmasını sağlar.</p>
+<p>Ancak firewall kuralları bu iletişime izin vermelidir.</p>
+<p>AWS ve Azure gibi bulut platformlarında da
+sanal yönlendirme mekanizmaları kullanılır.</p>
+<hr />
+<h2 id="4-router-ve-switch-arasndaki-fark">4. Router ve Switch Arasındaki Fark</h2>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Switch</th>
+<th>Router</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temel görevi</td>
+<td>Aynı ağdaki cihazları bağlamak</td>
+<td>Farklı ağları bağlamak</td>
+</tr>
+<tr>
+<td>Kullandığı adres</td>
+<td>MAC adresi</td>
+<td>IP adresi</td>
+</tr>
+<tr>
+<td>OSI katmanı</td>
+<td>Layer 2</td>
+<td>Layer 3</td>
+</tr>
+<tr>
+<td>İlettiği veri</td>
+<td>Frame</td>
+<td>Packet</td>
+</tr>
+<tr>
+<td>Kullandığı tablo</td>
+<td>MAC Address Table</td>
+<td>Routing Table</td>
+</tr>
+</tbody>
+</table>
+<p>Bu karşılaştırma klasik Layer 2 switch ve
+router için geçerlidir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Switch = Ağ içi iletişim.</p>
+<p>Router = Ağlar arası iletişim.</p>
+</div>
+<hr />
+<h2 id="5-nic-network-interface-card">5. NIC — Network Interface Card</h2>
+<p>Bir cihazın ağa bağlanmasını sağlayan ağ
+arayüzü donanımıdır.</p>
+<p>Network Adapter veya Network Interface
+olarak da adlandırılabilir.</p>
+<p>Fiziksel veya sanal olabilir.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Bir bilgisayarın Ethernet kablosuyla veya
+Wi-Fi üzerinden ağa bağlanabilmesi için
+uygun bir ağ adaptörüne ihtiyacı vardır.</p>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Bir Linux sunucusunda birden fazla ağ arayüzü
+bulunabilir.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Bir arayüz uygulama trafiği için.</li>
+<li>Bir arayüz yönetim trafiği için.</li>
+<li>Bir arayüz özel ağ bağlantısı için.</li>
+</ul>
+<p>Linux'ta karşılaşabileceğimiz bazı arayüz isimleri:</p>
+<table>
+<thead>
+<tr>
+<th>Arayüz</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eth0</td>
+<td>Ethernet arayüzü için kullanılan isimlerden biri</td>
+</tr>
+<tr>
+<td>ens33</td>
+<td>Ethernet arayüzü için kullanılan diğer bir isim</td>
+</tr>
+<tr>
+<td>lo</td>
+<td>Loopback arayüzü</td>
+</tr>
+<tr>
+<td>wlan0</td>
+<td>Kablosuz ağ arayüzü için kullanılan isimlerden biri</td>
+</tr>
+<tr>
+<td>docker0</td>
+<td>Docker'ın varsayılan bridge arayüzü</td>
+</tr>
+</tbody>
+</table>
+<p>Arayüz isimleri sisteme ve yapılandırmaya göre değişebilir.</p>
+<h3 id="onemli-linux-komutlar">Önemli Linux komutları</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Ağ arayüzlerini ve bağlantı durumlarını gösterir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr<span class="w"> </span>show
+</code></pre></div>
+<p>Ağ arayüzlerini, IP ve MAC adreslerini gösterir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr
+</code></pre></div>
+<p>Ağ arayüzlerini ve IP adreslerini kısa formatta gösterir.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>Bir sunucuya erişemediğimizde ilk kontrollerden
+biri ağ arayüzünün durumunu ve IP adresini
+incelemektir.</p>
+</div>
+<hr />
+<h2 id="6-access-point-ap">6. Access Point (AP)</h2>
+<p>Kablosuz cihazların yerel ağa bağlanmasını
+sağlayan ağ cihazıdır.</p>
+<h3 id="gercek-hayat-ornegi_3">Gerçek hayat örneği</h3>
+<p>Bir üniversitede farklı katlara yerleştirilen
+Wi-Fi erişim noktaları sayesinde öğrenciler
+üniversitenin ağına bağlanabilir.</p>
+<h3 id="router-ile-fark">Router ile farkı</h3>
+<p>Access Point kablosuz ağ erişimi sağlar.</p>
+<p>Router farklı ağlar arasında yönlendirme yapar.</p>
+<p>Ev tipi kablosuz router'lar bu iki görevi
+aynı cihaz içerisinde gerçekleştirebilir.</p>
+<hr />
+<h2 id="7-modem">7. Modem</h2>
+<p>İnternet servis sağlayıcısının kullandığı
+iletişim ortamı ile yerel ağ arasındaki
+sinyal dönüşümünü sağlayan cihazdır.</p>
+<h3 id="isp-nedir">ISP nedir?</h3>
+<p>Internet Service Provider (İnternet Servis Sağlayıcısı),
+internete erişim hizmeti sunan kuruluştur.</p>
+<h3 id="modem-ve-router-fark">Modem ve Router farkı</h3>
+<ul>
+<li>Modem: Servis sağlayıcısının bağlantı ortamına erişim sağlar.</li>
+<li>Router: Farklı ağlar arasında veri yönlendirir.</li>
+<li>Switch: Yerel ağdaki cihazları birbirine bağlar.</li>
+<li>Access Point: Kablosuz ağ erişimi sağlar.</li>
+</ul>
+<p>Evde modem olarak adlandırdığımız cihazlar
+çoğunlukla bu işlevlerden birkaçını bir arada sunar.</p>
+<hr />
+<h2 id="8-virtual-network-devices">8. Virtual Network Devices</h2>
+<p>DevOps ortamlarında ağ cihazlarının her zaman
+fiziksel olması gerekmez.</p>
+<p>Yazılım tabanlı ağ bileşenleri de kullanılabilir.</p>
+<table>
+<thead>
+<tr>
+<th>Bileşen</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual Switch</td>
+<td>Sanal makineler arasında ağ iletişimi</td>
+</tr>
+<tr>
+<td>Virtual NIC</td>
+<td>Sanal makinenin ağ arayüzü</td>
+</tr>
+<tr>
+<td>Linux Bridge</td>
+<td>Ağ arayüzlerini Layer 2 seviyesinde bağlamak</td>
+</tr>
+<tr>
+<td>Virtual Router</td>
+<td>Sanal ağlar arasında yönlendirme</td>
+</tr>
+</tbody>
+</table>
+<h3 id="docker-ornegi">Docker örneği</h3>
+<p>Docker, Linux üzerinde varsayılan bridge ağını
+kullanarak container'ların birbirleriyle
+haberleşmesini sağlayabilir.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls
+</code></pre></div>
+<p>Docker ağlarını listeler.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>bridge
+</code></pre></div>
+<p>Varsayılan bridge ağının yapılandırmasını gösterir.</p>
+<p>Bu komutların çalışması için Docker'ın kurulu
+ve çalışıyor olması gerekir.</p>
+<p>Docker Networking bölümünde bu konuyu
+daha ayrıntılı inceleyeceğiz.</p>
+<hr />
+<h2 id="9-mini-lab-ag-sorunu-tespit-etme">9. Mini Lab — Ağ Sorunu Tespit Etme</h2>
+<h3 id="senaryo">Senaryo</h3>
+<p>Bir Linux sunucusunun internete erişemediğini düşünelim.</p>
+<p>Sorunun nereden kaynaklandığını araştırıyoruz.</p>
+<h3 id="adm-1-ag-arayuzlerini-kontrol-et">Adım 1 — Ağ arayüzlerini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>İlgili ağ arayüzü aktif mi?</p>
+<h3 id="adm-2-ip-adresini-kontrol-et">Adım 2 — IP adresini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr<span class="w"> </span>show
+</code></pre></div>
+<p>Sunucu uygun bir IP adresine sahip mi?</p>
+<h3 id="adm-3-routing-tablosunu-kontrol-et">Adım 3 — Routing tablosunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Default route (varsayılan rota) var mı?</p>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>default via 192.168.1.1 dev eth0
+</code></pre></div>
+<p>Bu çıktı, daha özel bir rota bulunmadığında
+paketlerin 192.168.1.1 adresindeki gateway'e
+eth0 arayüzü üzerinden gönderileceğini belirtir.</p>
+<h3 id="adm-4-gateway-erisimini-test-et">Adım 4 — Gateway erişimini test et</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.1.1
+</code></pre></div>
+<p>Kendi sistemindeki gateway adresini kullanmalısın.</p>
+<h3 id="adm-5-harici-ip-adresine-erisimi-test-et">Adım 5 — Harici IP adresine erişimi test et</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">1</span>.1.1.1
+</code></pre></div>
+<h3 id="adm-6-alan-ad-uzerinden-erisimi-test-et">Adım 6 — Alan adı üzerinden erişimi test et</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
+</code></pre></div>
+<p>IP adresine erişebildiğimiz halde alan adı
+üzerinden erişemiyorsak DNS ayarlarını da
+kontrol etmeliyiz.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Ping başarısızlığı tek başına ağın çalışmadığını
+kanıtlamaz. ICMP trafiği engellenmiş olabilir.</p>
+<p>Curl hatası da DNS, TCP, TLS veya HTTP
+kaynaklı olabilir. Hata mesajı incelenmelidir.</p>
+</div>
+<hr />
+<h2 id="10-sozlu-mulakat-sorular">10. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Router nedir?</summary>
+<p>Farklı ağları birbirine bağlayan ve IP paketlerini
+hedef ağa doğru yönlendiren cihazdır.</p>
+</details>
+<details class="question">
+<summary>Switch nedir?</summary>
+<p>Yerel ağdaki cihazları birbirine bağlayan ve
+Ethernet frame'lerini ileten cihazdır.</p>
+</details>
+<details class="question">
+<summary>Router ve switch arasındaki temel fark nedir?</summary>
+<p>Klasik switch MAC adresleriyle ağ içi iletişim,
+router IP adresleriyle ağlar arası iletişim sağlar.</p>
+</details>
+<details class="question">
+<summary>Switch hangi OSI katmanında çalışır?</summary>
+<p>Klasik switch Layer 2, yani Data Link katmanında
+çalışır. Layer 3 switch'ler routing de yapabilir.</p>
+</details>
+<details class="question">
+<summary>Router hangi tabloyu kullanır?</summary>
+<p>Routing Table, yani yönlendirme tablosunu kullanır.</p>
+</details>
+<details class="question">
+<summary>NIC nedir?</summary>
+<p>Bir cihazın ağa bağlanmasını sağlayan fiziksel
+veya sanal ağ arayüzüdür.</p>
+</details>
+<details class="question">
+<summary>Ağ cihazlarının fiziksel olması zorunlu mudur?</summary>
+<p>Hayır. Virtual switch, virtual router ve virtual NIC
+gibi sanal ağ bileşenleri kullanılabilir.</p>
+</details>
+<details class="question">
+<summary>Linux sunucusunun IP adresini nasıl öğrenirsin?</summary>
+<p>ip addr show veya ip -br addr komutuyla öğrenirim.</p>
+</details>
+<details class="question">
+<summary>Linux sunucusunun routing tablosunu nasıl görürsün?</summary>
+<p>ip route komutunu kullanırım.</p>
+</details>
+<details class="question">
+<summary>Bir sunucu internete erişemiyorsa ilk neyi kontrol edersin?</summary>
+<p>Ağ arayüzünü, IP adresini, routing tablosunu,
+gateway erişimini ve ardından DNS gibi diğer
+bileşenleri kontrol ederim.</p>
+</details>
+<details class="question">
+<summary>Access Point ve router aynı şey midir?</summary>
+<p>Hayır. Access Point kablosuz ağ erişimi sağlar.
+Router farklı ağlar arasında yönlendirme yapar.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>End Device</td>
+<td>Verinin kaynağı veya hedefi</td>
+</tr>
+<tr>
+<td>Intermediary Device</td>
+<td>Ağ iletişimini sağlayan ara cihaz</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>MAC — Layer 2</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>IP — Layer 3</td>
+</tr>
+<tr>
+<td>NIC</td>
+<td>Ağ arayüzü</td>
+</tr>
+<tr>
+<td>Access Point</td>
+<td>Kablosuz ağ erişimi</td>
+</tr>
+<tr>
+<td>Modem</td>
+<td>Servis sağlayıcısı bağlantısı</td>
+</tr>
+<tr>
+<td>ISP</td>
+<td>İnternet servis sağlayıcısı</td>
+</tr>
+<tr>
+<td>Virtual Switch</td>
+<td>Sanal ağ anahtarı</td>
+</tr>
+<tr>
+<td>ip addr</td>
+<td>IP ve ağ arayüzü bilgileri</td>
+</tr>
+<tr>
+<td>ip link</td>
+<td>Ağ arayüzlerinin durumu</td>
+</tr>
+<tr>
+<td>ip route</td>
+<td>Yönlendirme tablosu</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Kaynak:</strong> Cisco Networking Essentials 3.0,
+Module 2 ve Module 4 — Ağ bileşenleri.</p>
+<p>Sanal ağ cihazları, ayrıntılı çalışma mantığı,
+DevOps senaryoları, Linux komutları ve mülakat
+soruları ek çalışma notlarıdır.</p>
+<hr />
+<h2 id="11-mac-address">11. MAC Address</h2>
+<p>MAC (Media Access Control) Address, ağ arayüzlerini Data Link Layer seviyesinde tanımlamak için kullanılan adrestir.</p>
+<p>Ethernet ağlarında genellikle 48 bit uzunluğundadır ve hexadecimal olarak gösterilir.</p>
+<p>Örnek:</p>
+<p><code>00:1A:2B:3C:4D:5E</code></p>
+<p>Switch cihazları Ethernet frame'lerini iletirken MAC adreslerinden yararlanır.</p>
+<h2 id="ip-address-ve-mac-address-fark">IP Address ve MAC Address Farkı</h2>
+<table>
+<thead>
+<tr>
+<th>IP Address</th>
+<th>MAC Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 3</td>
+<td>Layer 2</td>
+</tr>
+<tr>
+<td>Mantıksal adres</td>
+<td>Ağ arayüzü adresi</td>
+</tr>
+<tr>
+<td>Router tarafından kullanılır</td>
+<td>Switch tarafından kullanılır</td>
+</tr>
+<tr>
+<td>Ağlar arasında iletişim sağlar</td>
+<td>Yerel ağda frame iletiminde kullanılır</td>
+</tr>
+<tr>
+<td>Değişebilir</td>
+<td>Yazılımsal olarak da değiştirilebilir</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda Kalsın</p>
+<p>IP adresi, verinin hangi ağdaki hedefe ulaşacağını belirlemeye yardımcı olur.</p>
+<p>MAC adresi, Ethernet üzerindeki bir sonraki yerel hedefe frame gönderilmesini sağlar.</p>
+</div>
+<hr />
+<h2 id="arp-address-resolution-protocol">ARP (Address Resolution Protocol)</h2>
+<p>ARP, yerel ağda bilinen bir IPv4 adresine karşılık gelen MAC adresini bulmak için kullanılan protokoldür.</p>
+<p>Bir cihaz hedefin IPv4 adresini biliyor olabilir. Ancak Ethernet frame'ini gönderebilmek için hedefin veya bir sonraki ağ cihazının MAC adresine de ihtiyaç duyar.</p>
+<p>ARP bu ihtiyacı karşılar.</p>
+<h2 id="arp-nasl-calsr">ARP Nasıl Çalışır?</h2>
+<p>Aynı yerel ağda bulunan iki Linux sunucusu düşünelim.</p>
+<table>
+<thead>
+<tr>
+<th>Cihaz</th>
+<th>IP Address</th>
+<th>MAC Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server A</td>
+<td>192.168.1.10</td>
+<td>00:AA:AA:AA:AA:01</td>
+</tr>
+<tr>
+<td>Server B</td>
+<td>192.168.1.20</td>
+<td>00:BB:BB:BB:BB:02</td>
+</tr>
+</tbody>
+</table>
+<p>Server A, Server B ile iletişim kurmak istiyor ancak MAC adresini bilmiyor.</p>
+<h3 id="1-arp-request">1. ARP Request</h3>
+<p>Server A yerel ağa broadcast mesajı gönderir.</p>
+<p>Mesajın anlamı:</p>
+<p>192.168.1.20 IP adresi kime ait?</p>
+<p>MAC adresini bana bildir.</p>
+<p>ARP Request için kullanılan Ethernet broadcast adresi:</p>
+<p><code>FF:FF:FF:FF:FF:FF</code></p>
+<h3 id="2-arp-reply">2. ARP Reply</h3>
+<p>Server B, kendi MAC adresini Server A'ya bildirir.</p>
+<p>Bu cevap normal koşullarda unicast olarak gönderilir.</p>
+<h3 id="3-arp-cache">3. ARP Cache</h3>
+<p>Server A öğrendiği IP ve MAC adresi eşleşmesini geçici olarak saklar.</p>
+<h3 id="4-data-transmission">4. Data Transmission</h3>
+<p>Server A artık Server B'ye uygun Ethernet frame'lerini gönderebilir.</p>
+<hr />
+<h2 id="arp-cache-nedir">ARP Cache Nedir?</h2>
+<p>Öğrenilen IPv4 ve MAC adresi eşleşmelerinin geçici olarak saklandığı tablodur.</p>
+<p>Her iletişim öncesinde yeniden ARP Request gönderilmesini önlemeye yardımcı olur.</p>
+<p>Örnek:</p>
+<table>
+<thead>
+<tr>
+<th>IP Address</th>
+<th>MAC Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192.168.1.1</td>
+<td>00:AA:BB:CC:DD:01</td>
+</tr>
+<tr>
+<td>192.168.1.20</td>
+<td>00:BB:BB:BB:BB:02</td>
+</tr>
+</tbody>
+</table>
+<h3 id="linux-uzerinde-arp-tablosunu-goruntuleme">Linux Üzerinde ARP Tablosunu Görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neigh
+</code></pre></div>
+<p>Alternatif eski komut:</p>
+<div class="highlight"><pre><span></span><code>arp<span class="w"> </span>-a
+</code></pre></div>
+<h3 id="windows-uzerinde-arp-tablosunu-goruntuleme">Windows Üzerinde ARP Tablosunu Görüntüleme</h3>
+<div class="highlight"><pre><span></span><code><span class="n">arp</span> <span class="n">-a</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">DevOps İçin Önemli</p>
+<p>Modern Linux sistemlerinde ip neigh komutunu öğrenmek daha faydalıdır.</p>
+</div>
+<hr />
+<h2 id="hedef-farkl-bir-agdaysa-ne-olur">Hedef Farklı Bir Ağdaysa Ne Olur?</h2>
+<p>Server A'nın IP adresi:</p>
+<p><code>192.168.1.10/24</code></p>
+<p>Default Gateway:</p>
+<p><code>192.168.1.1</code></p>
+<p>Uzak sunucunun IP adresi:</p>
+<p><code>10.0.0.20</code></p>
+<p>Server A, uzak sunucunun MAC adresini ARP ile bulmaya çalışmaz.</p>
+<p>Bunun yerine default gateway'in MAC adresini öğrenir ve Ethernet frame'ini gateway'e gönderir.</p>
+<p>IP paketinin hedef adresi uzak sunucunun IP adresi olarak kalır.</p>
+<div class="admonition warning">
+<p class="admonition-title">Çok Önemli</p>
+<p>ARP yerel bağlantıda çalışır.</p>
+<p>Router cihazları normal koşullarda ARP broadcast mesajlarını başka ağlara iletmez.</p>
+</div>
+<hr />
+<h2 id="arp-ve-dns-fark">ARP ve DNS Farkı</h2>
+<table>
+<thead>
+<tr>
+<th>ARP</th>
+<th>DNS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4 adresinden MAC adresini bulur</td>
+<td>Alan adından IP adresini bulabilir</td>
+</tr>
+<tr>
+<td>Yerel ağda çalışır</td>
+<td>Yerel ve uzak DNS sunucularıyla çalışabilir</td>
+</tr>
+<tr>
+<td>Ethernet iletişiminde kullanılır</td>
+<td>İsim çözümlemesinde kullanılır</td>
+</tr>
+</tbody>
+</table>
+<p>Örnek DNS çözümlemesi:</p>
+<p><code>example.com -&gt; 93.184.216.34</code></p>
+<p>Örnek ARP çözümlemesi:</p>
+<p><code>192.168.1.1 -&gt; 00:AA:BB:CC:DD:01</code></p>
+<hr />
+<h2 id="arp-spoofing">ARP Spoofing</h2>
+<p>ARP mesajlarının güvenilirliğini kötüye kullanan bir ağ saldırısı türüdür.</p>
+<p>Saldırgan, sahte IP ve MAC adresi eşleşmeleri oluşturarak ağ trafiğinin yanlış cihaza yönlendirilmesine neden olabilir.</p>
+<p>Olası sonuçları:</p>
+<ul>
+<li>Ağ trafiğinin ele geçirilmesi.</li>
+<li>Man-in-the-Middle saldırıları.</li>
+<li>Bağlantı kesintileri.</li>
+</ul>
+<p>Korunma yöntemleri:</p>
+<ul>
+<li>Network Segmentation.</li>
+<li>Dynamic ARP Inspection destekleyen ağ cihazları.</li>
+<li>Ağ trafiğinin izlenmesi.</li>
+<li>HTTPS ve SSH gibi şifreli protokollerin kullanılması.</li>
+</ul>
+<p>Şifreleme, ARP Spoofing saldırısını doğrudan engellemez ancak iletişim içeriğinin korunmasına yardımcı olur.</p>
+<hr />
+<h2 id="ipv6-ve-arp">IPv6 ve ARP</h2>
+<p>IPv6, ARP protokolünü kullanmaz.</p>
+<p>Bunun yerine NDP (Neighbor Discovery Protocol) mekanizmasından yararlanır.</p>
+<p>NDP, ICMPv6 mesajlarını kullanır.</p>
+<hr />
+<h2 id="gercek-hayatta-devops-troubleshooting">Gerçek Hayatta DevOps — Troubleshooting</h2>
+<p>Bir şirketin aynı yerel ağda bulunan iki Linux sunucusunun iletişim kuramadığını düşünelim.</p>
+<p>Server A:</p>
+<p><code>192.168.1.10</code></p>
+<p>Server B:</p>
+<p><code>192.168.1.20</code></p>
+<h3 id="1-ip-adresini-kontrol-et">1. IP adresini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr
+</code></pre></div>
+<h3 id="2-routing-table-kontrol-et">2. Routing Table kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<h3 id="3-baglanty-test-et">3. Bağlantıyı test et</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">192</span>.168.1.20
+</code></pre></div>
+<h3 id="4-neighbor-table-kontrol-et">4. Neighbor Table kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neigh
+</code></pre></div>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.20 dev eth0 FAILED
+</code></pre></div>
+<p>FAILED durumu, komşu adresinin çözümlenemediğini gösterebilir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Hedef sunucu kapalı olabilir.</li>
+<li>Yanlış IP adresi kullanılmış olabilir.</li>
+<li>Ağ arayüzü çalışmıyor olabilir.</li>
+<li>VLAN yapılandırması hatalı olabilir.</li>
+<li>Layer 2 bağlantı problemi olabilir.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Troubleshooting</p>
+<p>Ping başarısızlığı tek başına ARP problemi olduğunu kanıtlamaz.</p>
+<p>Firewall, routing veya ICMP kısıtlamaları da kontrol edilmelidir.</p>
+</div>
+<hr />
+<h2 id="sozlu-mulakat-sorular">Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>ARP nedir?</summary>
+<p>Yerel ağda bilinen IPv4 adresine karşılık gelen MAC adresini bulmak için kullanılan protokoldür.</p>
+</details>
+<details class="question">
+<summary>ARP Request hangi iletişim türünü kullanır?</summary>
+<p>Broadcast.</p>
+</details>
+<details class="question">
+<summary>ARP Reply hangi iletişim türünü kullanır?</summary>
+<p>Normal koşullarda Unicast.</p>
+</details>
+<details class="question">
+<summary>ARP Cache ne işe yarar?</summary>
+<p>Öğrenilen IPv4 ve MAC adresi eşleşmelerini geçici olarak saklar.</p>
+</details>
+<details class="question">
+<summary>ARP ve DNS arasındaki fark nedir?</summary>
+<p>DNS alan adını IP adresine çözümleyebilir. ARP ise yerel ağdaki IPv4 adresine karşılık gelen MAC adresini bulur.</p>
+</details>
+<details class="question">
+<summary>Uzak bir ağdaki sunucuya erişirken hangi MAC adresi kullanılır?</summary>
+<p>Yerel Ethernet bağlantısında bir sonraki ağ cihazının, genellikle default gateway'in MAC adresi kullanılır.</p>
+</details>
+<details class="question">
+<summary>Linux üzerinde ARP tablosunu nasıl incelersin?</summary>
+<p>ip neigh komutu ile.</p>
+</details>
+<details class="question">
+<summary>IPv6 ARP kullanır mı?</summary>
+<p>Hayır. IPv6, Neighbor Discovery Protocol kullanır.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

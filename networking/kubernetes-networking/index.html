@@ -1,0 +1,4766 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../docker-networking/">
+      
+      
+        <link rel="next" href="../../devops/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Kubernetes Networking - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kubernetes-networking" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kubernetes Networking
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-kubernetes-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Kubernetes nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-docker-ve-kubernetes-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Docker ve Kubernetes farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kubernetes-cluster-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kubernetes Cluster nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Kubernetes Cluster nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worker-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker Node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pod-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pod nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Pod nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-kubernetes-network-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kubernetes Network Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kubernetes-iletisim-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Kubernetes iletişim türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cni-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. CNI nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. CNI nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-cni-cozumleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın CNI çözümleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cilium-ve-ebpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cilium ve eBPF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pod-ip-adresleri-neden-dogrudan-kullanlmaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pod IP adresleri neden doğrudan kullanılmaz?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-kubernetes-service-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Kubernetes Service nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-labels-ve-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Labels ve Selectors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Labels ve Selectors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pod-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Selector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kubernetes-service-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Kubernetes Service türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-clusterip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. ClusterIP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. ClusterIP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım alanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-nodeport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. NodePort
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. NodePort">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-loadbalancer-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. LoadBalancer Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. LoadBalancer Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-externalname-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. ExternalName Service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-port-targetport-ve-nodeport-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. port, targetPort ve nodePort farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. port, targetPort ve nodePort farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-ile-karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ile karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-deployment-ve-service-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Deployment ve Service farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-endpointslice-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. EndpointSlice nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. EndpointSlice nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrol komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-kube-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. kube-proxy nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-kubernetes-dns-ve-coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Kubernetes DNS ve CoreDNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Kubernetes DNS ve CoreDNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-servisler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek servisler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-kayt-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS kayıt yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-namespace-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Namespace nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Namespace nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#namespace-listeleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace listeleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#namespace-icerisindeki-podlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace içerisindeki Pod'lar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farkl-namespacee-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farklı namespace'e erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-ingress-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Ingress nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Ingress nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-ingress-ve-ingress-controller-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Ingress ve Ingress Controller farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-ingress-yaml-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Ingress YAML örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-gateway-api-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Gateway API nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-network-policy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Network Policy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Network Policy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingress-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#egress-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Egress Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-network-policy-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Network Policy örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-default-deny-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Default Deny Network Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-kubernetes-health-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Kubernetes Health Probes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29. Kubernetes Health Probes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#liveness-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liveness Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#readiness-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-readiness-probe-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Readiness Probe örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-kubectl-port-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. kubectl port-forward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-kubernetes-networking-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Kubernetes Networking komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="32. Kubernetes Networking komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nodelar-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node'ları görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-ip-adreslerini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod IP adreslerini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-listesini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service listesini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tum-namespacelerdeki-serviceler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tüm namespace'lerdeki Service'ler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-loglarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod loglarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-icerisinde-komut-calstrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container içerisinde komut çalıştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingress-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-policy-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Policy kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#endpointslice-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EndpointSlice kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cluster-olaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cluster olaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-kubernetes-networking-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        33. Kubernetes Networking Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="33. Kubernetes Networking Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1-servicee-erisilemiyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1 — Service'e erişilemiyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2-dns-cozumlemesi-calsmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2 — DNS çözümlemesi çalışmıyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3-ingress-calsmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3 — Ingress çalışmıyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4-loadbalancer-external-ip-pending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4 — LoadBalancer EXTERNAL-IP Pending
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-mini-lab-kubernetes-deployment-ve-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        34. Mini Lab — Kubernetes Deployment ve Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="34. Mini Lab — Kubernetes Deployment ve Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gereksinimler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gereksinimler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dosya-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Dosya oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        web.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-kaynaklar-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Kaynakları oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-deployment-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Deployment durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-pod-ip-adreslerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Pod IP adreslerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-servicei-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Service'i incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-endpointslice-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — EndpointSlice incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-yerel-makineden-eris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Yerel makineden eriş
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-8-cluster-icinden-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 8 — Cluster içinden erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-9-horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 9 — Horizontal Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-10-self-healing-testi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 10 — Self-Healing testi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-11-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 11 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        35. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-kubernetes-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Kubernetes nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-docker-ve-kubernetes-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Docker ve Kubernetes farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-kubernetes-cluster-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Kubernetes Cluster nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Kubernetes Cluster nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worker-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker Node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pod-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pod nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Pod nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-kubernetes-network-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kubernetes Network Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-kubernetes-iletisim-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Kubernetes iletişim türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-cni-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. CNI nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. CNI nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-cni-cozumleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın CNI çözümleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cilium-ve-ebpf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cilium ve eBPF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-pod-ip-adresleri-neden-dogrudan-kullanlmaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Pod IP adresleri neden doğrudan kullanılmaz?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-kubernetes-service-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Kubernetes Service nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-labels-ve-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Labels ve Selectors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Labels ve Selectors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pod-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Selector
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-kubernetes-service-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Kubernetes Service türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-clusterip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. ClusterIP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. ClusterIP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım alanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-nodeport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. NodePort
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. NodePort">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-loadbalancer-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. LoadBalancer Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. LoadBalancer Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-externalname-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. ExternalName Service
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-port-targetport-ve-nodeport-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. port, targetPort ve nodePort farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. port, targetPort ve nodePort farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-ile-karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ile karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-deployment-ve-service-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Deployment ve Service farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-endpointslice-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. EndpointSlice nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. EndpointSlice nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kontrol komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-kube-proxy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. kube-proxy nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-kubernetes-dns-ve-coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Kubernetes DNS ve CoreDNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Kubernetes DNS ve CoreDNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-servisler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek servisler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-kayt-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS kayıt yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-namespace-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Namespace nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Namespace nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#namespace-listeleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace listeleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#namespace-icerisindeki-podlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Namespace içerisindeki Pod'lar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farkl-namespacee-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farklı namespace'e erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-ingress-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Ingress nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Ingress nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-amaclar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım amaçları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-ingress-ve-ingress-controller-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Ingress ve Ingress Controller farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-ingress-yaml-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Ingress YAML örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-gateway-api-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Gateway API nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-network-policy-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Network Policy nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Network Policy nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingress-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#egress-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Egress Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-network-policy-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Network Policy örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-default-deny-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Default Deny Network Policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-kubernetes-health-probes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Kubernetes Health Probes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29. Kubernetes Health Probes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#liveness-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liveness Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#readiness-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readiness Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-readiness-probe-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Readiness Probe örneği
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-kubectl-port-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. kubectl port-forward
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-kubernetes-networking-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Kubernetes Networking komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="32. Kubernetes Networking komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nodelar-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node'ları görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-ip-adreslerini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod IP adreslerini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-listesini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service listesini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tum-namespacelerdeki-serviceler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tüm namespace'lerdeki Service'ler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pod-loglarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pod loglarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-icerisinde-komut-calstrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container içerisinde komut çalıştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingress-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingress kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-policy-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Policy kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#endpointslice-kaynaklarn-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EndpointSlice kaynaklarını görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cluster-olaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cluster olaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-kubernetes-networking-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        33. Kubernetes Networking Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="33. Kubernetes Networking Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1-servicee-erisilemiyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1 — Service'e erişilemiyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2-dns-cozumlemesi-calsmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2 — DNS çözümlemesi çalışmıyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3-ingress-calsmyor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3 — Ingress çalışmıyor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4-loadbalancer-external-ip-pending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4 — LoadBalancer EXTERNAL-IP Pending
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-mini-lab-kubernetes-deployment-ve-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        34. Mini Lab — Kubernetes Deployment ve Service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="34. Mini Lab — Kubernetes Deployment ve Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gereksinimler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gereksinimler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dosya-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Dosya oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        web.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-kaynaklar-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Kaynakları oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-deployment-durumunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Deployment durumunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-pod-ip-adreslerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Pod IP adreslerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-servicei-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Service'i incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-endpointslice-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — EndpointSlice incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-yerel-makineden-eris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Yerel makineden eriş
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-8-cluster-icinden-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 8 — Cluster içinden erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-9-horizontal-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 9 — Horizontal Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-10-self-healing-testi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 10 — Self-Healing testi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-11-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 11 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        35. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kubernetes-networking">Kubernetes Networking</h1>
+<h2 id="1-kubernetes-nedir">1. Kubernetes nedir?</h2>
+<p>Kubernetes (K8s), container
+tabanlı uygulamaların dağıtımını,
+ölçeklendirilmesini ve yönetimini
+otomatikleştiren bir container
+orchestration platformudur.</p>
+<p>Kubernetes ile:</p>
+<ul>
+<li>Container yönetimi.</li>
+<li>Automatic Scaling.</li>
+<li>Load Balancing.</li>
+<li>Service Discovery.</li>
+<li>Self-Healing.</li>
+<li>Deployment.</li>
+<li>Network Management.</li>
+</ul>
+<p>işlemleri gerçekleştirilebilir.</p>
+<p>Kubernetes'in kısaltması K8s'tir.</p>
+<hr />
+<h2 id="2-docker-ve-kubernetes-fark">2. Docker ve Kubernetes farkı</h2>
+<table>
+<thead>
+<tr>
+<th>Docker</th>
+<th>Kubernetes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container oluşturma ve çalıştırma</td>
+<td>Container tabanlı uygulamaları yönetme</td>
+</tr>
+<tr>
+<td>Image oluşturma</td>
+<td>Deployment yönetimi</td>
+</tr>
+<tr>
+<td>Container Networking</td>
+<td>Cluster Networking</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>Deployment ve Service</td>
+</tr>
+<tr>
+<td>Container seviyesinde yönetim</td>
+<td>Cluster seviyesinde yönetim</td>
+</tr>
+</tbody>
+</table>
+<p>Docker ve Kubernetes birbirinin
+doğrudan alternatifi değildir.</p>
+<p>Kubernetes, containerd ve CRI-O
+gibi uyumlu container runtime'ları
+kullanabilir.</p>
+<p>Docker ile oluşturulan uyumlu
+container image'ları Kubernetes
+ortamında çalıştırılabilir.</p>
+<hr />
+<h2 id="3-kubernetes-cluster-nedir">3. Kubernetes Cluster nedir?</h2>
+<p>Cluster, Kubernetes tarafından
+yönetilen makinelerden oluşan
+sistemdir.</p>
+<p>İki temel bileşeni vardır:</p>
+<ul>
+<li>Control Plane</li>
+<li>Worker Node</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Kubernetes Cluster
+|
+|-- Control Plane
+|
+|-- Worker Node 1
+|     |-- Pod A
+|     |-- Pod B
+|
+|-- Worker Node 2
+      |-- Pod C
+      |-- Pod D
+</code></pre></div>
+<h3 id="control-plane">Control Plane</h3>
+<p>Cluster'ın yönetiminden,
+planlamasından ve istenen
+durumun korunmasından sorumludur.</p>
+<h3 id="worker-node">Worker Node</h3>
+<p>Uygulamaların Pod'lar içerisinde
+çalıştırıldığı fiziksel veya
+sanal makinedir.</p>
+<hr />
+<h2 id="4-pod-nedir">4. Pod nedir?</h2>
+<p>Pod, Kubernetes içerisinde
+dağıtılabilen en küçük çalışma
+birimidir.</p>
+<p>Bir Pod içerisinde bir veya
+birden fazla container bulunabilir.</p>
+<div class="highlight"><pre><span></span><code>Pod
+|
+|-- Application Container
+|-- Sidecar Container
+</code></pre></div>
+<p>Aynı Pod içerisindeki
+container'lar ağ ortamını
+paylaşır.</p>
+<p>Bu nedenle:</p>
+<ul>
+<li>Aynı Pod IP adresini kullanırlar.</li>
+<li>Aynı port alanını paylaşırlar.</li>
+<li>localhost üzerinden birbirlerine
+  erişebilirler.</li>
+</ul>
+<h3 id="ornek">Örnek</h3>
+<div class="highlight"><pre><span></span><code>Pod IP: 10.244.1.5
+
+Application: Port 8000
+Sidecar: Port 9000
+</code></pre></div>
+<p>Application container,
+sidecar container'a şu adresle
+erişebilir:</p>
+<div class="highlight"><pre><span></span><code>localhost:9000
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Docker ile farkı</p>
+<p>Ayrı Docker container'ları
+normal bridge ağında kendi
+ağ ortamlarına sahiptir.</p>
+<p>Aynı Kubernetes Pod'u
+içerisindeki container'lar
+ağ ortamını paylaşır.</p>
+</div>
+<hr />
+<h2 id="5-kubernetes-network-model">5. Kubernetes Network Model</h2>
+<p>Kubernetes ağ modelinde temel
+beklentiler şunlardır:</p>
+<ul>
+<li>Her Pod kendi IP adresine
+  sahip olur.</li>
+<li>Pod'lar uygun ağ politikaları
+  kapsamında birbirleriyle
+  iletişim kurabilir.</li>
+<li>Pod'lar farklı node'larda
+  olsalar bile birbirlerine
+  erişebilir.</li>
+<li>Pod-to-Pod iletişiminde
+  NAT yapılması gerekmez.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Worker Node 1       Worker Node 2
+     |                    |
+   Pod A                Pod B
+10.244.1.5          10.244.2.8
+     |                    |
+     +---- Pod Network ---+
+</code></pre></div>
+<p>Bu iletişimin sağlanmasında
+CNI eklentileri önemli rol oynar.</p>
+<hr />
+<h2 id="6-kubernetes-iletisim-turleri">6. Kubernetes iletişim türleri</h2>
+<p>Kubernetes Networking içerisinde
+dört temel iletişim türü bulunur.</p>
+<table>
+<thead>
+<tr>
+<th>İletişim</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container-to-Container</td>
+<td>Aynı Pod içerisindeki iletişim</td>
+</tr>
+<tr>
+<td>Pod-to-Pod</td>
+<td>Farklı Pod'lar arasındaki iletişim</td>
+</tr>
+<tr>
+<td>Pod-to-Service</td>
+<td>Pod'un bir Service'e erişmesi</td>
+</tr>
+<tr>
+<td>External-to-Service</td>
+<td>Cluster dışından uygulamaya erişim</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">DevOps için önemli</p>
+<p>Bir bağlantı problemi yaşandığında
+önce hangi iletişim türünde
+problem olduğunu belirle.</p>
+</div>
+<hr />
+<h2 id="7-cni-nedir">7. CNI nedir?</h2>
+<p>CNI (Container Network Interface),
+container ağ bağlantılarının
+yapılandırılmasına yönelik
+standart bir arayüzdür.</p>
+<p>Kubernetes ortamında CNI
+eklentileri Pod ağının
+oluşturulmasına yardımcı olur.</p>
+<h3 id="yaygn-cni-cozumleri">Yaygın CNI çözümleri</h3>
+<ul>
+<li>Calico</li>
+<li>Cilium</li>
+<li>Flannel</li>
+<li>Antrea</li>
+</ul>
+<p>CNI çözümleri kullanılan
+teknolojiye göre şu görevleri
+gerçekleştirebilir:</p>
+<ul>
+<li>Pod IP adresi atama.</li>
+<li>Network Interface oluşturma.</li>
+<li>Pod-to-Pod iletişimi.</li>
+<li>Routing.</li>
+<li>Network Policy uygulama.</li>
+</ul>
+<p>Her CNI çözümü aynı özellikleri
+desteklemek zorunda değildir.</p>
+<h3 id="cilium-ve-ebpf">Cilium ve eBPF</h3>
+<p>Cilium, eBPF teknolojisinden
+yararlanarak networking,
+güvenlik ve gözlemlenebilirlik
+özellikleri sunabilir.</p>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Başlangıçta CNI'ın ne işe
+yaradığını bilmek yeterlidir.</p>
+<p>eBPF, VXLAN ve BGP gibi
+ileri seviye konulara
+daha sonra çalışılabilir.</p>
+</div>
+<hr />
+<h2 id="8-pod-ip-adresleri-neden-dogrudan-kullanlmaz">8. Pod IP adresleri neden doğrudan kullanılmaz?</h2>
+<p>Pod'lar kalıcı değildir.</p>
+<p>Bir Pod silindiğinde veya yeniden
+oluşturulduğunda IP adresi
+değişebilir.</p>
+<div class="highlight"><pre><span></span><code>Old Pod: 10.244.1.5
+
+New Pod: 10.244.2.9
+</code></pre></div>
+<p>Bir uygulama doğrudan eski
+Pod IP adresini kullanıyorsa
+bağlantı başarısız olabilir.</p>
+<p>Bu problemi çözmek için
+Kubernetes Service kullanılır.</p>
+<hr />
+<h2 id="9-kubernetes-service-nedir">9. Kubernetes Service nedir?</h2>
+<p>Service, bir veya birden fazla
+Pod'a kararlı bir ağ erişim
+noktası sağlayan Kubernetes
+kaynağıdır.</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+   v
+Service
+   |
+   +-- Pod A
+   +-- Pod B
+   +-- Pod C
+</code></pre></div>
+<p>Pod IP adresleri değişse bile
+Service üzerinden uygulamaya
+erişilmeye devam edilebilir.</p>
+<p>Service kullanım amaçları:</p>
+<ul>
+<li>Service Discovery.</li>
+<li>Kararlı ağ erişimi.</li>
+<li>Trafik dağıtımı.</li>
+<li>Uygulamalar arası iletişim.</li>
+<li>Pod IP değişikliklerini yönetme.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">DevOps için çok önemli</p>
+<p>Uygulamalar arasında bağlantı
+kurarken değişebilen Pod IP
+adresleri yerine Service
+isimlerini kullan.</p>
+</div>
+<hr />
+<h2 id="10-labels-ve-selectors">10. Labels ve Selectors</h2>
+<p>Kubernetes Service, hangi
+Pod'lara trafik göndereceğini
+genellikle label ve selector
+bilgileriyle belirler.</p>
+<h3 id="pod-label">Pod Label</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">labels</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+</code></pre></div>
+<h3 id="service-selector">Service Selector</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">selector</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+</code></pre></div>
+<p>Service, selector ile eşleşen
+Pod'ları hedef olarak kullanabilir.</p>
+<div class="highlight"><pre><span></span><code>Service Selector: app=backend
+            |
+            +-- Pod A: app=backend
+            +-- Pod B: app=backend
+
+                Pod C: app=database
+                (Eşleşmez)
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Sık yapılan hata</p>
+<p>Service selector ile Pod
+label bilgileri eşleşmiyorsa
+Service'in uygun hedefi
+bulunmayabilir.</p>
+</div>
+<hr />
+<h2 id="11-kubernetes-service-turleri">11. Kubernetes Service türleri</h2>
+<table>
+<thead>
+<tr>
+<th>Service Type</th>
+<th>Kullanım amacı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClusterIP</td>
+<td>Cluster içi erişim</td>
+</tr>
+<tr>
+<td>NodePort</td>
+<td>Node IP ve port üzerinden erişim</td>
+</tr>
+<tr>
+<td>LoadBalancer</td>
+<td>Harici yük dengeleyici entegrasyonu</td>
+</tr>
+<tr>
+<td>ExternalName</td>
+<td>Harici DNS adına yönlendirme</td>
+</tr>
+</tbody>
+</table>
+<p>Başlangıç seviyesinde en önemli
+Service türleri:</p>
+<ul>
+<li>ClusterIP</li>
+<li>NodePort</li>
+<li>LoadBalancer</li>
+</ul>
+<hr />
+<h2 id="12-clusterip">12. ClusterIP</h2>
+<p>ClusterIP, Kubernetes Service
+için varsayılan Service türüdür.</p>
+<p>Uygulamaya cluster içerisinden
+erişilmesini sağlar.</p>
+<div class="highlight"><pre><span></span><code>Frontend Pod
+      |
+      v
+Backend Service
+ClusterIP: 10.96.0.20
+      |
+      +-- Backend Pod A
+      +-- Backend Pod B
+</code></pre></div>
+<h3 id="ornek-service">Örnek Service</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend-service</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIP</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+</code></pre></div>
+<p>Burada:</p>
+<ul>
+<li>Service adı: backend-service</li>
+<li>Service portu: 80</li>
+<li>Pod uygulama portu: 8000</li>
+</ul>
+<p>Cluster içerisindeki uygun
+bir Pod şu adresle erişebilir:</p>
+<div class="highlight"><pre><span></span><code>http://backend-service:80
+</code></pre></div>
+<p>ClusterIP, normal koşullarda
+cluster dışından doğrudan
+erişilebilir değildir.</p>
+<h3 id="kullanm-alanlar">Kullanım alanları</h3>
+<ul>
+<li>Backend API.</li>
+<li>PostgreSQL.</li>
+<li>Redis.</li>
+<li>Internal Microservices.</li>
+</ul>
+<hr />
+<h2 id="13-nodeport">13. NodePort</h2>
+<p>NodePort, bir Service'e node
+üzerindeki belirli bir port
+aracılığıyla erişim sağlar.</p>
+<p>Varsayılan NodePort aralığı:</p>
+<div class="highlight"><pre><span></span><code>30000 - 32767
+</code></pre></div>
+<p>Bu aralık cluster
+yapılandırmasına göre
+değiştirilebilir.</p>
+<h3 id="ornek_1">Örnek</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web-service</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodePort</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30080</span>
+</code></pre></div>
+<p>İstek yolu:</p>
+<div class="highlight"><pre><span></span><code>Client
+   |
+Node IP:30080
+   |
+Service:80
+   |
+Pod:80
+</code></pre></div>
+<p>Örnek erişim adresi:</p>
+<div class="highlight"><pre><span></span><code>http://192.168.1.10:30080
+</code></pre></div>
+<p>Node IP adresinin erişilebilir
+olması ve ağ güvenlik
+kurallarının bağlantıya izin
+vermesi gerekir.</p>
+<div class="admonition note">
+<p class="admonition-title">Production ortamı</p>
+<p>Web uygulamalarını doğrudan
+NodePort ile yayınlamak
+yerine çoğu mimaride
+LoadBalancer, Ingress veya
+Gateway çözümleri tercih edilir.</p>
+</div>
+<hr />
+<h2 id="14-loadbalancer-service">14. LoadBalancer Service</h2>
+<p>LoadBalancer türü, uygun altyapı
+desteğiyle Service için harici
+bir yük dengeleyici
+oluşturulmasını sağlayabilir.</p>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+External Load Balancer
+   |
+Kubernetes Service
+   |
+   +-- Pod A
+   +-- Pod B
+   +-- Pod C
+</code></pre></div>
+<h3 id="ornek_2">Örnek</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web-service</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LoadBalancer</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</code></pre></div>
+<p>Cloud ortamlarında uygun
+entegrasyonlar sayesinde
+harici load balancer
+oluşturulabilir.</p>
+<p>Örnek ortamlar:</p>
+<ul>
+<li>AWS EKS</li>
+<li>Azure AKS</li>
+<li>Google GKE</li>
+</ul>
+<p>Yerel veya bare-metal cluster
+ortamlarında ek çözümler
+gerekebilir.</p>
+<p>Örneğin MetalLB.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>LoadBalancer Service
+oluşturmak her ortamda
+otomatik olarak harici
+IP adresi alınacağını
+garanti etmez.</p>
+<p>Cloud ortamlarında maliyet
+oluşturabilir.</p>
+</div>
+<hr />
+<h2 id="15-externalname-service">15. ExternalName Service</h2>
+<p>ExternalName, bir Kubernetes
+Service adını başka bir
+DNS adına eşlemek için
+kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">external-api</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ExternalName</span>
+<span class="w">  </span><span class="nt">externalName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api.example.com</span>
+</code></pre></div>
+<p>DNS üzerinden CNAME benzeri
+bir yönlendirme sağlanır.</p>
+<p>Diğer Service türleri gibi
+Pod'lara trafik dağıtmaz.</p>
+<hr />
+<h2 id="16-port-targetport-ve-nodeport-fark">16. port, targetPort ve nodePort farkı</h2>
+<p>Kubernetes Networking içerisinde
+en çok karıştırılan kavramlardan
+biridir.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ports</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">    </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+<span class="w">    </span><span class="nt">nodePort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30080</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>port</td>
+<td>Service'in sunduğu port</td>
+</tr>
+<tr>
+<td>targetPort</td>
+<td>Pod içerisindeki hedef uygulama portu</td>
+</tr>
+<tr>
+<td>nodePort</td>
+<td>Node üzerinden erişim portu</td>
+</tr>
+</tbody>
+</table>
+<p>İstek yolu:</p>
+<div class="highlight"><pre><span></span><code>Node:30080
+    |
+Service:80
+    |
+Pod:8000
+</code></pre></div>
+<h3 id="docker-ile-karslastrma">Docker ile karşılaştırma</h3>
+<p>Docker:</p>
+<div class="highlight"><pre><span></span><code>-p 8080:80
+</code></pre></div>
+<p>Kubernetes:</p>
+<div class="highlight"><pre><span></span><code>nodePort -&gt; port -&gt; targetPort
+</code></pre></div>
+<p>İki sistemin port yönlendirme
+mantıkları benzer amaçlara
+hizmet edebilir ancak aynı
+mekanizma değildir.</p>
+<hr />
+<h2 id="17-deployment-ve-service-fark">17. Deployment ve Service farkı</h2>
+<p>Deployment, uygulamanın istenen
+sayıda Pod ile çalıştırılmasını
+ve güncellenmesini yönetir.</p>
+<p>Service ise bu Pod'lara
+ağ üzerinden erişim sağlar.</p>
+<div class="highlight"><pre><span></span><code>Deployment
+   |
+   +-- Pod A
+   +-- Pod B
+   +-- Pod C
+
+Service
+   |
+   +-- Pod A
+   +-- Pod B
+   +-- Pod C
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Deployment</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod yönetimi</td>
+<td>Ağ erişimi</td>
+</tr>
+<tr>
+<td>Replica sayısı</td>
+<td>Trafik dağıtımı</td>
+</tr>
+<tr>
+<td>Rolling Update</td>
+<td>Service Discovery</td>
+</tr>
+<tr>
+<td>Uygulama yaşam döngüsü</td>
+<td>Kararlı erişim noktası</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="18-endpointslice-nedir">18. EndpointSlice nedir?</h2>
+<p>EndpointSlice, bir Service'in
+ağ hedefleri hakkında bilgi
+tutan Kubernetes kaynağıdır.</p>
+<p>Service selector ile eşleşen
+Pod'ların IP adresleri ve
+hazır olma durumları gibi
+bilgileri içerebilir.</p>
+<h3 id="kontrol-komutu">Kontrol komutu</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices
+</code></pre></div>
+<p>Belirli bir Service için:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices<span class="w"> </span>-l<span class="w"> </span>kubernetes.io/service-name<span class="o">=</span>backend-service
+</code></pre></div>
+<p>Service'e erişilemiyorsa
+EndpointSlice kaynaklarının
+incelenmesi önemlidir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Troubleshooting</p>
+<p>Service var ancak uygun
+endpoint bulunmuyorsa
+Pod durumunu, readiness
+kontrolünü ve selector
+bilgilerini incele.</p>
+</div>
+<hr />
+<h2 id="19-kube-proxy-nedir">19. kube-proxy nedir?</h2>
+<p>kube-proxy, Kubernetes
+node'larında Service ağ
+kurallarının uygulanmasına
+yardımcı olan bileşendir.</p>
+<p>Service adresine gelen
+trafiğin uygun backend
+hedeflerine ulaşmasını
+sağlayan mekanizmalarda
+rol oynar.</p>
+<p>Kullanılan altyapıya göre
+iptables veya nftables gibi
+Linux ağ mekanizmalarından
+yararlanabilir.</p>
+<p>Bazı CNI çözümleri kube-proxy
+yerine alternatif Service
+trafik yönetimi sağlayabilir.</p>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Şimdilik kube-proxy'nin
+Service trafiğindeki
+görevini bilmek yeterlidir.</p>
+</div>
+<hr />
+<h2 id="20-kubernetes-dns-ve-coredns">20. Kubernetes DNS ve CoreDNS</h2>
+<p>Kubernetes ortamında
+Service Discovery için
+DNS kullanılır.</p>
+<p>CoreDNS, Kubernetes
+cluster'larında yaygın
+olarak kullanılan DNS
+çözümüdür.</p>
+<h3 id="ornek-servisler">Örnek servisler</h3>
+<div class="highlight"><pre><span></span><code>backend-service
+database-service
+redis-service
+</code></pre></div>
+<p>Backend uygulaması PostgreSQL'e
+şu adresle bağlanabilir:</p>
+<div class="highlight"><pre><span></span><code>database-service:5432
+</code></pre></div>
+<p>Aynı namespace içerisinde
+kısa Service adı kullanılabilir.</p>
+<h3 id="dns-kayt-yaps">DNS kayıt yapısı</h3>
+<div class="highlight"><pre><span></span><code>service-name.namespace.svc.cluster.local
+</code></pre></div>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>database-service.default.svc.cluster.local
+</code></pre></div>
+<p>cluster.local yaygın varsayılan
+cluster domain'idir ancak
+değiştirilebilir.</p>
+<div class="admonition success">
+<p class="admonition-title">DevOps için önemli</p>
+<p>Docker Compose servis isimleri
+ile Kubernetes Service DNS
+mantığı benzer amaçlara
+hizmet eder.</p>
+</div>
+<hr />
+<h2 id="21-namespace-nedir">21. Namespace nedir?</h2>
+<p>Namespace, Kubernetes
+kaynaklarının mantıksal olarak
+gruplandırılmasını sağlar.</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>Cluster
+|
+|-- development
+|-- testing
+|-- production
+</code></pre></div>
+<p>Farklı namespace'lerde
+aynı isimde Service
+oluşturulabilir.</p>
+<h3 id="namespace-listeleme">Namespace listeleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>namespaces
+</code></pre></div>
+<h3 id="namespace-icerisindeki-podlar">Namespace içerisindeki Pod'lar</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>production
+</code></pre></div>
+<h3 id="farkl-namespacee-erisim">Farklı namespace'e erişim</h3>
+<p>Development namespace'indeki
+bir Pod, production namespace
+içerisindeki API Service'e
+şu isimle erişebilir:</p>
+<div class="highlight"><pre><span></span><code>api-service.production
+</code></pre></div>
+<p>Ağ politikalarının bağlantıya
+izin vermesi gerekir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Namespace tek başına
+ağ izolasyonu sağlamaz.</p>
+<p>Ağ erişimini sınırlandırmak
+için Network Policy gibi
+mekanizmalar kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="22-ingress-nedir">22. Ingress nedir?</h2>
+<p>Ingress, cluster dışından gelen
+HTTP ve HTTPS trafiğinin
+Kubernetes Service'lerine
+yönlendirilmesi için kurallar
+tanımlayan Kubernetes kaynağıdır.</p>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+Ingress Controller
+   |
+   +-- Frontend Service
+   |
+   +-- Backend Service
+</code></pre></div>
+<h3 id="kullanm-amaclar">Kullanım amaçları</h3>
+<ul>
+<li>Domain bazlı yönlendirme.</li>
+<li>URL path bazlı yönlendirme.</li>
+<li>HTTPS yönetimi.</li>
+<li>Merkezi HTTP trafik yönetimi.</li>
+<li>Reverse Proxy.</li>
+</ul>
+<h3 id="ornek_3">Örnek</h3>
+<div class="highlight"><pre><span></span><code>example.com/      -&gt; frontend-service
+
+example.com/api/  -&gt; backend-service
+</code></pre></div>
+<p>Bu yapı sayesinde farklı
+uygulamalar tek bir giriş
+noktası üzerinden sunulabilir.</p>
+<hr />
+<h2 id="23-ingress-ve-ingress-controller-fark">23. Ingress ve Ingress Controller farkı</h2>
+<p>Ingress, trafik yönlendirme
+kurallarını tanımlar.</p>
+<p>Ingress Controller, bu
+kuralları uygulayan
+yazılımdır.</p>
+<table>
+<thead>
+<tr>
+<th>Ingress</th>
+<th>Ingress Controller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kubernetes kaynağı</td>
+<td>Çalışan yazılım</td>
+</tr>
+<tr>
+<td>Routing kuralları</td>
+<td>Kuralları uygulama</td>
+</tr>
+<tr>
+<td>YAML ile tanımlanır</td>
+<td>Cluster'da çalıştırılır</td>
+</tr>
+</tbody>
+</table>
+<p>Örnek controller çözümleri:</p>
+<ul>
+<li>Traefik</li>
+<li>HAProxy Kubernetes Ingress Controller</li>
+<li>Contour</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Yalnızca Ingress YAML
+dosyası oluşturmak yeterli
+değildir.</p>
+<p>Uyumlu bir Ingress Controller
+kurulmuş ve yapılandırılmış
+olmalıdır.</p>
+</div>
+<hr />
+<h2 id="24-ingress-yaml-ornegi">24. Ingress YAML örneği</h2>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">application-ingress</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ingressClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik</span>
+<span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.com</span>
+<span class="w">      </span><span class="nt">http</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">paths</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="w">            </span><span class="nt">pathType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Prefix</span>
+<span class="w">            </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">service</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend-service</span>
+<span class="w">                </span><span class="nt">port</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">number</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/api</span>
+<span class="w">            </span><span class="nt">pathType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Prefix</span>
+<span class="w">            </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">service</span><span class="p">:</span>
+<span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend-service</span>
+<span class="w">                </span><span class="nt">port</span><span class="p">:</span>
+<span class="w">                  </span><span class="nt">number</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</code></pre></div>
+<p>Bu örnekte:</p>
+<ul>
+<li>example.com/ frontend'e gider.</li>
+<li>example.com/api backend'e gider.</li>
+</ul>
+<p>ingressClassName değeri
+cluster'daki gerçek IngressClass
+ile eşleşmelidir.</p>
+<p>İlgili Service'lerin mevcut
+olması gerekir.</p>
+<p>Bu örnek URL path bilgisini
+otomatik olarak silmez.</p>
+<p>Backend'in /api yolunu
+karşılayabilmesi veya uygun
+rewrite yapılandırmasının
+yapılması gerekir.</p>
+<hr />
+<h2 id="25-gateway-api-nedir">25. Gateway API nedir?</h2>
+<p>Gateway API, Kubernetes
+ortamında trafik yönetimi
+için geliştirilmiş bir API
+kaynakları ailesidir.</p>
+<p>Ingress'e göre daha esnek
+ve ayrıntılı trafik
+yönlendirme özellikleri
+sunmayı hedefler.</p>
+<p>Temel kaynaklarından bazıları:</p>
+<ul>
+<li>GatewayClass</li>
+<li>Gateway</li>
+<li>HTTPRoute</li>
+<li>GRPCRoute</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Client
+   |
+Gateway
+   |
+HTTPRoute
+   |
+Service
+   |
+Pods
+</code></pre></div>
+<p>Gateway API'nin çalışması
+için uygun bir controller
+ve gerekli API kaynakları
+bulunmalıdır.</p>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Önce Service ve Ingress
+mantığını öğren.</p>
+<p>Daha sonra Gateway API
+üzerinde uygulamalı çalış.</p>
+</div>
+<hr />
+<h2 id="26-network-policy-nedir">26. Network Policy nedir?</h2>
+<p>Network Policy, Pod'lar
+arasındaki ağ erişiminin
+kontrol edilmesini sağlayan
+Kubernetes kaynağıdır.</p>
+<p>Şu sorulara cevap verebilir:</p>
+<ul>
+<li>Hangi Pod hangi Pod'a erişebilir?</li>
+<li>Hangi portlara izin verilir?</li>
+<li>Hangi namespace'lerden erişilebilir?</li>
+<li>Pod dışarıya bağlantı kurabilir mi?</li>
+</ul>
+<h3 id="ingress-traffic">Ingress Traffic</h3>
+<p>Pod'a gelen ağ trafiğidir.</p>
+<h3 id="egress-traffic">Egress Traffic</h3>
+<p>Pod'dan çıkan ağ trafiğidir.</p>
+<div class="highlight"><pre><span></span><code>Ingress -&gt; Pod -&gt; Egress
+</code></pre></div>
+<p>Network Policy'nin uygulanması
+için kullanılan ağ çözümünün
+bu özelliği desteklemesi gerekir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Network Policy içerisindeki
+ingress terimi ile Kubernetes
+Ingress kaynağı aynı şey değildir.</p>
+</div>
+<hr />
+<h2 id="27-network-policy-ornegi">27. Network Policy örneği</h2>
+<p>Bir PostgreSQL Pod'una yalnızca
+backend Pod'larının erişmesini
+istediğimizi düşünelim.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database-access</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">podSelector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database</span>
+
+<span class="w">  </span><span class="nt">policyTypes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+
+<span class="w">  </span><span class="nt">ingress</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">podSelector</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">          </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5432</span>
+</code></pre></div>
+<p>Bu politika, seçilen database
+Pod'larının gelen trafiğini
+sınırlandırır.</p>
+<p>Aynı namespace içerisindeki
+app=backend etiketli Pod'ların
+5432 TCP portuna erişmesine
+izin verir.</p>
+<p>Diğer politikalar ek izinler
+sağlayabilir.</p>
+<div class="highlight"><pre><span></span><code>Backend  -&gt; Database :5432  ALLOW
+
+Frontend -&gt; Database :5432  DENY
+</code></pre></div>
+<p>Bu örnekte başka izin veren
+politika olmadığı varsayılmıştır.</p>
+<hr />
+<h2 id="28-default-deny-network-policy">28. Default Deny Network Policy</h2>
+<p>Bir namespace içerisindeki
+tüm Pod'lara gelen trafiği
+varsayılan olarak sınırlandırmak
+için kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default-deny-ingress</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">  </span><span class="nt">policyTypes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+</code></pre></div>
+<p>Gerekli bağlantılar daha sonra
+ayrı Network Policy kaynakları
+ile açıkça tanımlanabilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Production ortamı</p>
+<p>Default Deny politikaları
+uygulama iletişimini kesebilir.</p>
+<p>Gerekli bağlantılar
+belirlenmeden uygulanmamalıdır.</p>
+<p>Egress trafiği de
+sınırlandırılıyorsa DNS
+erişimi unutulmamalıdır.</p>
+</div>
+<hr />
+<h2 id="29-kubernetes-health-probes">29. Kubernetes Health Probes</h2>
+<p>Kubernetes, container'ların
+sağlık ve hazır olma
+durumlarını değerlendirmek
+için probe mekanizmaları sunar.</p>
+<h3 id="liveness-probe">Liveness Probe</h3>
+<p>Container'ın sağlıklı şekilde
+çalışıp çalışmadığını kontrol eder.</p>
+<p>Tekrarlanan başarısızlıklar
+container'ın yeniden
+başlatılmasına neden olabilir.</p>
+<h3 id="readiness-probe">Readiness Probe</h3>
+<p>Pod'un trafik almaya hazır
+olup olmadığını kontrol eder.</p>
+<p>Hazır olmayan Pod normal
+Service trafiğinin hedefi
+olmaktan çıkarılabilir.</p>
+<h3 id="startup-probe">Startup Probe</h3>
+<p>Yavaş başlayan uygulamaların
+başlatılma sürecini kontrol eder.</p>
+<p>Başarılı olana kadar liveness
+ve readiness kontrollerinin
+başlamasını engeller.</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Temel görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Liveness</td>
+<td>Uygulama sağlıklı mı?</td>
+</tr>
+<tr>
+<td>Readiness</td>
+<td>Trafik almaya hazır mı?</td>
+</tr>
+<tr>
+<td>Startup</td>
+<td>Uygulama başladı mı?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="30-readiness-probe-ornegi">30. Readiness Probe örneği</h2>
+<div class="highlight"><pre><span></span><code><span class="nt">readinessProbe</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">httpGet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/health</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+<span class="w">  </span><span class="nt">initialDelaySeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">  </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+</code></pre></div>
+<p>Kubernetes belirli aralıklarla
+uygulamanın /health adresini
+kontrol edebilir.</p>
+<p>Uygulamanın ilgili endpoint'i
+gerçekten sağlaması gerekir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Load Balancer bağlantısı</p>
+<p>Readiness Probe, hazır
+olmayan uygulamalara trafik
+gönderilmesini önlemeye
+yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="31-kubectl-port-forward">31. kubectl port-forward</h2>
+<p>Port Forward, yerel makineden
+bir Kubernetes Pod'una veya
+Service üzerinden seçilen
+bir Pod'a geçici erişim
+sağlamak için kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>service/web-service<span class="w"> </span><span class="m">8080</span>:80
+</code></pre></div>
+<p>Yerel erişim:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8080
+</code></pre></div>
+<p>Pod üzerinden erişim:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>pod/POD_NAME<span class="w"> </span><span class="m">8080</span>:80
+</code></pre></div>
+<p>Kullanım alanları:</p>
+<ul>
+<li>Development.</li>
+<li>Debugging.</li>
+<li>Geçici servis erişimi.</li>
+<li>Uygulama testi.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Port Forward kalıcı bir
+production yayınlama
+yöntemi değildir.</p>
+</div>
+<hr />
+<h2 id="32-kubernetes-networking-komutlar">32. Kubernetes Networking komutları</h2>
+<h3 id="nodelar-goruntuleme">Node'ları görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes<span class="w"> </span>-o<span class="w"> </span>wide
+</code></pre></div>
+<h3 id="pod-ip-adreslerini-goruntuleme">Pod IP adreslerini görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-o<span class="w"> </span>wide
+</code></pre></div>
+<h3 id="service-listesini-goruntuleme">Service listesini görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
+</code></pre></div>
+<h3 id="tum-namespacelerdeki-serviceler">Tüm namespace'lerdeki Service'ler</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-A
+</code></pre></div>
+<h3 id="service-detaylarn-inceleme">Service detaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>svc<span class="w"> </span>web-service
+</code></pre></div>
+<h3 id="pod-detaylarn-inceleme">Pod detaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>POD_NAME
+</code></pre></div>
+<h3 id="pod-loglarn-inceleme">Pod loglarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>POD_NAME
+</code></pre></div>
+<h3 id="container-icerisinde-komut-calstrma">Container içerisinde komut çalıştırma</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>POD_NAME<span class="w"> </span>--<span class="w"> </span>sh
+</code></pre></div>
+<h3 id="ingress-kaynaklarn-goruntuleme">Ingress kaynaklarını görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>ingress
+</code></pre></div>
+<h3 id="network-policy-kaynaklarn-goruntuleme">Network Policy kaynaklarını görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>networkpolicy
+</code></pre></div>
+<h3 id="endpointslice-kaynaklarn-goruntuleme">EndpointSlice kaynaklarını görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices
+</code></pre></div>
+<h3 id="cluster-olaylarn-inceleme">Cluster olaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>events<span class="w"> </span>--sort-by<span class="o">=</span>.metadata.creationTimestamp
+</code></pre></div>
+<hr />
+<h2 id="33-kubernetes-networking-troubleshooting">33. Kubernetes Networking Troubleshooting</h2>
+<h3 id="senaryo-1-servicee-erisilemiyor">Senaryo 1 — Service'e erişilemiyor</h3>
+<p>İlk olarak Pod durumunu kontrol et.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-o<span class="w"> </span>wide
+</code></pre></div>
+<p>Service durumunu incele.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
+</code></pre></div>
+<p>Service selector bilgisini kontrol et.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>svc<span class="w"> </span>backend-service
+</code></pre></div>
+<p>Pod label bilgilerini görüntüle.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>--show-labels
+</code></pre></div>
+<p>EndpointSlice kaynaklarını incele.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices<span class="w"> </span>-l<span class="w"> </span>kubernetes.io/service-name<span class="o">=</span>backend-service
+</code></pre></div>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Pod çalışıyor mu?</li>
+<li>Pod Ready durumda mı?</li>
+<li>Selector ve label eşleşiyor mu?</li>
+<li>targetPort doğru mu?</li>
+<li>Network Policy bağlantıya
+  izin veriyor mu?</li>
+</ul>
+<hr />
+<h3 id="senaryo-2-dns-cozumlemesi-calsmyor">Senaryo 2 — DNS çözümlemesi çalışmıyor</h3>
+<p>Geçici bir test Pod'u oluştur.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>dns-test<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--image<span class="o">=</span>busybox:1.36<span class="w"> </span>--<span class="w"> </span>sh
+</code></pre></div>
+<p>Pod içerisinde:</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>kubernetes.default
+</code></pre></div>
+<p>Uygulama Service'ini test et.</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>backend-service
+</code></pre></div>
+<p>DNS yapılandırmasını incele.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>CoreDNS Pod'larını kontrol et.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span>-l<span class="w"> </span>k8s-app<span class="o">=</span>kube-dns
+</code></pre></div>
+<p>Bu label yaygın Kubernetes
+kurulumlarında kullanılır.</p>
+<p>Cluster dağıtımına göre
+değişiklik gösterebilir.</p>
+<hr />
+<h3 id="senaryo-3-ingress-calsmyor">Senaryo 3 — Ingress çalışmıyor</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>ingress
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>ingress<span class="w"> </span>application-ingress
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>ingressclass
+</code></pre></div>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Ingress Controller çalışıyor mu?</li>
+<li>IngressClass doğru mu?</li>
+<li>Domain doğru IP adresine
+  çözümleniyor mu?</li>
+<li>Service mevcut mu?</li>
+<li>Service'in uygun endpoint'i
+  bulunuyor mu?</li>
+<li>TLS sertifikası doğru mu?</li>
+<li>Path yönlendirmesi doğru mu?</li>
+</ul>
+<hr />
+<h3 id="senaryo-4-loadbalancer-external-ip-pending">Senaryo 4 — LoadBalancer EXTERNAL-IP Pending</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
+</code></pre></div>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>NAME    TYPE           EXTERNAL-IP
+web     LoadBalancer   &lt;pending&gt;
+</code></pre></div>
+<p>Olası nedenler:</p>
+<ul>
+<li>Cloud Load Balancer
+  entegrasyonu bulunmuyor.</li>
+<li>Yerel cluster kullanılıyor.</li>
+<li>Altyapı yetkilendirmesi hatalı.</li>
+<li>Load Balancer oluşturma
+  işlemi henüz tamamlanmadı.</li>
+<li>Cloud kaynak limitleri aşıldı.</li>
+</ul>
+<p>Yerel ortamlarda geçici test
+için port-forward kullanılabilir.</p>
+<hr />
+<h2 id="34-mini-lab-kubernetes-deployment-ve-service">34. Mini Lab — Kubernetes Deployment ve Service</h2>
+<h3 id="amac">Amaç</h3>
+<p>Bir Nginx uygulamasını iki
+Pod ile çalıştırmak ve
+ClusterIP Service üzerinden
+erişim sağlamak.</p>
+<h3 id="gereksinimler">Gereksinimler</h3>
+<ul>
+<li>Docker Desktop Kubernetes,
+  Minikube veya kind gibi
+  çalışan bir Kubernetes cluster.</li>
+<li>kubectl.</li>
+</ul>
+<p>Öncelikle bağlantıyı kontrol et.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</code></pre></div>
+<h3 id="adm-1-dosya-olustur">Adım 1 — Dosya oluştur</h3>
+<div class="highlight"><pre><span></span><code>kubernetes-lab/
+    web.yaml
+</code></pre></div>
+<h3 id="webyaml">web.yaml</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Deployment</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web-deployment</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">metadata</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">containers</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">          </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">          </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">containerPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">          </span><span class="nt">readinessProbe</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">httpGet</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="w">              </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">            </span><span class="nt">periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+
+<span class="nn">---</span>
+
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Service</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web-service</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIP</span>
+<span class="w">  </span><span class="nt">selector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">web</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+</code></pre></div>
+<h3 id="adm-2-kaynaklar-olustur">Adım 2 — Kaynakları oluştur</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>web.yaml
+</code></pre></div>
+<h3 id="adm-3-deployment-durumunu-kontrol-et">Adım 3 — Deployment durumunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/web-deployment
+</code></pre></div>
+<h3 id="adm-4-pod-ip-adreslerini-incele">Adım 4 — Pod IP adreslerini incele</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-o<span class="w"> </span>wide
+</code></pre></div>
+<h3 id="adm-5-servicei-incele">Adım 5 — Service'i incele</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>web-service
+</code></pre></div>
+<h3 id="adm-6-endpointslice-incele">Adım 6 — EndpointSlice incele</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices<span class="w"> </span>-l<span class="w"> </span>kubernetes.io/service-name<span class="o">=</span>web-service
+</code></pre></div>
+<h3 id="adm-7-yerel-makineden-eris">Adım 7 — Yerel makineden eriş</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>service/web-service<span class="w"> </span><span class="m">8080</span>:80
+</code></pre></div>
+<p>Tarayıcıdan:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8080
+</code></pre></div>
+<p>Beklenen sonuç:</p>
+<p>Nginx varsayılan web sayfası.</p>
+<p>Port-forward komutu çalışırken
+terminal açık kalmalıdır.</p>
+<h3 id="adm-8-cluster-icinden-erisim">Adım 8 — Cluster içinden erişim</h3>
+<p>Yeni bir terminal aç.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>network-test<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--image<span class="o">=</span>busybox:1.36<span class="w"> </span>--<span class="w"> </span>sh
+</code></pre></div>
+<p>Test Pod'u içerisinde:</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>web-service
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>-qO-<span class="w"> </span>http://web-service
+</code></pre></div>
+<p>Beklenen sonuç:</p>
+<p>Service DNS adı çözümlenir
+ve Nginx HTML cevabı alınır.</p>
+<p>Test Pod'undan çık.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">exit</span>
+</code></pre></div>
+<h3 id="adm-9-horizontal-scaling">Adım 9 — Horizontal Scaling</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span>web-deployment<span class="w"> </span>--replicas<span class="o">=</span><span class="m">3</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-o<span class="w"> </span>wide
+</code></pre></div>
+<p>EndpointSlice kaynaklarını
+tekrar incele.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices<span class="w"> </span>-l<span class="w"> </span>kubernetes.io/service-name<span class="o">=</span>web-service
+</code></pre></div>
+<p>Yeni Pod hazır olduğunda
+Service'in uygun hedefleri
+arasına eklenebilir.</p>
+<h3 id="adm-10-self-healing-testi">Adım 10 — Self-Healing testi</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods
+</code></pre></div>
+<p>Deployment'a ait bir Pod'un
+gerçek adını kullan.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>POD_NAME
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-w
+</code></pre></div>
+<p>Deployment, istenen replica
+sayısını korumak için yeni
+Pod oluşturabilir.</p>
+<p>Yeni Pod'un IP adresi
+değişebilir ancak Service
+adı aynı kalır.</p>
+<p>Port-forward seçilen Pod
+silinirse kesilebilir.</p>
+<p>Bu durumda komutu yeniden
+başlatmak gerekebilir.</p>
+<h3 id="adm-11-laboratuvar-temizle">Adım 11 — Laboratuvarı temizle</h3>
+<p>Port-forward ve watch
+komutlarını Ctrl+C ile durdur.</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>-f<span class="w"> </span>web.yaml
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Lab kazanımları</p>
+<p>Deployment.</p>
+<p>Pod Networking.</p>
+<p>ClusterIP Service.</p>
+<p>Labels ve Selectors.</p>
+<p>CoreDNS.</p>
+<p>Service Discovery.</p>
+<p>EndpointSlice.</p>
+<p>Port Forward.</p>
+<p>Horizontal Scaling.</p>
+<p>Self-Healing.</p>
+</div>
+<hr />
+<h2 id="35-sozlu-mulakat-sorular">35. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Kubernetes nedir?</summary>
+<p>Container tabanlı uygulamaların
+dağıtımını, ölçeklendirilmesini
+ve yönetimini otomatikleştiren
+orchestration platformudur.</p>
+</details>
+<details class="question">
+<summary>Pod nedir?</summary>
+<p>Kubernetes içerisinde
+dağıtılabilen en küçük
+çalışma birimidir.</p>
+</details>
+<details class="question">
+<summary>Aynı Pod içerisindeki container'lar nasıl iletişim kurar?</summary>
+<p>Ağ ortamını paylaştıkları
+için localhost ve ilgili
+port üzerinden iletişim
+kurabilirler.</p>
+</details>
+<details class="question">
+<summary>CNI nedir?</summary>
+<p>Container ağ bağlantılarının
+yapılandırılması için
+kullanılan standart arayüzdür.</p>
+</details>
+<details class="question">
+<summary>Kubernetes Service nedir?</summary>
+<p>Pod'lara kararlı ağ erişimi
+sağlayan Kubernetes kaynağıdır.</p>
+</details>
+<details class="question">
+<summary>Pod IP adresini neden doğrudan kullanmayız?</summary>
+<p>Pod yeniden oluşturulduğunda
+IP adresi değişebilir.</p>
+</details>
+<details class="question">
+<summary>ClusterIP nedir?</summary>
+<p>Cluster içerisinden erişim
+sağlayan varsayılan Service
+türüdür.</p>
+</details>
+<details class="question">
+<summary>NodePort nedir?</summary>
+<p>Node IP adresi ve belirli
+bir port üzerinden Service'e
+erişim sağlayan Service türüdür.</p>
+</details>
+<details class="question">
+<summary>LoadBalancer Service nedir?</summary>
+<p>Uygun altyapı desteğiyle
+harici load balancer
+entegrasyonu sağlayan
+Service türüdür.</p>
+</details>
+<details class="question">
+<summary>port ve targetPort farkı nedir?</summary>
+<p>port, Service'in sunduğu
+porttur.</p>
+<p>targetPort, Pod içerisindeki
+hedef uygulama portudur.</p>
+</details>
+<details class="question">
+<summary>CoreDNS nedir?</summary>
+<p>Kubernetes ortamında DNS
+çözümlemesi ve Service
+Discovery sağlayan yaygın
+DNS çözümüdür.</p>
+</details>
+<details class="question">
+<summary>Ingress nedir?</summary>
+<p>HTTP ve HTTPS trafiğinin
+Kubernetes Service'lerine
+yönlendirilmesi için
+kurallar tanımlayan kaynaktır.</p>
+</details>
+<details class="question">
+<summary>Ingress Controller nedir?</summary>
+<p>Ingress kurallarını uygulayan
+çalışan yazılımdır.</p>
+</details>
+<details class="question">
+<summary>Network Policy nedir?</summary>
+<p>Pod'ların gelen ve çıkan
+ağ trafiğini kontrol etmek
+için kullanılan kaynaktır.</p>
+</details>
+<details class="question">
+<summary>Namespace tek başına ağ izolasyonu sağlar mı?</summary>
+<p>Hayır. Ağ izolasyonu için
+uygun Network Policy veya
+başka güvenlik mekanizmaları
+gerekir.</p>
+</details>
+<details class="question">
+<summary>Readiness ve Liveness Probe farkı nedir?</summary>
+<p>Readiness, uygulamanın
+trafik almaya hazır olup
+olmadığını kontrol eder.</p>
+<p>Liveness, container'ın
+sağlıklı çalışıp çalışmadığını
+değerlendirir.</p>
+</details>
+<details class="question">
+<summary>Service var ama uygulamaya erişilemiyor. Ne yaparsın?</summary>
+<p>Pod durumunu, readiness
+kontrolünü, Service selector,
+EndpointSlice, targetPort,
+DNS ve Network Policy
+bilgilerini kontrol ederim.</p>
+</details>
+<details class="question">
+<summary>Pod silinirse Service IP adresi değişir mi?</summary>
+<p>Yalnızca Pod'un silinmesi
+normal koşullarda Service
+IP adresini değiştirmez.</p>
+</details>
+<details class="question">
+<summary>kubectl port-forward ne işe yarar?</summary>
+<p>Yerel makineden Kubernetes
+uygulamasına geçici erişim
+sağlar.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td>Kubernetes çalışma ortamı</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>Fiziksel veya sanal makine</td>
+</tr>
+<tr>
+<td>Pod</td>
+<td>En küçük dağıtım birimi</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Pod yaşam döngüsü yönetimi</td>
+</tr>
+<tr>
+<td>Replica</td>
+<td>Uygulama kopyası</td>
+</tr>
+<tr>
+<td>CNI</td>
+<td>Container ağ yapılandırma arayüzü</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Kararlı ağ erişim noktası</td>
+</tr>
+<tr>
+<td>ClusterIP</td>
+<td>Cluster içi erişim</td>
+</tr>
+<tr>
+<td>NodePort</td>
+<td>Node portu üzerinden erişim</td>
+</tr>
+<tr>
+<td>LoadBalancer</td>
+<td>Harici yük dengeleyici entegrasyonu</td>
+</tr>
+<tr>
+<td>ExternalName</td>
+<td>Harici DNS adı eşlemesi</td>
+</tr>
+<tr>
+<td>CoreDNS</td>
+<td>DNS ve Service Discovery</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Kaynakların mantıksal gruplandırılması</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Kaynak etiketi</td>
+</tr>
+<tr>
+<td>Selector</td>
+<td>Kaynak seçme mekanizması</td>
+</tr>
+<tr>
+<td>EndpointSlice</td>
+<td>Service hedef bilgileri</td>
+</tr>
+<tr>
+<td>kube-proxy</td>
+<td>Service ağ kuralları</td>
+</tr>
+<tr>
+<td>Ingress</td>
+<td>HTTP/HTTPS routing kuralları</td>
+</tr>
+<tr>
+<td>Ingress Controller</td>
+<td>Ingress kurallarını uygulama</td>
+</tr>
+<tr>
+<td>Gateway API</td>
+<td>Gelişmiş trafik yönetimi</td>
+</tr>
+<tr>
+<td>Network Policy</td>
+<td>Pod ağ erişim kontrolü</td>
+</tr>
+<tr>
+<td>Readiness Probe</td>
+<td>Trafik almaya hazır olma kontrolü</td>
+</tr>
+<tr>
+<td>Liveness Probe</td>
+<td>Container sağlık kontrolü</td>
+</tr>
+<tr>
+<td>Port Forward</td>
+<td>Geçici yerel erişim</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kubectl get nodes</td>
+<td>Node listesi</td>
+</tr>
+<tr>
+<td>kubectl get pods -o wide</td>
+<td>Pod ve IP bilgileri</td>
+</tr>
+<tr>
+<td>kubectl get svc</td>
+<td>Service listesi</td>
+</tr>
+<tr>
+<td>kubectl describe svc</td>
+<td>Service detayları</td>
+</tr>
+<tr>
+<td>kubectl get endpointslices</td>
+<td>Service hedefleri</td>
+</tr>
+<tr>
+<td>kubectl get ingress</td>
+<td>Ingress listesi</td>
+</tr>
+<tr>
+<td>kubectl get networkpolicy</td>
+<td>Ağ politikaları</td>
+</tr>
+<tr>
+<td>kubectl logs</td>
+<td>Container logları</td>
+</tr>
+<tr>
+<td>kubectl exec</td>
+<td>Container içinde komut</td>
+</tr>
+<tr>
+<td>kubectl port-forward</td>
+<td>Geçici yerel erişim</td>
+</tr>
+<tr>
+<td>kubectl apply -f</td>
+<td>Kaynak oluşturma veya güncelleme</td>
+</tr>
+<tr>
+<td>kubectl delete -f</td>
+<td>Tanımlanan kaynakları silme</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>Pod Networking.</p>
+<p>Service Discovery.</p>
+<p>ClusterIP, NodePort ve LoadBalancer.</p>
+<p>port, targetPort ve nodePort.</p>
+<p>Labels ve Selectors.</p>
+<p>CoreDNS.</p>
+<p>Ingress ve Ingress Controller.</p>
+<p>Network Policy.</p>
+<p>Readiness ve Liveness Probe.</p>
+<p>Kubernetes Networking Troubleshooting.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4860 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../ip-adresleri/">
+      
+      
+        <link rel="next" href="../tcp-udp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Subnetting & CIDR - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#subnetting-cidr-alt-aglara-bolme" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Subnetting & CIDR
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-subnet-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Subnet nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Subnet nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-subnetting-yaparz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden subnetting yaparız?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-subnet-mask-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Subnet Mask nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Subnet Mask nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cidr-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CIDR nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. CIDR nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sk-kullanlan-cidr-degerleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sık kullanılan CIDR değerleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-network-address-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Network Address nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Network Address nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-broadcast-address-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Broadcast Address nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Broadcast Address nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast türleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-broadcast-domain-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Broadcast Domain nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Broadcast Domain nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-kullanlan-islemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast kullanılan işlemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch-davrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch davranışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#router-davrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Router davranışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-buyuk-broadcast-domain-problemleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Büyük Broadcast Domain Problemleri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Büyük Broadcast Domain Problemleri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#olas-problemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası problemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-storm-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast Storm nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cozum-yontemleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çözüm yöntemleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-kullanlabilir-ip-adresi-hesaplama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Kullanılabilir IP Adresi Hesaplama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kullanılabilir IP Adresi Hesaplama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1 — /24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2 — /26
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hzl-hesaplama-tablosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hızlı hesaplama tablosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-bir-ag-alt-aglara-bolmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Bir Ağı Alt Ağlara Bölmek
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Bir Ağı Alt Ağlara Bölmek">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-iki-ip-ayn-agda-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. İki IP Aynı Ağda mı?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. İki IP Aynı Ağda mı?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-3-dikkat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 3 — Dikkat!
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-default-gateway-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Default Gateway nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Default Gateway nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-network-segmentation-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Network Segmentation nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Network Segmentation nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-network-segmentation-yaplr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden Network Segmentation yapılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aglar-neye-gore-ayrlabilir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağlar neye göre ayrılabilir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-ornegi-moviepick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps örneği — MoviePick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-mimari" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek mimari
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-guvenlik-kurallar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek güvenlik kuralları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blast-radius-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blast Radius nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-vlan-virtual-local-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. VLAN (Virtual Local Area Network)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. VLAN (Virtual Local Area Network)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-vlan-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek VLAN yapılandırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-ag-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek ağ yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inter-vlan-routing-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inter-VLAN Routing nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-access-port-ve-trunk-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Access Port ve Trunk Port
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Access Port ve Trunk Port">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#access-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Port
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trunk-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trunk Port
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ieee-8021q-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IEEE 802.1Q nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-vlan-ve-subnet-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. VLAN ve Subnet Arasındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-00000-ve-32-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. 0.0.0.0/0 ve /32 nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. 0.0.0.0/0 ve /32 nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#00000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0/0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi-aws-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği — AWS Security Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-aws-vpc-ve-subnet-mantg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. AWS VPC ve Subnet Mantığı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. AWS VPC ve Subnet Mantığı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Subnet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private Subnet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-adres-hesaplama-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS adres hesaplama farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-docker-networking-ve-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Docker Networking ve Subnet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Docker Networking ve Subnet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-aglarn-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ağlarını incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ozel-docker-ag-olusturmak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özel Docker ağı oluşturmak
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-overlapping-subnets-caksan-aglar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Overlapping Subnets — Çakışan Ağlar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Overlapping Subnets — Çakışan Ağlar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-kubernetes-ve-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Kubernetes ve CIDR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-network-segmentation-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Network Segmentation Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Network Segmentation Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-routing-tablosunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Routing tablosunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-hedef-icin-kullanlan-rotay-ogren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Hedef için kullanılan rotayı öğren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-ip-erisimini-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — IP erişimini test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-tcp-portunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — TCP portunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-guvenlik-kurallarn-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Güvenlik kurallarını kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-database-servisini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Database servisini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olas-hata-nedenleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası hata nedenleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-mini-lab-python-ile-subnet-hesaplama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Mini Lab — Python ile Subnet Hesaplama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Mini Lab — Python ile Subnet Hesaplama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iki-ipnin-ayn-agda-olup-olmadgn-kontrol-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İki IP'nin aynı ağda olup olmadığını kontrol etmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-ag-dort-subnete-bolmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir ağı dört subnet'e bölmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iki-agn-caksp-caksmadgn-kontrol-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İki ağın çakışıp çakışmadığını kontrol etmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference — Hap Bilgiler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kaynaklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaynaklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-subnet-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Subnet nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Subnet nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-subnetting-yaparz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden subnetting yaparız?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-subnet-mask-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Subnet Mask nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Subnet Mask nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cidr-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CIDR nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. CIDR nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sk-kullanlan-cidr-degerleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sık kullanılan CIDR değerleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-network-address-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Network Address nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Network Address nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-broadcast-address-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Broadcast Address nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Broadcast Address nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast türleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-broadcast-domain-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Broadcast Domain nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Broadcast Domain nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-kullanlan-islemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast kullanılan işlemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch-davrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch davranışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#router-davrans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Router davranışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-buyuk-broadcast-domain-problemleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Büyük Broadcast Domain Problemleri
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Büyük Broadcast Domain Problemleri">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#olas-problemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası problemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-storm-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast Storm nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cozum-yontemleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çözüm yöntemleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-kullanlabilir-ip-adresi-hesaplama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Kullanılabilir IP Adresi Hesaplama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Kullanılabilir IP Adresi Hesaplama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1 — /24
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2 — /26
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hzl-hesaplama-tablosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hızlı hesaplama tablosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-bir-ag-alt-aglara-bolmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Bir Ağı Alt Ağlara Bölmek
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Bir Ağı Alt Ağlara Bölmek">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-iki-ip-ayn-agda-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. İki IP Aynı Ağda mı?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. İki IP Aynı Ağda mı?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-3-dikkat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 3 — Dikkat!
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-default-gateway-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Default Gateway nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Default Gateway nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-network-segmentation-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Network Segmentation nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Network Segmentation nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-network-segmentation-yaplr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden Network Segmentation yapılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aglar-neye-gore-ayrlabilir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağlar neye göre ayrılabilir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-ornegi-moviepick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps örneği — MoviePick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-mimari" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek mimari
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-guvenlik-kurallar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek güvenlik kuralları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blast-radius-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blast Radius nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-vlan-virtual-local-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. VLAN (Virtual Local Area Network)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. VLAN (Virtual Local Area Network)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-vlan-yaplandrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek VLAN yapılandırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-ag-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek ağ yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inter-vlan-routing-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inter-VLAN Routing nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-access-port-ve-trunk-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Access Port ve Trunk Port
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Access Port ve Trunk Port">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#access-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Port
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trunk-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trunk Port
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ieee-8021q-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IEEE 802.1Q nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-vlan-ve-subnet-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. VLAN ve Subnet Arasındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-00000-ve-32-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. 0.0.0.0/0 ve /32 nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. 0.0.0.0/0 ve /32 nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#00000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0/0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /32
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi-aws-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği — AWS Security Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-aws-vpc-ve-subnet-mantg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. AWS VPC ve Subnet Mantığı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. AWS VPC ve Subnet Mantığı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Subnet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private Subnet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aws-adres-hesaplama-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AWS adres hesaplama farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-docker-networking-ve-subnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Docker Networking ve Subnet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Docker Networking ve Subnet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-aglarn-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ağlarını incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ozel-docker-ag-olusturmak" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özel Docker ağı oluşturmak
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-overlapping-subnets-caksan-aglar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Overlapping Subnets — Çakışan Ağlar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Overlapping Subnets — Çakışan Ağlar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-kubernetes-ve-cidr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Kubernetes ve CIDR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-network-segmentation-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Network Segmentation Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Network Segmentation Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-ip-adresini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — IP adresini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-routing-tablosunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Routing tablosunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-hedef-icin-kullanlan-rotay-ogren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Hedef için kullanılan rotayı öğren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-ip-erisimini-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — IP erişimini test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-tcp-portunu-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — TCP portunu kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-guvenlik-kurallarn-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Güvenlik kurallarını kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-database-servisini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Database servisini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olas-hata-nedenleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası hata nedenleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-mini-lab-python-ile-subnet-hesaplama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Mini Lab — Python ile Subnet Hesaplama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Mini Lab — Python ile Subnet Hesaplama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iki-ipnin-ayn-agda-olup-olmadgn-kontrol-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İki IP'nin aynı ağda olup olmadığını kontrol etmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-ag-dort-subnete-bolmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir ağı dört subnet'e bölmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iki-agn-caksp-caksmadgn-kontrol-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İki ağın çakışıp çakışmadığını kontrol etmek
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference — Hap Bilgiler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kaynaklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaynaklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="subnetting-cidr-alt-aglara-bolme">Subnetting &amp; CIDR — Alt Ağlara Bölme</h1>
+<h2 id="1-subnet-nedir">1. Subnet nedir?</h2>
+<p>Subnet (Subnetwork), daha büyük bir IP ağı
+içerisinde oluşturulan daha küçük bir ağdır.</p>
+<p>Subnetting ise bir ağı daha küçük alt ağlara
+bölme işlemidir.</p>
+<h3 id="neden-subnetting-yaparz">Neden subnetting yaparız?</h3>
+<ul>
+<li>Ağ yönetimini kolaylaştırmak.</li>
+<li>IP adreslerini daha verimli kullanmak.</li>
+<li>Broadcast trafiğini sınırlandırmaya yardımcı olmak.</li>
+<li>Farklı servisleri birbirinden ayırmak.</li>
+<li>Güvenlik politikalarını uygulamak.</li>
+</ul>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Büyük bir şirket binası düşünelim.</p>
+<p>Bütün çalışanları tek bir salona yerleştirmek
+yerine farklı departmanlara ayırıyoruz:</p>
+<ul>
+<li>Yazılım departmanı</li>
+<li>Muhasebe departmanı</li>
+<li>İnsan kaynakları</li>
+<li>Sistem yönetimi</li>
+</ul>
+<p>Subnetting de büyük bir ağı daha küçük ve
+yönetilebilir bölümlere ayırmaya benzer.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Bir şirketin bulut ortamındaki ağları:</p>
+<table>
+<thead>
+<tr>
+<th>Subnet</th>
+<th>Kullanım amacı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10.0.1.0/24</td>
+<td>Web sunucuları</td>
+</tr>
+<tr>
+<td>10.0.2.0/24</td>
+<td>Backend sunucuları</td>
+</tr>
+<tr>
+<td>10.0.3.0/24</td>
+<td>Veritabanı sunucuları</td>
+</tr>
+<tr>
+<td>10.0.4.0/24</td>
+<td>Monitoring sunucuları</td>
+</tr>
+</tbody>
+</table>
+<p>Her servis grubu farklı bir subnet içerisinde
+çalışabilir.</p>
+<p>Bu ağlar arasındaki iletişim routing ve
+güvenlik kurallarıyla yönetilebilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Subnetting tek başına güvenlik sağlamaz.</p>
+<p>Firewall ve erişim kuralları da gereklidir.</p>
+</div>
+<hr />
+<h2 id="2-subnet-mask-nedir">2. Subnet Mask nedir?</h2>
+<p>Subnet mask, IPv4 adresinin hangi bitlerinin
+network, hangi bitlerinin host bölümüne
+ait olduğunu belirler.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>IP Address:  192.168.1.10
+Subnet Mask: 255.255.255.0
+</code></pre></div>
+<p>Subnet mask'in binary gösterimi:</p>
+<div class="highlight"><pre><span></span><code>11111111.11111111.11111111.00000000
+</code></pre></div>
+<ul>
+<li>1 olan bitler: Network kısmı.</li>
+<li>0 olan bitler: Host kısmı.</li>
+</ul>
+<p>Bu örnekte ilk 24 bit network,
+son 8 bit host bölümüdür.</p>
+<div class="highlight"><pre><span></span><code>192.168.1 . 10
+---------   --
+ Network   Host
+</code></pre></div>
+<p>Bu ayrım yalnızca bu subnet mask için geçerlidir.</p>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>Bir Linux sunucusunun hangi IP ağına ait
+olduğunu anlamak için IP adresiyle birlikte
+subnet mask veya CIDR bilgisine bakılır.</p>
+<hr />
+<h2 id="3-cidr-nedir">3. CIDR nedir?</h2>
+<p>CIDR (Classless Inter-Domain Routing),
+IP adreslerini ve ağ prefix uzunluklarını
+göstermek için kullanılan sınıfsız adresleme
+ve yönlendirme yöntemidir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10/24
+</code></pre></div>
+<p>Buradaki /24, IP adresinin ilk 24 bitinin
+network prefix olduğunu belirtir.</p>
+<p>IPv4 toplam 32 bit olduğundan:</p>
+<div class="highlight"><pre><span></span><code>Network bits = 24
+
+Host bits = 32 - 24 = 8
+</code></pre></div>
+<h3 id="sk-kullanlan-cidr-degerleri">Sık kullanılan CIDR değerleri</h3>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Subnet Mask</th>
+<th>Toplam adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/8</td>
+<td>255.0.0.0</td>
+<td>16.777.216</td>
+</tr>
+<tr>
+<td>/16</td>
+<td>255.255.0.0</td>
+<td>65.536</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+</tr>
+<tr>
+<td>/31</td>
+<td>255.255.255.254</td>
+<td>2</td>
+</tr>
+<tr>
+<td>/32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>CIDR sayısı büyüdükçe ağ küçülür.</p>
+<p>/16 ağı, /24 ağından daha büyüktür.</p>
+<p>/32 tek bir IPv4 adresini belirtir.</p>
+</div>
+<hr />
+<h2 id="4-network-address-nedir">4. Network Address nedir?</h2>
+<p>Bir subnet'in kendisini tanımlayan adrestir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>IP Address: 192.168.1.15/24
+
+Network: 192.168.1.0/24
+</code></pre></div>
+<p>Network adresinde host bitlerinin tamamı 0'dır.</p>
+<p>Geleneksel IPv4 subnet'lerinde network adresi
+normal bir host adresi olarak kullanılmaz.</p>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir apartmanın tamamını temsil eden adres
+gibi düşünebiliriz.</p>
+<p>Daire numarası ise apartmanın içerisindeki
+belirli bir host'u temsil eder.</p>
+<hr />
+<h2 id="5-broadcast-address-nedir">5. Broadcast Address nedir?</h2>
+<p>Bir IPv4 subnet'indeki tüm host'lara yönelik
+broadcast iletişiminde kullanılan adrestir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>Network:   192.168.1.0/24
+
+Broadcast: 192.168.1.255
+</code></pre></div>
+<p>Broadcast adresinde host bitlerinin tamamı 1'dir.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Bir apartmanda yalnızca bir daireye mesaj
+göndermek yerine bütün dairelere anons
+yapılması gibi düşünülebilir.</p>
+<h3 id="broadcast-turleri">Broadcast türleri</h3>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directed Broadcast</td>
+<td>192.168.1.255 (/24 için)</td>
+</tr>
+<tr>
+<td>Limited Broadcast</td>
+<td>255.255.255.255</td>
+</tr>
+</tbody>
+</table>
+<p>Router'lar varsayılan olarak yerel broadcast
+trafiğini diğer ağlara iletmez.</p>
+<p>IPv6 protokolünde broadcast bulunmaz.</p>
+<hr />
+<h2 id="6-broadcast-domain-nedir">6. Broadcast Domain nedir?</h2>
+<p>Broadcast Domain (Yayın Alanı), bir cihazın
+gönderdiği Layer 2 broadcast mesajının
+ulaşabildiği ağ alanıdır.</p>
+<p>Aynı broadcast domain içerisindeki cihazlar
+birbirlerinin broadcast mesajlarını alabilir.</p>
+<h3 id="gercek-hayat-ornegi_3">Gerçek hayat örneği</h3>
+<p>Bir okulda 100 öğrencinin aynı salonda
+bulunduğunu düşünelim.</p>
+<p>Öğretmen bir duyuru yaptığında salondaki
+bütün öğrenciler bu duyuruyu duyar.</p>
+<p>Bu salon bir broadcast domain gibidir.</p>
+<p>Öğrencileri dört ayrı sınıfa ayırdığımızda
+bir sınıfta yapılan duyuru diğer sınıflara
+ulaşmaz.</p>
+<p>Her sınıf ayrı bir broadcast domain gibi
+düşünülebilir.</p>
+<h3 id="broadcast-kullanlan-islemler">Broadcast kullanılan işlemler</h3>
+<ul>
+<li>ARP Request</li>
+<li>DHCP Discover</li>
+<li>İlk DHCP Request gibi bazı DHCP mesajları</li>
+</ul>
+<h3 id="switch-davrans">Switch davranışı</h3>
+<div class="highlight"><pre><span></span><code>         Switch
+       /    |    \
+      /     |     \
+    PC-1   PC-2   PC-3
+</code></pre></div>
+<p>Bu cihazların aynı VLAN içerisinde
+bulunduğunu varsayalım.</p>
+<p>PC-1 bir ARP Request gönderdiğinde
+PC-2 ve PC-3 de bu broadcast frame'ini alır.</p>
+<p>Switch, broadcast frame'ini aynı VLAN
+içerisindeki uygun portlara iletir.</p>
+<p>Frame'in geldiği porta geri göndermez.</p>
+<h3 id="router-davrans">Router davranışı</h3>
+<div class="highlight"><pre><span></span><code>      Network A
+   192.168.1.0/24
+          |
+       Switch A
+          |
+        Router
+          |
+       Switch B
+          |
+      Network B
+   192.168.2.0/24
+</code></pre></div>
+<p>Network A içerisindeki yerel broadcast
+trafiği normal koşullarda Network B'ye
+aktarılmaz.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Switch = Broadcast trafiğini aynı VLAN
+içerisinde iletir.</p>
+<p>Router = Broadcast domain'leri ayırır.</p>
+</div>
+<hr />
+<h2 id="7-buyuk-broadcast-domain-problemleri">7. Büyük Broadcast Domain Problemleri</h2>
+<p>Çok fazla cihazın aynı broadcast domain
+içerisinde bulunması, broadcast trafiğinin
+artmasına neden olabilir.</p>
+<p>Örneğin 400 cihazın aynı yerel ağda
+bulunduğunu düşünelim.</p>
+<p>Bir cihaz broadcast mesajı gönderdiğinde
+aynı yayın alanındaki diğer cihazlar
+bu mesajı alır.</p>
+<p>Çok fazla broadcast trafiği oluşursa
+ağ performansı olumsuz etkilenebilir.</p>
+<h3 id="olas-problemler">Olası problemler</h3>
+<ul>
+<li>Gereksiz ağ trafiği.</li>
+<li>Bant genişliği tüketimi.</li>
+<li>Cihazların işlem yükünün artması.</li>
+<li>Ağ performansının düşmesi.</li>
+<li>Ağ problemlerinden daha fazla cihazın etkilenmesi.</li>
+</ul>
+<h3 id="broadcast-storm-nedir">Broadcast Storm nedir?</h3>
+<p>Broadcast trafiğinin kontrolsüz şekilde
+artarak ağ kaynaklarını tüketmesi durumudur.</p>
+<p>Özellikle Layer 2 döngüleri broadcast
+storm oluşmasına neden olabilir.</p>
+<h3 id="cozum-yontemleri">Çözüm yöntemleri</h3>
+<ul>
+<li>VLAN kullanmak.</li>
+<li>Ağı daha küçük bölümlere ayırmak.</li>
+<li>Broadcast domain'leri ayırmak.</li>
+<li>Layer 2 döngülerini önlemek.</li>
+<li>Ağ trafiğini izlemek.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Yalnızca IP adreslerini farklı subnet'lere
+ayırmak, Layer 2 broadcast domain'lerini
+otomatik olarak ayırmaz.</p>
+<p>VLAN, fiziksel ağ ayrımı veya uygun
+Layer 3 ağ sınırları gerekir.</p>
+</div>
+<hr />
+<h2 id="8-kullanlabilir-ip-adresi-hesaplama">8. Kullanılabilir IP Adresi Hesaplama</h2>
+<p>IPv4 adresleri 32 bit uzunluğundadır.</p>
+<p>Toplam adres sayısı:</p>
+<div class="highlight"><pre><span></span><code>2^(32 - CIDR)
+</code></pre></div>
+<p>Geleneksel IPv4 subnet'lerinde kullanılabilir
+host adresi sayısı:</p>
+<div class="highlight"><pre><span></span><code>2^(32 - CIDR) - 2
+</code></pre></div>
+<p>İki adres çıkarılmasının nedeni:</p>
+<ul>
+<li>Network Address</li>
+<li>Broadcast Address</li>
+</ul>
+<h3 id="ornek-1-24">Örnek 1 — /24</h3>
+<div class="highlight"><pre><span></span><code>Host bits = 32 - 24 = 8
+
+Toplam adres = 2^8 = 256
+
+Kullanılabilir adres = 256 - 2 = 254
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>192.168.1.0</td>
+</tr>
+<tr>
+<td>İlk host</td>
+<td>192.168.1.1</td>
+</tr>
+<tr>
+<td>Son host</td>
+<td>192.168.1.254</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>192.168.1.255</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ornek-2-26">Örnek 2 — /26</h3>
+<div class="highlight"><pre><span></span><code>Host bits = 32 - 26 = 6
+
+Toplam adres = 2^6 = 64
+
+Kullanılabilir adres = 64 - 2 = 62
+</code></pre></div>
+<p>192.168.1.0/26 ağı için:</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Adres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>192.168.1.0</td>
+</tr>
+<tr>
+<td>İlk host</td>
+<td>192.168.1.1</td>
+</tr>
+<tr>
+<td>Son host</td>
+<td>192.168.1.62</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>192.168.1.63</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hzl-hesaplama-tablosu">Hızlı hesaplama tablosu</h3>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Toplam IP</th>
+<th>Kullanılabilir Host</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/16</td>
+<td>65536</td>
+<td>65534</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>256</td>
+<td>254</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>64</td>
+<td>62</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">İstisnalar</p>
+<p>/31, point-to-point bağlantılarda iki
+adresin de kullanılmasına izin verebilir.</p>
+<p>/32 tek bir adresi ifade eder.</p>
+<p>Bulut sağlayıcıları ayrıca bazı IP
+adreslerini kendi hizmetleri için ayırabilir.</p>
+</div>
+<hr />
+<h2 id="9-bir-ag-alt-aglara-bolmek">9. Bir Ağı Alt Ağlara Bölmek</h2>
+<p>192.168.1.0/24 ağımız olduğunu düşünelim.</p>
+<p>Bu ağı dört eşit subnet'e bölmek istiyoruz.</p>
+<p>Dört subnet oluşturmak için host bölümünden
+iki bit kullanırız.</p>
+<div class="highlight"><pre><span></span><code>2^2 = 4 subnet
+
+Yeni CIDR = 24 + 2 = /26
+</code></pre></div>
+<p>Her subnet 64 adres içerir.</p>
+<table>
+<thead>
+<tr>
+<th>Subnet</th>
+<th>Host aralığı</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192.168.1.0/26</td>
+<td>.1 - .62</td>
+<td>.63</td>
+</tr>
+<tr>
+<td>192.168.1.64/26</td>
+<td>.65 - .126</td>
+<td>.127</td>
+</tr>
+<tr>
+<td>192.168.1.128/26</td>
+<td>.129 - .190</td>
+<td>.191</td>
+</tr>
+<tr>
+<td>192.168.1.192/26</td>
+<td>.193 - .254</td>
+<td>.255</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Bu dört subnet'i şu amaçlarla kullanabiliriz:</p>
+<ul>
+<li>Web servisleri</li>
+<li>Backend servisleri</li>
+<li>Veritabanları</li>
+<li>Monitoring servisleri</li>
+</ul>
+<p>Her grubun IP adresi aralığı farklı olur.</p>
+<hr />
+<h2 id="10-iki-ip-ayn-agda-m">10. İki IP Aynı Ağda mı?</h2>
+<h3 id="ornek-1">Örnek 1</h3>
+<div class="highlight"><pre><span></span><code>Server A: 192.168.1.10/24
+
+Server B: 192.168.1.20/24
+</code></pre></div>
+<p>Her iki sunucunun network adresi:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24
+</code></pre></div>
+<p>Bu nedenle aynı IP ağına aittirler.</p>
+<h3 id="ornek-2">Örnek 2</h3>
+<div class="highlight"><pre><span></span><code>Server A: 192.168.1.10/24
+
+Server B: 192.168.2.20/24
+</code></pre></div>
+<p>Network adresleri farklıdır.</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/24
+
+192.168.2.0/24
+</code></pre></div>
+<p>Bu ağlar arasındaki iletişim için
+routing gerekir.</p>
+<h3 id="ornek-3-dikkat">Örnek 3 — Dikkat!</h3>
+<div class="highlight"><pre><span></span><code>Server A: 192.168.1.10/26
+
+Server B: 192.168.1.70/26
+</code></pre></div>
+<p>İlk üç octet aynı olmasına rağmen bu
+sunucular farklı subnet'lerdedir.</p>
+<div class="highlight"><pre><span></span><code>Server A Network: 192.168.1.0/26
+
+Server B Network: 192.168.1.64/26
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>İki IP adresinin aynı ağda olup olmadığını
+anlamak için subnet mask veya CIDR
+bilgisine bakmak gerekir.</p>
+</div>
+<hr />
+<h2 id="11-default-gateway-nedir">11. Default Gateway nedir?</h2>
+<p>Bir cihazın kendi yerel ağı dışındaki
+hedeflere ulaşmak için kullandığı
+varsayılan yönlendirme noktasıdır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>IP Address:      192.168.1.10
+Subnet Mask:     255.255.255.0
+Default Gateway: 192.168.1.1
+</code></pre></div>
+<p>Sunucu aynı yerel ağdaki bir cihaza veri
+gönderirken doğrudan yerel ağ iletişimini
+kullanabilir.</p>
+<p>Farklı bir ağdaki hedefe veri gönderirken
+routing tablosunda daha özel bir rota yoksa
+default gateway kullanılır.</p>
+<h3 id="gercek-hayat-ornegi_4">Gerçek hayat örneği</h3>
+<p>Default gateway'i bir sitenin dış dünyaya
+açılan ana çıkış kapısı gibi düşünebiliriz.</p>
+<p>Site içerisindeki bir komşuya gitmek için
+ana çıkış kapısını kullanmamız gerekmez.</p>
+<p>Ancak başka bir mahalleye gitmek için
+siteden çıkmamız gerekir.</p>
+<h3 id="linux-komutu">Linux komutu</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>default via 192.168.1.1 dev eth0
+
+192.168.1.0/24 dev eth0
+</code></pre></div>
+<p>Bu çıktı sistemin varsayılan gateway'inin
+192.168.1.1 olduğunu gösterir.</p>
+<hr />
+<h2 id="12-network-segmentation-nedir">12. Network Segmentation nedir?</h2>
+<p>Network Segmentation, bir ağın daha küçük,
+yönetilebilir ve kontrol edilebilir
+bölümlere ayrılmasıdır.</p>
+<h3 id="neden-network-segmentation-yaplr">Neden Network Segmentation yapılır?</h3>
+<ul>
+<li>Ağ performansını iyileştirmek.</li>
+<li>Ağ yönetimini kolaylaştırmak.</li>
+<li>Gereksiz broadcast trafiğini azaltmak.</li>
+<li>Servisleri birbirinden ayırmak.</li>
+<li>Güvenlik politikalarını uygulamak.</li>
+<li>Arızaların etkisini sınırlandırmak.</li>
+</ul>
+<h3 id="aglar-neye-gore-ayrlabilir">Ağlar neye göre ayrılabilir?</h3>
+<table>
+<thead>
+<tr>
+<th>Yöntem</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Location</td>
+<td>İstanbul ve Ankara ofisleri</td>
+</tr>
+<tr>
+<td>Department</td>
+<td>Yazılım ve muhasebe</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>Backend ve database</td>
+</tr>
+<tr>
+<td>Device Type</td>
+<td>Sunucular ve bilgisayarlar</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Development, Test, Production</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-devops-ornegi-moviepick">Gerçek DevOps örneği — MoviePick</h3>
+<p>MoviePick uygulamasının gerçek bir sunucu
+altyapısında yayınlandığını düşünelim.</p>
+<p>Uygulamanın bütün bileşenlerini aynı ağda
+tutmak yerine farklı ağlara ayırabiliriz.</p>
+<table>
+<thead>
+<tr>
+<th>Ağ</th>
+<th>CIDR</th>
+<th>Servis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Network</td>
+<td>10.0.1.0/24</td>
+<td>Nginx</td>
+</tr>
+<tr>
+<td>Backend Network</td>
+<td>10.0.2.0/24</td>
+<td>Django</td>
+</tr>
+<tr>
+<td>Database Network</td>
+<td>10.0.3.0/24</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Monitoring Network</td>
+<td>10.0.4.0/24</td>
+<td>İzleme servisleri</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ornek-mimari">Örnek mimari</h3>
+<div class="highlight"><pre><span></span><code>          Internet
+              |
+              v
+     Nginx / Load Balancer
+          10.0.1.0/24
+              |
+              v
+        Django Backend
+          10.0.2.0/24
+              |
+              v
+          PostgreSQL
+          10.0.3.0/24
+</code></pre></div>
+<p>Kullanıcıların doğrudan veritabanına
+erişmesine gerek yoktur.</p>
+<p>Kullanıcı web servisine erişir.</p>
+<p>Web servisi backend uygulamasına,
+backend uygulaması ise veritabanına
+erişebilir.</p>
+<h3 id="ornek-guvenlik-kurallar">Örnek güvenlik kuralları</h3>
+<table>
+<thead>
+<tr>
+<th>Kaynak</th>
+<th>Hedef</th>
+<th>Port</th>
+<th>Karar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet</td>
+<td>Nginx</td>
+<td>443</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>Nginx</td>
+<td>Backend</td>
+<td>8000</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>PostgreSQL</td>
+<td>5432</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>PostgreSQL</td>
+<td>5432</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>Web Network</td>
+<td>PostgreSQL</td>
+<td>5432</td>
+<td>Deny</td>
+</tr>
+</tbody>
+</table>
+<p>Port numaraları örnek amaçlı verilmiştir.</p>
+<p>Bu kurallar sayesinde yalnızca gerekli
+servisler arasında iletişime izin verilebilir.</p>
+<h3 id="blast-radius-nedir">Blast Radius nedir?</h3>
+<p>Bir arıza veya güvenlik olayından etkilenen
+sistemlerin kapsamıdır.</p>
+<p>Örneğin bir web sunucusu saldırıya uğrarsa
+uygun ağ segmentasyonu ve erişim kuralları
+saldırının diğer sunuculara yayılmasını
+zorlaştırabilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Network Segmentation tek başına
+güvenlik garantisi sağlamaz.</p>
+<p>Firewall, erişim politikaları ve
+kimlik doğrulama mekanizmalarıyla
+birlikte kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="13-vlan-virtual-local-area-network">13. VLAN (Virtual Local Area Network)</h2>
+<p>VLAN, fiziksel bir ağ altyapısını
+mantıksal olarak farklı Layer 2
+ağlarına ayırmayı sağlayan teknolojidir.</p>
+<p>Aynı fiziksel switch üzerinde birden
+fazla VLAN oluşturulabilir.</p>
+<p>Her VLAN ayrı bir broadcast domain
+oluşturur.</p>
+<h3 id="gercek-hayat-ornegi_5">Gerçek hayat örneği</h3>
+<p>Bir şirkette dört farklı departman
+bulunduğunu düşünelim.</p>
+<p>Her departman için ayrı fiziksel switch
+satın almak yerine VLAN destekleyen
+aynı switch üzerinde farklı mantıksal
+ağlar oluşturabiliriz.</p>
+<h3 id="ornek-vlan-yaplandrmas">Örnek VLAN yapılandırması</h3>
+<table>
+<thead>
+<tr>
+<th>VLAN ID</th>
+<th>Kullanım</th>
+<th>Subnet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Development</td>
+<td>192.168.10.0/24</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Production</td>
+<td>192.168.20.0/24</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Database</td>
+<td>192.168.30.0/24</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Management</td>
+<td>192.168.40.0/24</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ornek-ag-yaps">Örnek ağ yapısı</h3>
+<div class="highlight"><pre><span></span><code>          Fiziksel Switch
+            /        \
+           /          \
+       VLAN 10       VLAN 20
+      Development   Production
+        /   \         /   \
+      PC1   PC2     PC3   PC4
+</code></pre></div>
+<p>VLAN 10 içerisindeki bir broadcast
+frame'i VLAN 20 içerisindeki cihazlara
+normal koşullarda ulaşmaz.</p>
+<h3 id="inter-vlan-routing-nedir">Inter-VLAN Routing nedir?</h3>
+<p>Farklı VLAN'lar arasındaki IP iletişiminin
+Layer 3 seviyesinde gerçekleştirilmesidir.</p>
+<p>Router veya Layer 3 switch kullanılarak
+gerçekleştirilebilir.</p>
+<h3 id="devops-icin-onemi_1">DevOps için önemi</h3>
+<p>VLAN teknolojisiyle şu ortamlarda
+karşılaşabiliriz:</p>
+<ul>
+<li>Veri merkezleri.</li>
+<li>Fiziksel sunucular.</li>
+<li>Sanal makineler.</li>
+<li>Sanallaştırma platformları.</li>
+<li>Kurumsal ağ altyapıları.</li>
+</ul>
+<p>Yanlış VLAN yapılandırması nedeniyle
+bir sunucu doğru IP adresine sahip
+olmasına rağmen ilgili ağa erişemeyebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>VLAN = Mantıksal Layer 2 ağ ayrımı.</p>
+<p>Her VLAN ayrı bir broadcast domain'dir.</p>
+<p>Farklı VLAN'ların IP iletişimi için
+Layer 3 routing gerekir.</p>
+</div>
+<hr />
+<h2 id="14-access-port-ve-trunk-port">14. Access Port ve Trunk Port</h2>
+<h3 id="access-port">Access Port</h3>
+<p>Genellikle bilgisayar veya sunucu gibi
+uç cihazların belirli bir VLAN'a
+bağlanması için kullanılan switch portudur.</p>
+<p>Normal access port trafiği tek bir
+VLAN ile ilişkilendirilir.</p>
+<h3 id="trunk-port">Trunk Port</h3>
+<p>Tek bir fiziksel bağlantı üzerinden
+birden fazla VLAN'a ait trafiğin
+taşınmasını sağlar.</p>
+<p>Genellikle switch'ler arasındaki
+bağlantılarda kullanılır.</p>
+<p>Sunucu ve sanallaştırma altyapılarında
+da kullanılabilir.</p>
+<h3 id="ieee-8021q-nedir">IEEE 802.1Q nedir?</h3>
+<p>Ethernet frame'lerine VLAN bilgisi
+eklenmesini sağlayan standarttır.</p>
+<p>Bu bilgi sayesinde frame'in hangi
+VLAN'a ait olduğu belirlenebilir.</p>
+<p>Bazı trunk yapılandırmalarında native
+VLAN trafiği etiketsiz taşınabilir.</p>
+<h3 id="karslastrma">Karşılaştırma</h3>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Access Port</th>
+<th>Trunk Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLAN sayısı</td>
+<td>Genellikle bir</td>
+<td>Birden fazla</td>
+</tr>
+<tr>
+<td>Kullanım</td>
+<td>Uç cihaz bağlantısı</td>
+<td>Switch ve sunucu bağlantısı</td>
+</tr>
+<tr>
+<td>VLAN etiketi</td>
+<td>Genellikle etiketsiz</td>
+<td>Genellikle 802.1Q etiketli</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-hayat-ornegi_6">Gerçek hayat örneği</h3>
+<p>Access Port, yalnızca belirli bir
+departmana açılan kapı gibidir.</p>
+<p>Trunk Port ise farklı departmanların
+trafiğini taşıyan ortak bir koridor
+gibi düşünülebilir.</p>
+<div class="admonition note">
+<p class="admonition-title">DevOps çalışma önceliği</p>
+<p>Access Port, Trunk Port ve 802.1Q
+kavramlarının temel mantığını bilmek
+şimdilik yeterlidir.</p>
+<p>Cisco switch yapılandırma komutlarını
+ezberlemek zorunda değiliz.</p>
+</div>
+<hr />
+<h2 id="15-vlan-ve-subnet-arasndaki-fark">15. VLAN ve Subnet Arasındaki Fark</h2>
+<p>VLAN ve Subnet birbirleriyle ilişkili
+olmalarına rağmen aynı şey değildir.</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>VLAN</th>
+<th>Subnet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSI katmanı</td>
+<td>Layer 2</td>
+<td>Layer 3</td>
+</tr>
+<tr>
+<td>Amaç</td>
+<td>Mantıksal yerel ağ ayrımı</td>
+<td>IP ağı ayrımı</td>
+</tr>
+<tr>
+<td>Adresleme</td>
+<td>MAC ve VLAN ID</td>
+<td>IP ve CIDR</td>
+</tr>
+<tr>
+<td>İlgili cihaz</td>
+<td>Switch</td>
+<td>Router ve Layer 3 Switch</td>
+</tr>
+</tbody>
+</table>
+<p>Genellikle her VLAN için ayrı bir
+IP subnet'i yapılandırılır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>VLAN 10 -&gt; 192.168.10.0/24
+
+VLAN 20 -&gt; 192.168.20.0/24
+
+VLAN 30 -&gt; 192.168.30.0/24
+</code></pre></div>
+<p>Ancak VLAN ve subnet arasında zorunlu
+olarak bire bir ilişki bulunmaz.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>VLAN = Layer 2 ağ ayrımı.</p>
+<p>Subnet = Layer 3 IP ağı ayrımı.</p>
+<p>Broadcast Domain = Broadcast mesajının
+ulaşabildiği ağ alanı.</p>
+<p>Network Segmentation = Ağın yönetilebilir
+bölümlere ayrılması için kullanılan
+genel yaklaşım.</p>
+</div>
+<hr />
+<h2 id="16-00000-ve-32-nedir">16. 0.0.0.0/0 ve /32 nedir?</h2>
+<h3 id="00000">0.0.0.0/0</h3>
+<p>Bütün IPv4 adreslerini kapsayan CIDR
+ifadesidir.</p>
+<p>Routing tablosunda varsayılan rotayı
+ifade etmek için kullanılabilir.</p>
+<p>Firewall kurallarında kaynak adres
+olarak kullanılırsa bütün IPv4
+adreslerini kapsar.</p>
+<h3 id="32">/32</h3>
+<p>Tek bir IPv4 adresini belirtir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.10/32
+</code></pre></div>
+<h3 id="devops-ornegi-aws-security-group">DevOps örneği — AWS Security Group</h3>
+<p>SSH erişimi için aşağıdaki iki kuralı
+karşılaştıralım:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Source</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>0.0.0.0/0</td>
+<td>Tüm IPv4 adreslerine izin</td>
+</tr>
+<tr>
+<td>22</td>
+<td>203.0.113.10/32</td>
+<td>Yalnızca belirtilen IP'ye izin</td>
+</tr>
+</tbody>
+</table>
+<p>203.0.113.10 dokümantasyon amaçlı
+örnek bir IP adresidir.</p>
+<div class="admonition danger">
+<p class="admonition-title">Güvenlik</p>
+<p>SSH portunu gereksiz yere bütün
+internete açmak güvenlik riski
+oluşturabilir.</p>
+<p>Mümkün olduğunda erişim güvenilir
+kaynak adresleriyle sınırlandırılmalıdır.</p>
+</div>
+<hr />
+<h2 id="17-aws-vpc-ve-subnet-mantg">17. AWS VPC ve Subnet Mantığı</h2>
+<p>VPC (Virtual Private Cloud), bulut
+ortamında oluşturulan mantıksal olarak
+izole edilmiş sanal ağdır.</p>
+<p>AWS üzerinde örnek bir VPC oluşturalım:</p>
+<div class="highlight"><pre><span></span><code>VPC: 10.0.0.0/16
+</code></pre></div>
+<p>Bu VPC içerisinde farklı subnet'ler
+oluşturabiliriz.</p>
+<div class="highlight"><pre><span></span><code>Public Subnet:   10.0.1.0/24
+
+Backend Subnet:  10.0.2.0/24
+
+Database Subnet: 10.0.3.0/24
+</code></pre></div>
+<h3 id="public-subnet">Public Subnet</h3>
+<p>AWS'de routing tablosunda Internet Gateway'e
+doğrudan rota bulunan subnet'tir.</p>
+<p>Bir sunucunun internet üzerinden IPv4
+iletişimi kurabilmesi için ayrıca uygun
+public IP ve güvenlik yapılandırması
+gerekebilir.</p>
+<h3 id="private-subnet">Private Subnet</h3>
+<p>Internet Gateway'e doğrudan rotası
+bulunmayan subnet'tir.</p>
+<p>Uygun NAT Gateway yapılandırmasıyla
+internete çıkış sağlanabilir.</p>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>Bir e-ticaret uygulamasında:</p>
+<ul>
+<li>Load Balancer public subnet'lerde.</li>
+<li>Backend sunucuları private subnet'lerde.</li>
+<li>Veritabanları private subnet'lerde.</li>
+</ul>
+<p>bulunabilir.</p>
+<p>Böylece kullanıcılar uygulamaya
+erişebilirken veritabanına doğrudan
+internet erişimi verilmesi gerekmez.</p>
+<h3 id="aws-adres-hesaplama-fark">AWS adres hesaplama farkı</h3>
+<p>AWS, standart IPv4 subnet'lerinde
+ilk dört ve son bir IP adresini ayırır.</p>
+<p>Bu nedenle AWS üzerinde bir /24 subnet:</p>
+<div class="highlight"><pre><span></span><code>256 - 5 = 251 kullanılabilir IP adresi
+</code></pre></div>
+<p>sağlar.</p>
+<p>Geleneksel subnet hesabıyla cloud
+platformunun kullanılabilir adres
+hesabı aynı olmayabilir.</p>
+<hr />
+<h2 id="18-docker-networking-ve-subnet">18. Docker Networking ve Subnet</h2>
+<p>Docker ağları da IP adresi aralıklarına
+sahiptir.</p>
+<p>Örnek bir Docker ağı:</p>
+<div class="highlight"><pre><span></span><code>172.18.0.0/16
+</code></pre></div>
+<p>Bu ağdaki container'lar örneğin şu IP
+adreslerini alabilir:</p>
+<div class="highlight"><pre><span></span><code>Backend:  172.18.0.2
+
+Database: 172.18.0.3
+
+Redis:    172.18.0.4
+</code></pre></div>
+<p>Container IP adresleri yeniden oluşturma
+sonrasında değişebilir.</p>
+<p>Bu nedenle Docker Compose ortamında
+servis isimlerinin kullanılması
+tercih edilir.</p>
+<h3 id="docker-aglarn-incelemek">Docker ağlarını incelemek</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls
+</code></pre></div>
+<p>Docker ağlarını listeler.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>bridge
+</code></pre></div>
+<p>Varsayılan bridge ağının subnet ve
+gateway bilgilerini gösterir.</p>
+<h3 id="ozel-docker-ag-olusturmak">Özel Docker ağı oluşturmak</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>--subnet<span class="w"> </span><span class="m">172</span>.30.10.0/24<span class="w"> </span>devops-lab
+</code></pre></div>
+<p>Belirtilen subnet ile özel bir Docker
+bridge ağı oluşturur.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>devops-lab
+</code></pre></div>
+<p>Oluşturulan ağın bilgilerini gösterir.</p>
+<p>Deney tamamlandıktan sonra:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>rm<span class="w"> </span>devops-lab
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Docker ağı oluştururken mevcut
+yerel ağ, VPN ve diğer Docker
+ağlarıyla IP aralıklarının
+çakışmamasına dikkat edilmelidir.</p>
+</div>
+<hr />
+<h2 id="19-overlapping-subnets-caksan-aglar">19. Overlapping Subnets — Çakışan Ağlar</h2>
+<p>İki ağın IP adresi aralıklarının kısmen
+veya tamamen örtüşmesi durumudur.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>Şirket ağı: 192.168.1.0/24
+
+VPN ağı:    192.168.1.0/24
+</code></pre></div>
+<p>Bu durumda hedef IP adresine ulaşmak
+için hangi ağın kullanılacağı konusunda
+routing sorunları oluşabilir.</p>
+<h3 id="gercek-devops-senaryosu_1">Gerçek DevOps senaryosu</h3>
+<p>Bir çalışan şirket VPN'ine bağlandığında
+Docker container'larına erişemiyor olabilir.</p>
+<p>Docker ağı ile VPN ağı çakışıyor olabilir.</p>
+<p>Bu durumda:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+
+docker<span class="w"> </span>network<span class="w"> </span>ls
+
+docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>bridge
+</code></pre></div>
+<p>komutlarıyla ağ aralıkları ve routing
+tablosu incelenebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps için önemli</p>
+<p>Yeni bir ağ oluşturmadan önce mevcut
+IP adresi aralıklarını kontrol et.</p>
+<p>Ağ planlaması, sonradan oluşabilecek
+routing problemlerini azaltır.</p>
+</div>
+<hr />
+<h2 id="20-kubernetes-ve-cidr">20. Kubernetes ve CIDR</h2>
+<p>Kubernetes ortamında da CIDR ifadeleri
+ile karşılaşırız.</p>
+<p>Örnek:</p>
+<table>
+<thead>
+<tr>
+<th>Ağ</th>
+<th>Örnek CIDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node Network</td>
+<td>10.0.0.0/16</td>
+</tr>
+<tr>
+<td>Pod Network</td>
+<td>10.244.0.0/16</td>
+</tr>
+<tr>
+<td>Service Network</td>
+<td>10.96.0.0/12</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Node Network: Kubernetes makinelerinin ağı.</li>
+<li>Pod Network: Pod IP adreslerinin ağı.</li>
+<li>Service Network: ClusterIP servislerinin adres aralığı.</li>
+</ul>
+<p>Bu değerler örnektir ve Kubernetes
+yapılandırmasına göre değişebilir.</p>
+<p>Ağ aralıklarının uygun şekilde planlanması
+ve çakışmaması önemlidir.</p>
+<p>Kubernetes Networking bölümünde bu
+konuyu daha ayrıntılı inceleyeceğiz.</p>
+<hr />
+<h2 id="21-network-segmentation-troubleshooting">21. Network Segmentation Troubleshooting</h2>
+<h3 id="gercek-devops-senaryosu_2">Gerçek DevOps senaryosu</h3>
+<p>Bir Django backend uygulaması PostgreSQL
+veritabanına bağlanamıyor.</p>
+<p>Sunucuların ağ bilgileri:</p>
+<div class="highlight"><pre><span></span><code>Backend IP:  10.0.2.10/24
+
+Database IP: 10.0.3.10/24
+
+DB Port:     5432/TCP
+</code></pre></div>
+<p>Bu iki sunucu farklı subnet'lerde
+bulunmaktadır.</p>
+<p>Bir DevOps mühendisi olarak sorunu
+adım adım araştırmamız gerekir.</p>
+<h3 id="adm-1-ip-adresini-kontrol-et">Adım 1 — IP adresini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr
+</code></pre></div>
+<p>Sunucunun IP adresi ve CIDR bilgisi
+doğru mu?</p>
+<h3 id="adm-2-routing-tablosunu-kontrol-et">Adım 2 — Routing tablosunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Database subnet'ine ulaşmak için
+uygun bir rota bulunuyor mu?</p>
+<h3 id="adm-3-hedef-icin-kullanlan-rotay-ogren">Adım 3 — Hedef için kullanılan rotayı öğren</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.0.3.10
+</code></pre></div>
+<p>Paketin hangi ağ arayüzünden ve
+hangi gateway üzerinden gönderileceğini
+incelemeye yardımcı olur.</p>
+<h3 id="adm-4-ip-erisimini-test-et">Adım 4 — IP erişimini test et</h3>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">10</span>.0.3.10
+</code></pre></div>
+<p>ICMP üzerinden hedefe erişilebilirlik
+test edilir.</p>
+<p>Ping başarısızlığı tek başına hedef
+sunucunun erişilemez olduğunu kanıtlamaz.</p>
+<h3 id="adm-5-tcp-portunu-kontrol-et">Adım 5 — TCP portunu kontrol et</h3>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">10</span>.0.3.10<span class="w"> </span><span class="m">5432</span>
+</code></pre></div>
+<p>PostgreSQL portuna TCP bağlantısı
+kurulabiliyor mu?</p>
+<h3 id="adm-6-guvenlik-kurallarn-kontrol-et">Adım 6 — Güvenlik kurallarını kontrol et</h3>
+<ul>
+<li>Firewall kuralları.</li>
+<li>Cloud Security Group kuralları.</li>
+<li>Network ACL kuralları.</li>
+<li>Varsa VLAN yapılandırması.</li>
+<li>Varsa Kubernetes Network Policy kuralları.</li>
+</ul>
+<h3 id="adm-7-database-servisini-kontrol-et">Adım 7 — Database servisini kontrol et</h3>
+<p>Database sunucusunun terminalinde:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lnt
+</code></pre></div>
+<p>PostgreSQL ilgili IP adresinde ve
+5432 numaralı portta dinliyor mu?</p>
+<h3 id="olas-hata-nedenleri">Olası hata nedenleri</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Olası neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network is unreachable</td>
+<td>Routing veya ağ yapılandırması</td>
+</tr>
+<tr>
+<td>Connection timed out</td>
+<td>Firewall veya ağ bağlantısı</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>Servis dinlemiyor veya bağlantı reddediliyor</td>
+</tr>
+<tr>
+<td>Authentication failed</td>
+<td>Kimlik doğrulama problemi</td>
+</tr>
+</tbody>
+</table>
+<p>Bu hata mesajları kesin teşhis değil,
+problemin kaynağına ilişkin ipuçlarıdır.</p>
+<div class="admonition success">
+<p class="admonition-title">DevOps yaklaşımı</p>
+<p>Bir bağlantı hatasında hemen
+uygulama kodunu değiştirmek yerine
+sorunun hangi katmanda olduğunu araştır.</p>
+<p>IP Address -&gt; Routing -&gt; Firewall
+-&gt; Port -&gt; Application</p>
+<p>Bu kontroller sistematik troubleshooting
+yapmamıza yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="22-mini-lab-python-ile-subnet-hesaplama">22. Mini Lab — Python ile Subnet Hesaplama</h2>
+<p>Python'un standart kütüphanesinde bulunan
+ipaddress modülünü kullanarak subnet
+hesaplamaları yapabiliriz.</p>
+<p>Ek bir paket yüklememiz gerekmez.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+
+<span class="n">network</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.1.0/26"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Network:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">network_address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Broadcast:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">broadcast_address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Subnet Mask:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">netmask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total Addresses:"</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">num_addresses</span><span class="p">)</span>
+
+<span class="n">hosts</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">network</span><span class="o">.</span><span class="n">hosts</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First Host:"</span><span class="p">,</span> <span class="n">hosts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last Host:"</span><span class="p">,</span> <span class="n">hosts</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Usable Hosts:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">hosts</span><span class="p">))</span>
+</code></pre></div>
+<p>Beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>Network: 192.168.1.0
+
+Broadcast: 192.168.1.63
+
+Subnet Mask: 255.255.255.192
+
+Total Addresses: 64
+
+First Host: 192.168.1.1
+
+Last Host: 192.168.1.62
+
+Usable Hosts: 62
+</code></pre></div>
+<p>Bu örnekte ağ küçük olduğu için host
+adreslerini listeye dönüştürüyoruz.</p>
+<p>Çok büyük ağlarda bütün adresleri
+belleğe almak yerine doğrudan
+hesaplama yapılmalıdır.</p>
+<h3 id="iki-ipnin-ayn-agda-olup-olmadgn-kontrol-etmek">İki IP'nin aynı ağda olup olmadığını kontrol etmek</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+
+<span class="n">network</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.1.0/26"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="s2">"192.168.1.10"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">network</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="s2">"192.168.1.70"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">network</span><span class="p">)</span>
+</code></pre></div>
+<p>Beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>True
+
+False
+</code></pre></div>
+<h3 id="bir-ag-dort-subnete-bolmek">Bir ağı dört subnet'e bölmek</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+
+<span class="n">network</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.1.0/24"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">subnet</span> <span class="ow">in</span> <span class="n">network</span><span class="o">.</span><span class="n">subnets</span><span class="p">(</span><span class="n">new_prefix</span><span class="o">=</span><span class="mi">26</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">subnet</span><span class="p">)</span>
+</code></pre></div>
+<p>Beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>192.168.1.0/26
+
+192.168.1.64/26
+
+192.168.1.128/26
+
+192.168.1.192/26
+</code></pre></div>
+<h3 id="iki-agn-caksp-caksmadgn-kontrol-etmek">İki ağın çakışıp çakışmadığını kontrol etmek</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+
+<span class="n">network1</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.1.0/24"</span><span class="p">)</span>
+
+<span class="n">network2</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"192.168.1.0/26"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">network1</span><span class="o">.</span><span class="n">overlaps</span><span class="p">(</span><span class="n">network2</span><span class="p">))</span>
+</code></pre></div>
+<p>Beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>True
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>Python ile ağ aralıklarının kontrol
+edilmesi, IP doğrulama ve altyapı
+otomasyonu gibi işlemler gerçekleştirilebilir.</p>
+</div>
+<hr />
+<h2 id="23-sozlu-mulakat-sorular">23. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Subnetting nedir?</summary>
+<p>Büyük bir IP ağının daha küçük alt
+ağlara bölünmesi işlemidir.</p>
+</details>
+<details class="question">
+<summary>Subnetting neden kullanılır?</summary>
+<p>IP adreslerini verimli kullanmak,
+ağ yönetimini kolaylaştırmak ve
+ağ segmentasyonu sağlamak için kullanılır.</p>
+</details>
+<details class="question">
+<summary>Subnet mask ne işe yarar?</summary>
+<p>IPv4 adresinin network ve host
+bölümlerini belirlemeye yardımcı olur.</p>
+</details>
+<details class="question">
+<summary>CIDR nedir?</summary>
+<p>Sınıfsız IP adresleme ve yönlendirme
+yöntemidir.</p>
+<p>Ağ prefix uzunluğunu belirtmek için
+/24 gibi gösterimler kullanılır.</p>
+</details>
+<details class="question">
+<summary>/24 ne anlama gelir?</summary>
+<p>IPv4 adresinin ilk 24 bitinin
+network prefix olduğunu belirtir.</p>
+</details>
+<details class="question">
+<summary>/24 ağında kaç kullanılabilir IP vardır?</summary>
+<p>Geleneksel IPv4 subnet'inde 254
+kullanılabilir host adresi vardır.</p>
+</details>
+<details class="question">
+<summary>/26 ağında kaç kullanılabilir IP vardır?</summary>
+<p>32 - 26 = 6 host biti vardır.</p>
+<p>2^6 - 2 = 62 kullanılabilir host
+adresi bulunur.</p>
+</details>
+<details class="question">
+<summary>/16 mı daha büyüktür, /24 mü?</summary>
+<p>/16 daha büyüktür çünkü host
+adresleri için daha fazla bit ayrılmıştır.</p>
+</details>
+<details class="question">
+<summary>Network Address nedir?</summary>
+<p>Bir subnet'in kendisini tanımlayan
+adrestir.</p>
+</details>
+<details class="question">
+<summary>Broadcast Address nedir?</summary>
+<p>IPv4 subnet'indeki tüm host'lara
+yönelik broadcast iletişiminde
+kullanılan adrestir.</p>
+</details>
+<details class="question">
+<summary>Broadcast Domain nedir?</summary>
+<p>Layer 2 broadcast mesajının
+ulaşabildiği ağ alanıdır.</p>
+</details>
+<details class="question">
+<summary>Switch broadcast trafiğini iletir mi?</summary>
+<p>Evet. Aynı VLAN içerisindeki uygun
+portlara iletir.</p>
+<p>Frame'in geldiği porta geri göndermez.</p>
+</details>
+<details class="question">
+<summary>Router broadcast domain'leri ayırır mı?</summary>
+<p>Evet. Router normal koşullarda
+yerel broadcast trafiğini diğer
+ağlara iletmez.</p>
+</details>
+<details class="question">
+<summary>Büyük broadcast domain neden problem oluşturur?</summary>
+<p>Gereksiz broadcast trafiği ağ
+kaynaklarını tüketebilir ve
+cihazların işlem yükünü artırabilir.</p>
+</details>
+<details class="question">
+<summary>Broadcast Storm nedir?</summary>
+<p>Broadcast trafiğinin kontrolsüz
+şekilde artarak ağ kaynaklarını
+tüketmesidir.</p>
+</details>
+<details class="question">
+<summary>Network Segmentation nedir?</summary>
+<p>Bir ağın daha küçük, yönetilebilir
+ve kontrol edilebilir bölümlere
+ayrılmasıdır.</p>
+</details>
+<details class="question">
+<summary>VLAN nedir?</summary>
+<p>Fiziksel ağ altyapısının mantıksal
+Layer 2 ağlarına ayrılmasını sağlayan
+teknolojidir.</p>
+</details>
+<details class="question">
+<summary>VLAN hangi OSI katmanında çalışır?</summary>
+<p>Layer 2, Data Link Layer.</p>
+</details>
+<details class="question">
+<summary>VLAN ve Subnet arasındaki fark nedir?</summary>
+<p>VLAN Layer 2 seviyesinde ağ ayrımı
+sağlar.</p>
+<p>Subnet Layer 3 seviyesinde IP
+ağlarının ayrılmasını sağlar.</p>
+</details>
+<details class="question">
+<summary>Access Port ve Trunk Port farkı nedir?</summary>
+<p>Access Port genellikle tek bir VLAN
+ile ilişkilendirilir.</p>
+<p>Trunk Port birden fazla VLAN'ın
+trafiğini taşıyabilir.</p>
+</details>
+<details class="question">
+<summary>802.1Q nedir?</summary>
+<p>Ethernet frame'lerine VLAN bilgisi
+eklenmesini sağlayan standarttır.</p>
+</details>
+<details class="question">
+<summary>Farklı VLAN'lar nasıl iletişim kurar?</summary>
+<p>Inter-VLAN Routing kullanılarak
+Layer 3 seviyesinde iletişim
+kurulabilir.</p>
+</details>
+<details class="question">
+<summary>Subnetting broadcast domain'leri otomatik olarak ayırır mı?</summary>
+<p>Hayır. VLAN, fiziksel ağ ayrımı
+veya uygun Layer 3 ağ sınırları
+gibi mekanizmalar gerekir.</p>
+</details>
+<details class="question">
+<summary>Default Gateway nedir?</summary>
+<p>Daha özel bir rota bulunmadığında
+farklı ağlardaki hedeflere ulaşmak
+için kullanılan varsayılan
+yönlendirme noktasıdır.</p>
+</details>
+<details class="question">
+<summary>0.0.0.0/0 ne anlama gelir?</summary>
+<p>Bütün IPv4 adreslerini kapsayan
+CIDR ifadesidir.</p>
+<p>Routing tablosunda default route
+olarak kullanılabilir.</p>
+</details>
+<details class="question">
+<summary>/32 ne anlama gelir?</summary>
+<p>Tek bir IPv4 adresini belirtir.</p>
+</details>
+<details class="question">
+<summary>Docker ağları neden çakışmamalıdır?</summary>
+<p>Çakışan IP aralıkları routing
+ve bağlantı problemlerine
+neden olabilir.</p>
+</details>
+<details class="question">
+<summary>AWS VPC nedir?</summary>
+<p>AWS üzerinde oluşturulan mantıksal
+olarak izole edilmiş sanal ağdır.</p>
+</details>
+<details class="question">
+<summary>AWS'de public ve private subnet farkı nedir?</summary>
+<p>Public subnet'in Internet Gateway'e
+doğrudan rotası vardır.</p>
+<p>Private subnet'in yoktur.</p>
+</details>
+<details class="question">
+<summary>AWS /24 subnet'inde kaç kullanılabilir IPv4 adresi vardır?</summary>
+<p>AWS standart IPv4 subnet'lerinde
+beş adres ayırdığı için 251
+kullanılabilir adres bulunur.</p>
+</details>
+<details class="question">
+<summary>Subnetting tek başına güvenlik sağlar mı?</summary>
+<p>Hayır. Routing, firewall ve erişim
+kuralları da uygun şekilde
+yapılandırılmalıdır.</p>
+</details>
+<details class="question">
+<summary>Blast Radius nedir?</summary>
+<p>Bir arıza veya güvenlik olayından
+etkilenen sistemlerin kapsamıdır.</p>
+</details>
+<details class="question">
+<summary>Veritabanını neden ayrı bir ağda tutabiliriz?</summary>
+<p>Erişimi kontrol etmek, saldırı
+yüzeyini azaltmak ve servisleri
+birbirinden ayırmak için.</p>
+</details>
+<details class="question">
+<summary>Backend farklı subnet'teki veritabanına bağlanamıyor. Ne yaparsın?</summary>
+<p>Öncelikle IP adreslerini ve CIDR
+bilgilerini kontrol ederim.</p>
+<p>ip route ile routing tablosunu
+incelerim.</p>
+<p>ping ile IP erişimini test ederim.</p>
+<p>nc ile database portunu kontrol ederim.</p>
+<p>Firewall ve erişim kurallarını incelerim.</p>
+<p>Son olarak database servisinin
+çalışıp çalışmadığını kontrol ederim.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subnet</td>
+<td>Alt ağ</td>
+</tr>
+<tr>
+<td>Subnetting</td>
+<td>Ağı alt ağlara bölmek</td>
+</tr>
+<tr>
+<td>Subnet Mask</td>
+<td>Network ve host ayrımı</td>
+</tr>
+<tr>
+<td>CIDR</td>
+<td>Network prefix gösterimi</td>
+</tr>
+<tr>
+<td>/16</td>
+<td>65.536 toplam adres</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>256 toplam adres</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>128 toplam adres</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>64 toplam adres</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>32 toplam adres</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>16 toplam adres</td>
+</tr>
+<tr>
+<td>/32</td>
+<td>Tek IP adresi</td>
+</tr>
+<tr>
+<td>0.0.0.0/0</td>
+<td>Tüm IPv4 adresleri</td>
+</tr>
+<tr>
+<td>Network Address</td>
+<td>Ağın adresi</td>
+</tr>
+<tr>
+<td>Broadcast Address</td>
+<td>IPv4 yayın adresi</td>
+</tr>
+<tr>
+<td>Broadcast Domain</td>
+<td>Broadcast mesajının ulaşabildiği alan</td>
+</tr>
+<tr>
+<td>Broadcast Storm</td>
+<td>Kontrolsüz broadcast trafiği</td>
+</tr>
+<tr>
+<td>Default Gateway</td>
+<td>Varsayılan yönlendirme noktası</td>
+</tr>
+<tr>
+<td>Network Segmentation</td>
+<td>Ağın yönetilebilir bölümlere ayrılması</td>
+</tr>
+<tr>
+<td>VLAN</td>
+<td>Mantıksal Layer 2 ağ ayrımı</td>
+</tr>
+<tr>
+<td>Access Port</td>
+<td>Genellikle tek VLAN bağlantısı</td>
+</tr>
+<tr>
+<td>Trunk Port</td>
+<td>Birden fazla VLAN trafiğini taşır</td>
+</tr>
+<tr>
+<td>802.1Q</td>
+<td>VLAN etiketleme standardı</td>
+</tr>
+<tr>
+<td>Inter-VLAN Routing</td>
+<td>VLAN'lar arası IP iletişimi</td>
+</tr>
+<tr>
+<td>Blast Radius</td>
+<td>Arızadan etkilenen sistemlerin kapsamı</td>
+</tr>
+<tr>
+<td>VPC</td>
+<td>Sanal özel ağ</td>
+</tr>
+<tr>
+<td>Overlapping Subnets</td>
+<td>Çakışan ağ aralıkları</td>
+</tr>
+</tbody>
+</table>
+<h3 id="onemli-linux-komutlar">Önemli Linux komutları</h3>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ip addr</td>
+<td>IP adreslerini gösterir</td>
+</tr>
+<tr>
+<td>ip -br addr</td>
+<td>IP adreslerini kısa formatta gösterir</td>
+</tr>
+<tr>
+<td>ip route</td>
+<td>Routing tablosunu gösterir</td>
+</tr>
+<tr>
+<td>ip route get</td>
+<td>Hedef için kullanılan rotayı gösterir</td>
+</tr>
+<tr>
+<td>ip neigh</td>
+<td>Komşu ağ bilgilerini gösterir</td>
+</tr>
+<tr>
+<td>ping</td>
+<td>ICMP erişimini test eder</td>
+</tr>
+<tr>
+<td>nc -vz</td>
+<td>TCP port bağlantısını test eder</td>
+</tr>
+<tr>
+<td>ss -lnt</td>
+<td>Dinleyen TCP portlarını gösterir</td>
+</tr>
+<tr>
+<td>docker network ls</td>
+<td>Docker ağlarını listeler</td>
+</tr>
+<tr>
+<td>docker network inspect</td>
+<td>Docker ağının detaylarını gösterir</td>
+</tr>
+</tbody>
+</table>
+<p>Linux komutları Linux veya uygun bir
+WSL ortamında çalıştırılabilir.</p>
+<p>Bazı komutların kullanılabilmesi için
+ilgili paketlerin kurulu olması gerekir.</p>
+<p>Docker komutları için Docker Engine
+veya Docker Desktop çalışıyor olmalıdır.</p>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>CIDR değerlerinin anlamı.</p>
+<p>Subnet hesaplamaları.</p>
+<p>IP adreslerinin aynı ağda olup
+olmadığını belirleme.</p>
+<p>Default Gateway mantığı.</p>
+<p>Broadcast Domain mantığı.</p>
+<p>Network Segmentation.</p>
+<p>VLAN ve Subnet arasındaki fark.</p>
+<p>Public ve Private Subnet farkı.</p>
+<p>Docker ve VPN ağlarının çakışması.</p>
+<p>0.0.0.0/0 ve /32 ifadelerinin
+güvenlik açısından önemi.</p>
+<p>Sistematik network troubleshooting.</p>
+</div>
+<hr />
+<h2 id="kaynaklar">Kaynaklar</h2>
+<p><strong>Cisco Networking Essentials 3.0</strong></p>
+<ul>
+<li>Module 9 — IPv4 and Network Segmentation</li>
+<li>Section 9.3 — Network Segmentation</li>
+</ul>
+<p>Broadcast Domain, Broadcast Traffic,
+Subnetting ve Network Segmentation
+konuları Cisco eğitim dokümanı temel
+alınarak hazırlanmıştır.</p>
+<p>VLAN, Access Port, Trunk Port, IEEE 802.1Q,
+Inter-VLAN Routing, Broadcast Storm,
+Blast Radius, CIDR hesaplamaları, AWS,
+Docker, Kubernetes, Python uygulamaları,
+Linux komutları ve gerçek hayat örnekleri
+DevOps odaklı tamamlayıcı çalışma notlarıdır.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4884 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../application-protocols/">
+      
+      
+        <link rel="next" href="../ports/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>DNS - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dns-domain-name-system" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DNS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-dns-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. DNS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. DNS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dns-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNS nasıl çalışır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DNS nasıl çalışır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recursive-resolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recursive Resolver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#root-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tld-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLD DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authoritative-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authoritative DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dns-hangi-portu-kullanr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. DNS hangi portu kullanır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. DNS hangi portu kullanır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sifreli-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Şifreli DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-domain-ve-subdomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Domain ve Subdomain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Domain ve Subdomain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fqdn-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FQDN nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. FQDN nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dns-record-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DNS Record Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. A Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. A Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-aaaa-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. AAAA Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. AAAA Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cname-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. CNAME Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. CNAME Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-txt-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. TXT Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. TXT Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-mx-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MX Record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ns-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. NS Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. NS Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ptr-record-ve-reverse-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. PTR Record ve Reverse DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. PTR Record ve Reverse DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-dns-cache-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. DNS Cache nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. DNS Cache nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-ttl-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. TTL nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. TTL nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-dns-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. DNS Propagation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. DNS Propagation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-etchosts-dosyas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. /etc/hosts dosyası
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. /etc/hosts dosyası">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-etcresolvconf-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. /etc/resolv.conf nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. /etc/resolv.conf nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systemd-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-resolved
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-dig-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. dig komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. dig komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temel-sorgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel sorgu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yalnzca-ksa-sonucu-goster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yalnızca kısa sonucu göster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aaaa-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AAAA kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mx-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MX kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#txt-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TXT kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ns-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NS kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-dns-resolver-kullan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli DNS resolver kullan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-hiyerarsisini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS hiyerarşisini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-dig-ckts-nasl-okunur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. dig çıktısı nasıl okunur?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. dig çıktısı nasıl okunur?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answer-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANSWER SECTION
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query Time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-dns-response-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. DNS Response Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. DNS Response Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nxdomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NXDOMAIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servfail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERVFAIL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NOERROR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-nslookup-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. nslookup komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. nslookup komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dig-ve-nslookup-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dig ve nslookup farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-getent-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. getent komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. getent komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemli?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-docker-networking-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Docker Networking ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Docker Networking ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-kubernetes-dns-ve-coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Kubernetes DNS ve CoreDNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Kubernetes DNS ve CoreDNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#service-discovery-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Discovery nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubernetes-dns-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes DNS örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-problemi-nasl-incelenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS problemi nasıl incelenir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-cloud-networking-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Cloud Networking ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Cloud Networking ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-dns-ve-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. DNS ve Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27. DNS ve Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dns-round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-balancer-ile-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancer ile farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-dnssec-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. DNSSEC nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-dns-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. DNS Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29. DNS Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dns-cozumlemesini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — DNS çözümlemesini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-farkl-resolver-ile-karslastr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Farklı resolver ile karşılaştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-sistem-cozumlemesini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Sistem çözümlemesini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-http-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — HTTP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-dnsi-gecici-olarak-atlayarak-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — DNS'i geçici olarak atlayarak test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olas-hata-mesajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası hata mesajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-mini-lab-dns-ve-http-raporu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Mini Lab — DNS ve HTTP Raporu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30. Mini Lab — DNS ve HTTP Raporu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dns-sorgusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — DNS sorgusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-ksa-dns-sonucu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Kısa DNS sonucu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-farkl-resolverlar-karslastr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Farklı resolver'ları karşılaştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-ttl-degerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — TTL değerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-http-baslklarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — HTTP başlıklarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-http-durum-kodunu-ogren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — HTTP durum kodunu öğren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-baglant-surelerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Bağlantı sürelerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-mini-proje-dnshttp-report-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Mini Proje — DNS/HTTP Report Script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="31. Mini Proje — DNS/HTTP Report Script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calstrma-izni-ver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çalıştırma izni ver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripti-calstr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script'i çalıştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sonucu-dosyaya-kaydet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sonucu dosyaya kaydet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-dns-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. DNS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. DNS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-dns-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNS nasıl çalışır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DNS nasıl çalışır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recursive-resolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recursive Resolver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#root-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tld-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLD DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authoritative-dns-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authoritative DNS Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dns-hangi-portu-kullanr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. DNS hangi portu kullanır?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. DNS hangi portu kullanır?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sifreli-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Şifreli DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-domain-ve-subdomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Domain ve Subdomain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Domain ve Subdomain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fqdn-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FQDN nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. FQDN nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dns-record-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. DNS Record Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. A Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. A Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-aaaa-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. AAAA Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. AAAA Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-cname-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. CNAME Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. CNAME Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-txt-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. TXT Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. TXT Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-mx-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. MX Record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ns-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. NS Record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. NS Record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ptr-record-ve-reverse-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. PTR Record ve Reverse DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. PTR Record ve Reverse DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux komutu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-dns-cache-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. DNS Cache nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. DNS Cache nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-kullanlr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden kullanılır?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-ttl-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. TTL nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. TTL nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-dns-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. DNS Propagation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. DNS Propagation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-etchosts-dosyas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. /etc/hosts dosyası
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. /etc/hosts dosyası">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-etcresolvconf-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. /etc/resolv.conf nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. /etc/resolv.conf nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#systemd-resolved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        systemd-resolved
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-dig-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. dig komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. dig komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temel-sorgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel sorgu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yalnzca-ksa-sonucu-goster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yalnızca kısa sonucu göster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aaaa-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AAAA kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mx-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MX kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#txt-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TXT kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ns-kaydn-sorgula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NS kaydını sorgula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-dns-resolver-kullan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli DNS resolver kullan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-hiyerarsisini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS hiyerarşisini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-dig-ckts-nasl-okunur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. dig çıktısı nasıl okunur?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. dig çıktısı nasıl okunur?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#answer-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ANSWER SECTION
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query Time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERVER
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-dns-response-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. DNS Response Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. DNS Response Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nxdomain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NXDOMAIN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servfail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SERVFAIL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NOERROR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-nslookup-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. nslookup komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. nslookup komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dig-ve-nslookup-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dig ve nslookup farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-getent-komutu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. getent komutu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. getent komutu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemli?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-docker-networking-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Docker Networking ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Docker Networking ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-kubernetes-dns-ve-coredns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Kubernetes DNS ve CoreDNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Kubernetes DNS ve CoreDNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#service-discovery-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Discovery nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kubernetes-dns-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kubernetes DNS örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-problemi-nasl-incelenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS problemi nasıl incelenir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-cloud-networking-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Cloud Networking ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Cloud Networking ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-dns-ve-load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. DNS ve Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="27. DNS ve Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dns-round-robin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS Round Robin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-balancer-ile-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancer ile farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-dnssec-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. DNSSEC nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-dns-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. DNS Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="29. DNS Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dns-cozumlemesini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — DNS çözümlemesini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-farkl-resolver-ile-karslastr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Farklı resolver ile karşılaştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-sistem-cozumlemesini-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Sistem çözümlemesini kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-http-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — HTTP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-dnsi-gecici-olarak-atlayarak-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — DNS'i geçici olarak atlayarak test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olas-hata-mesajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olası hata mesajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-mini-lab-dns-ve-http-raporu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Mini Lab — DNS ve HTTP Raporu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30. Mini Lab — DNS ve HTTP Raporu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-dns-sorgusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — DNS sorgusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-ksa-dns-sonucu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Kısa DNS sonucu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-farkl-resolverlar-karslastr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Farklı resolver'ları karşılaştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-ttl-degerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — TTL değerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-http-baslklarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — HTTP başlıklarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-http-durum-kodunu-ogren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — HTTP durum kodunu öğren
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-baglant-surelerini-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Bağlantı sürelerini incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-mini-proje-dnshttp-report-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. Mini Proje — DNS/HTTP Report Script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="31. Mini Proje — DNS/HTTP Report Script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calstrma-izni-ver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çalıştırma izni ver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scripti-calstr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script'i çalıştır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sonucu-dosyaya-kaydet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sonucu dosyaya kaydet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dns-domain-name-system">DNS — Domain Name System</h1>
+<h2 id="1-dns-nedir">1. DNS nedir?</h2>
+<p>DNS (Domain Name System), alan adlarıyla
+ilişkili IP adreslerini ve diğer ağ
+bilgilerini çözümleyen dağıtık ve
+hiyerarşik bir sistemdir.</p>
+<p>İnsanlar web sitelerine alan adlarıyla,
+bilgisayarlar ise IP adresleri üzerinden
+erişir.</p>
+<div class="highlight"><pre><span></span><code>example.com
+     |
+     | DNS Resolution
+     v
+192.0.2.10 (örnek IP)
+</code></pre></div>
+<p>DNS, internetin telefon rehberi gibi
+düşünülebilir.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Telefon rehberimizde arkadaşlarımızın
+telefon numaralarını ezberlemeyiz.</p>
+<p>İsimlerine tıkladığımızda telefonumuz
+ilgili numarayı bulur.</p>
+<p>DNS de alan adlarıyla ilişkili IP
+adreslerini bulmamıza yardımcı olur.</p>
+<h3 id="devops-icin-neden-onemlidir">DevOps için neden önemlidir?</h3>
+<ul>
+<li>Web sitelerinin yayınlanması.</li>
+<li>Cloud servislerine erişim.</li>
+<li>Docker container iletişimi.</li>
+<li>Kubernetes Service Discovery.</li>
+<li>Load balancing.</li>
+<li>Mikroservis iletişimi.</li>
+<li>Uygulama bağlantı hatalarının çözülmesi.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>DNS yalnızca internet siteleri için
+kullanılmaz.</p>
+<p>Şirket içi ağlarda, container'larda
+ve Kubernetes cluster'larında da
+kullanılabilir.</p>
+</div>
+<hr />
+<h2 id="2-dns-nasl-calsr">2. DNS nasıl çalışır?</h2>
+<p>Tarayıcıya example.com yazdığımızda
+ilgili sunucunun IP adresinin
+bulunması gerekir.</p>
+<p>DNS çözümleme sürecinde şu bileşenler
+bulunabilir:</p>
+<ul>
+<li>DNS Client.</li>
+<li>Recursive Resolver.</li>
+<li>Root DNS Server.</li>
+<li>TLD DNS Server.</li>
+<li>Authoritative DNS Server.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Client
+   |
+   v
+Recursive Resolver
+   |
+   +----&gt; Root DNS Server
+   |
+   +----&gt; TLD DNS Server (.com)
+   |
+   +----&gt; Authoritative DNS Server
+   |
+   v
+IP Address
+</code></pre></div>
+<p>Cache içerisinde geçerli bir cevap
+bulunuyorsa tüm aşamaların yeniden
+gerçekleştirilmesi gerekmez.</p>
+<h3 id="recursive-resolver">Recursive Resolver</h3>
+<p>Client adına DNS sorgularını gerçekleştirir
+ve sonuçları cache içerisinde saklayabilir.</p>
+<p>Yaygın public DNS resolver örnekleri:</p>
+<table>
+<thead>
+<tr>
+<th>Sağlayıcı</th>
+<th>IPv4 adresi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google DNS</td>
+<td>8.8.8.8</td>
+</tr>
+<tr>
+<td>Cloudflare DNS</td>
+<td>1.1.1.1</td>
+</tr>
+<tr>
+<td>Quad9</td>
+<td>9.9.9.9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="root-dns-server">Root DNS Server</h3>
+<p>DNS hiyerarşisinin en üst seviyesinde
+bulunur.</p>
+<p>Resolver'ı ilgili TLD sunucularına
+yönlendirir.</p>
+<h3 id="tld-dns-server">TLD DNS Server</h3>
+<p>Top-Level Domain sunucusudur.</p>
+<p>Örnek TLD'ler:</p>
+<ul>
+<li>.com</li>
+<li>.org</li>
+<li>.net</li>
+<li>.tr</li>
+</ul>
+<p>İlgili alan adının authoritative
+DNS sunucularına yönlendirme sağlar.</p>
+<h3 id="authoritative-dns-server">Authoritative DNS Server</h3>
+<p>Alan adına ait yetkili DNS kayıtlarını
+sağlayan sunucudur.</p>
+<p>Örneğin example.com alan adının
+A kaydını döndürebilir.</p>
+<hr />
+<h2 id="3-dns-hangi-portu-kullanr">3. DNS hangi portu kullanır?</h2>
+<p>Geleneksel DNS iletişimi:</p>
+<ul>
+<li>UDP 53</li>
+<li>TCP 53</li>
+</ul>
+<p>Yaygın DNS sorgularında UDP kullanılır.</p>
+<p>TCP ise bazı büyük DNS yanıtlarında,
+UDP yanıtının kesilmesi durumunda
+ve zone transferlerinde kullanılabilir.</p>
+<h3 id="sifreli-dns">Şifreli DNS</h3>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Yaygın port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>TCP/UDP 53</td>
+</tr>
+<tr>
+<td>DNS over TLS (DoT)</td>
+<td>TCP 853</td>
+</tr>
+<tr>
+<td>DNS over HTTPS (DoH)</td>
+<td>443</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>DNS yalnızca UDP kullanır demek
+doğru değildir.</p>
+<p>TCP üzerinden de çalışabilir.</p>
+</div>
+<hr />
+<h2 id="4-domain-ve-subdomain">4. Domain ve Subdomain</h2>
+<p>Domain, ağ kaynaklarını isimlerle
+tanımlamak için kullanılır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>example.com
+</code></pre></div>
+<p>Subdomain, bir alan adının altında
+bulunan isimdir.</p>
+<div class="highlight"><pre><span></span><code>api.example.com
+blog.example.com
+admin.example.com
+monitoring.example.com
+</code></pre></div>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>Bir şirketin farklı servisleri
+bulunmaktadır.</p>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Servis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>example.com</td>
+<td>Frontend</td>
+</tr>
+<tr>
+<td>api.example.com</td>
+<td>Backend API</td>
+</tr>
+<tr>
+<td>grafana.example.com</td>
+<td>Monitoring</td>
+</tr>
+<tr>
+<td>gitlab.example.com</td>
+<td>GitLab</td>
+</tr>
+<tr>
+<td>docs.example.com</td>
+<td>Dokümantasyon</td>
+</tr>
+</tbody>
+</table>
+<p>Bu servisler aynı sunucuda veya farklı
+sunucularda çalışabilir.</p>
+<p>DNS kayıtları ve reverse proxy
+yapılandırmalarıyla ilgili servislere
+erişim sağlanabilir.</p>
+<hr />
+<h2 id="5-fqdn-nedir">5. FQDN nedir?</h2>
+<p>FQDN (Fully Qualified Domain Name),
+bir alan adının DNS hiyerarşisindeki
+tam adıdır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>api.example.com.
+</code></pre></div>
+<p>Sondaki nokta DNS root seviyesini
+temsil eder.</p>
+<p>Günlük kullanımda bu nokta çoğunlukla
+yazılmaz.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Kubernetes içerisinde bir servisin
+tam DNS adı şu şekilde olabilir:</p>
+<div class="highlight"><pre><span></span><code>postgres.default.svc.cluster.local
+</code></pre></div>
+<ul>
+<li>postgres: Service adı.</li>
+<li>default: Namespace.</li>
+<li>svc: Service alanı.</li>
+<li>cluster.local: Cluster domain.</li>
+</ul>
+<p>Cluster domain yapılandırmaya göre
+farklı olabilir.</p>
+<hr />
+<h2 id="6-dns-record-types">6. DNS Record Types</h2>
+<p>DNS kayıtları, alan adlarıyla ilişkili
+bilgileri saklar.</p>
+<p>DevOps için en önemli kayıt türleri:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>IPv4 adresi</td>
+</tr>
+<tr>
+<td>AAAA</td>
+<td>IPv6 adresi</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>Başka bir alan adına takma ad</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>E-posta sunucuları</td>
+</tr>
+<tr>
+<td>TXT</td>
+<td>Metin ve doğrulama bilgileri</td>
+</tr>
+<tr>
+<td>NS</td>
+<td>Yetkili DNS sunucuları</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td>Reverse DNS</td>
+</tr>
+<tr>
+<td>SOA</td>
+<td>DNS zone yönetim bilgileri</td>
+</tr>
+<tr>
+<td>SRV</td>
+<td>Servis konumu ve port bilgileri</td>
+</tr>
+<tr>
+<td>CAA</td>
+<td>Sertifika düzenleme yetkisi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-a-record">7. A Record</h2>
+<p>Bir alan adını IPv4 adresiyle
+ilişkilendirir.</p>
+<div class="highlight"><pre><span></span><code>api.example.com -&gt; 192.0.2.10
+</code></pre></div>
+<h3 id="gercek-devops-senaryosu_1">Gerçek DevOps senaryosu</h3>
+<p>Bir Django uygulamasını cloud
+sunucusuna deploy ettik.</p>
+<p>Sunucunun örnek IP adresi:</p>
+<div class="highlight"><pre><span></span><code>192.0.2.10
+</code></pre></div>
+<p>DNS üzerinde A kaydı oluşturuyoruz.</p>
+<div class="highlight"><pre><span></span><code>Type: A
+Name: api
+Value: 192.0.2.10
+TTL: 300
+</code></pre></div>
+<p>Artık DNS çözümlemesi sonucunda
+api.example.com bu IP adresine
+yönlendirilir.</p>
+<p>Ancak web sunucusu, firewall ve
+uygulama yapılandırmaları da doğru
+olmalıdır.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>A kaydı oluşturmak tek başına
+uygulamayı internete açmaz.</p>
+<p>DNS yalnızca isim çözümlemesini
+sağlar.</p>
+</div>
+<hr />
+<h2 id="8-aaaa-record">8. AAAA Record</h2>
+<p>Alan adını IPv6 adresiyle ilişkilendirir.</p>
+<div class="highlight"><pre><span></span><code>example.com -&gt; 2001:db8::10
+</code></pre></div>
+<p>A kaydı IPv4, AAAA kaydı IPv6
+için kullanılır.</p>
+<h3 id="devops-senaryosu">DevOps senaryosu</h3>
+<p>Bir sunucunun hem IPv4 hem IPv6
+adresi bulunabilir.</p>
+<p>DNS üzerinde hem A hem AAAA kaydı
+tanımlanabilir.</p>
+<p>IPv6 yapılandırması hatalıysa bazı
+kullanıcılar bağlantı problemi
+yaşayabilir.</p>
+<hr />
+<h2 id="9-cname-record">9. CNAME Record</h2>
+<p>Canonical Name Record, bir alan adını
+başka bir alan adına takma ad olarak
+bağlar.</p>
+<div class="highlight"><pre><span></span><code>www.example.com
+       |
+       | CNAME
+       v
+example.com
+       |
+       | A Record
+       v
+192.0.2.10
+</code></pre></div>
+<h3 id="gercek-devops-senaryosu_2">Gerçek DevOps senaryosu</h3>
+<p>Bir dokümantasyon sitesini GitHub
+Pages üzerinde yayınladığımızı
+düşünelim.</p>
+<div class="highlight"><pre><span></span><code>docs.example.com
+       |
+       | CNAME
+       v
+username.github.io
+</code></pre></div>
+<p>Bu sayede özel alan adımız üzerinden
+GitHub Pages sitesine erişebiliriz.</p>
+<p>GitHub Pages tarafında da custom
+domain yapılandırılması gerekir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>A Record -&gt; IPv4 adresi.</p>
+<p>AAAA Record -&gt; IPv6 adresi.</p>
+<p>CNAME Record -&gt; Başka bir DNS adı.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Kısıtlama</p>
+<p>Standart CNAME kaydı, aynı DNS
+isminde başka normal kayıtlarla
+birlikte bulunamaz.</p>
+<p>Bu nedenle zone apex üzerinde
+standart CNAME kullanımı uygun
+değildir.</p>
+</div>
+<hr />
+<h2 id="10-txt-record">10. TXT Record</h2>
+<p>DNS içerisinde metin bilgisi
+saklamak için kullanılır.</p>
+<p>Yaygın kullanım alanları:</p>
+<ul>
+<li>Domain sahipliği doğrulaması.</li>
+<li>SPF.</li>
+<li>DKIM.</li>
+<li>DMARC.</li>
+<li>TLS sertifikası doğrulaması.</li>
+</ul>
+<h3 id="gercek-devops-senaryosu_3">Gerçek DevOps senaryosu</h3>
+<p>Let's Encrypt üzerinden DNS-01
+yöntemiyle TLS sertifikası almak
+istiyoruz.</p>
+<p>Sistem bizden aşağıdaki gibi
+bir TXT kaydı oluşturmamızı isteyebilir.</p>
+<div class="highlight"><pre><span></span><code>_acme-challenge.example.com
+
+TXT "verification-token"
+</code></pre></div>
+<p>Bu kayıt, ilgili alan adı üzerinde
+kontrolümüz olduğunu doğrulamak
+için kullanılabilir.</p>
+<hr />
+<h2 id="11-mx-record">11. MX Record</h2>
+<p>Mail Exchange Record, alan adına
+gelen e-postaların hangi mail
+sunucularına gönderileceğini belirtir.</p>
+<div class="highlight"><pre><span></span><code>example.com
+
+MX 10 mail1.example.com
+MX 20 mail2.example.com
+</code></pre></div>
+<p>Daha düşük preference değeri
+daha yüksek önceliğe sahiptir.</p>
+<p>DevOps başlangıç seviyesinde
+MX kaydının görevini bilmek yeterlidir.</p>
+<hr />
+<h2 id="12-ns-record">12. NS Record</h2>
+<p>Name Server Record, bir DNS zone
+için yetkili isim sunucularını belirtir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>example.com
+
+NS ns1.example.net
+NS ns2.example.net
+</code></pre></div>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Bir alan adının DNS yönetimini başka
+bir DNS sağlayıcısına taşırken
+nameserver yapılandırmalarının
+güncellenmesi gerekebilir.</p>
+<hr />
+<h2 id="13-ptr-record-ve-reverse-dns">13. PTR Record ve Reverse DNS</h2>
+<p>Normal DNS sorgusunda alan adından
+IP adresine ulaşılır.</p>
+<p>Reverse DNS sorgusunda IP adresinden
+ilişkili DNS adına ulaşılmaya çalışılır.</p>
+<div class="highlight"><pre><span></span><code>Forward DNS:
+
+example.com -&gt; IP Address
+
+Reverse DNS:
+
+IP Address -&gt; DNS Name
+</code></pre></div>
+<p>Reverse DNS için PTR kayıtları
+kullanılır.</p>
+<h3 id="linux-komutu">Linux komutu</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>-x<span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<p>Bir IP adresinin reverse DNS kaydını
+sorgular.</p>
+<div class="admonition note">
+<p class="admonition-title">Önemli</p>
+<p>Her IP adresinin PTR kaydı olmak
+zorunda değildir.</p>
+<p>Forward ve reverse DNS kayıtları
+otomatik olarak birbirinin aynısı
+olmak zorunda değildir.</p>
+</div>
+<hr />
+<h2 id="14-dns-cache-nedir">14. DNS Cache nedir?</h2>
+<p>DNS Cache, daha önce yapılan DNS
+sorgularının sonuçlarının geçici
+olarak saklanmasıdır.</p>
+<p>DNS cache şu bileşenlerde bulunabilir:</p>
+<ul>
+<li>Tarayıcı.</li>
+<li>İşletim sistemi.</li>
+<li>DNS resolver.</li>
+<li>Uygulamalar.</li>
+</ul>
+<h3 id="neden-kullanlr">Neden kullanılır?</h3>
+<ul>
+<li>DNS sorgu sayısını azaltır.</li>
+<li>İsim çözümlemesini hızlandırabilir.</li>
+<li>DNS sunucularındaki yükü azaltır.</li>
+</ul>
+<h3 id="gercek-devops-senaryosu_4">Gerçek DevOps senaryosu</h3>
+<p>Bir uygulamayı eski sunucudan
+yeni sunucuya taşıdık.</p>
+<div class="highlight"><pre><span></span><code>Eski IP: 192.0.2.10
+Yeni IP: 192.0.2.20
+</code></pre></div>
+<p>DNS kaydını güncelledik.</p>
+<p>Ancak bazı kullanıcılar hâlâ eski
+sunucuya erişiyor.</p>
+<p>Bunun nedeni eski DNS cevabının
+cache içerisinde bulunması olabilir.</p>
+<hr />
+<h2 id="15-ttl-nedir">15. TTL nedir?</h2>
+<p>TTL (Time To Live), DNS kayıtlarının
+cache içerisinde ne kadar süre
+saklanabileceğini belirten değerdir.</p>
+<p>Saniye cinsinden ifade edilir.</p>
+<table>
+<thead>
+<tr>
+<th>TTL</th>
+<th>Süre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60</td>
+<td>1 dakika</td>
+</tr>
+<tr>
+<td>300</td>
+<td>5 dakika</td>
+</tr>
+<tr>
+<td>3600</td>
+<td>1 saat</td>
+</tr>
+<tr>
+<td>86400</td>
+<td>24 saat</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-devops-senaryosu_5">Gerçek DevOps senaryosu</h3>
+<p>Bir uygulamanın sunucusunu yarın
+değiştireceğiz.</p>
+<p>Mevcut DNS kaydının TTL değeri
+86400 saniye.</p>
+<p>Taşıma öncesinde TTL değerini
+300 saniyeye düşürebiliriz.</p>
+<p>Ancak daha önce cache'e alınmış
+kayıtlar eski TTL süreleri dolana
+kadar kullanılabilir.</p>
+<p>Bu nedenle TTL değişikliği yeterince
+önceden yapılmalıdır.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Düşük TTL, DNS değişikliklerinin
+daha hızlı fark edilmesine yardımcı
+olabilir.</p>
+<p>Ancak daha fazla DNS sorgusuna
+neden olabilir.</p>
+</div>
+<hr />
+<h2 id="16-dns-propagation">16. DNS Propagation</h2>
+<p>DNS değişikliklerinin farklı resolver
+ve cache sistemlerinde zamanla
+görülmeye başlamasıdır.</p>
+<p>DNS kaydı değiştirildiğinde herkesin
+aynı anda yeni IP adresini görmesi
+garanti değildir.</p>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Yeni sunucuya deployment yaptık.</p>
+<p>Bazı kullanıcılar yeni uygulamayı,
+bazıları eski uygulamayı görüyor.</p>
+<p>Kontrol edilmesi gerekenler:</p>
+<ul>
+<li>Authoritative DNS kayıtları.</li>
+<li>TTL değerleri.</li>
+<li>Recursive resolver cache'leri.</li>
+<li>Eski sunucunun durumu.</li>
+</ul>
+<p>Bu süreçte eski sunucuyu hemen
+kapatmak kullanıcıların erişim
+problemi yaşamasına neden olabilir.</p>
+<hr />
+<h2 id="17-etchosts-dosyas">17. /etc/hosts dosyası</h2>
+<p>Linux sistemlerinde isim ve IP
+eşleştirmelerinin yerel olarak
+tanımlanabildiği dosyadır.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/hosts
+</code></pre></div>
+<p>Örnek içerik:</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1 localhost
+192.0.2.10 api.example.com
+</code></pre></div>
+<p>Sistem yapılandırmasına bağlı olarak
+bu dosya DNS sorgusundan önce
+kontrol edilebilir.</p>
+<h3 id="gercek-devops-senaryosu_6">Gerçek DevOps senaryosu</h3>
+<p>Yeni bir sunucu hazırladık.</p>
+<p>Henüz herkese açık DNS kaydını
+değiştirmek istemiyoruz.</p>
+<p>Kendi test bilgisayarımızdaki
+hosts dosyasına yeni IP adresini
+ekleyerek uygulamayı test edebiliriz.</p>
+<p>Bu değişiklik yalnızca ilgili
+bilgisayarı etkiler.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>hosts dosyasındaki eski bir kayıt,
+DNS doğru olsa bile uygulamanın
+yanlış IP adresine bağlanmasına
+neden olabilir.</p>
+</div>
+<hr />
+<h2 id="18-etcresolvconf-nedir">18. /etc/resolv.conf nedir?</h2>
+<p>Linux sistemlerinde DNS resolver
+yapılandırmasıyla ilişkili dosyadır.</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>nameserver 1.1.1.1
+nameserver 8.8.8.8
+</code></pre></div>
+<p>Bu bilgiler sistemin kullanabileceği
+DNS sunucularını belirtir.</p>
+<p>Modern Linux dağıtımlarında bu dosya
+systemd-resolved veya NetworkManager
+tarafından yönetilebilir.</p>
+<p>Bu nedenle doğrudan değiştirmek
+her zaman kalıcı çözüm değildir.</p>
+<h3 id="systemd-resolved">systemd-resolved</h3>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>status
+</code></pre></div>
+<p>DNS yapılandırmasını incelemek
+için kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>resolvectl<span class="w"> </span>query<span class="w"> </span>example.com
+</code></pre></div>
+<p>Sistem üzerinden isim çözümleme
+sorgusu gerçekleştirir.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>resolvectl<span class="w"> </span>flush-caches
+</code></pre></div>
+<p>systemd-resolved DNS cache'ini
+temizler.</p>
+<p>Bu komutlar systemd-resolved
+kullanılan sistemler içindir.</p>
+<hr />
+<h2 id="19-dig-komutu">19. dig komutu</h2>
+<p>dig (Domain Information Groper),
+DNS sorgularını incelemek için
+kullanılan bir araçtır.</p>
+<p>DevOps ve network troubleshooting
+için oldukça önemlidir.</p>
+<h3 id="temel-sorgu">Temel sorgu</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com
+</code></pre></div>
+<h3 id="yalnzca-ksa-sonucu-goster">Yalnızca kısa sonucu göster</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>+short
+</code></pre></div>
+<h3 id="a-kaydn-sorgula">A kaydını sorgula</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="aaaa-kaydn-sorgula">AAAA kaydını sorgula</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>AAAA
+</code></pre></div>
+<h3 id="mx-kaydn-sorgula">MX kaydını sorgula</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>MX
+</code></pre></div>
+<h3 id="txt-kaydn-sorgula">TXT kaydını sorgula</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>TXT
+</code></pre></div>
+<h3 id="ns-kaydn-sorgula">NS kaydını sorgula</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>NS
+</code></pre></div>
+<h3 id="belirli-dns-resolver-kullan">Belirli DNS resolver kullan</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@8.8.8.8<span class="w"> </span>example.com
+</code></pre></div>
+<p>Farklı resolver'lardan gelen
+sonuçları karşılaştırabiliriz.</p>
+<h3 id="dns-hiyerarsisini-incele">DNS hiyerarşisini incele</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+trace<span class="w"> </span>example.com
+</code></pre></div>
+<p>Root seviyesinden başlayarak
+DNS delegasyon sürecini incelemeye
+yardımcı olur.</p>
+<p>Bazı ağlarda doğrudan DNS sorguları
+engellenebilir.</p>
+<hr />
+<h2 id="20-dig-ckts-nasl-okunur">20. dig çıktısı nasıl okunur?</h2>
+<p>Örnek ve temsili çıktı:</p>
+<div class="highlight"><pre><span></span><code>;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY,
+status: NOERROR
+
+;; ANSWER SECTION:
+api.example.com. 300 IN A 192.0.2.10
+
+;; Query time: 24 msec
+;; SERVER: 1.1.1.1#53
+</code></pre></div>
+<h3 id="answer-section">ANSWER SECTION</h3>
+<p>DNS sorgusunun cevap kayıtlarını
+gösterir.</p>
+<div class="highlight"><pre><span></span><code>api.example.com. 300 IN A 192.0.2.10
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>api.example.com</td>
+<td>DNS adı</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Kalan TTL</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>Internet sınıfı</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Record türü</td>
+</tr>
+<tr>
+<td>192.0.2.10</td>
+<td>IPv4 adresi</td>
+</tr>
+</tbody>
+</table>
+<h3 id="query-time">Query Time</h3>
+<p>DNS sorgusunun ne kadar sürede
+cevaplandığını gösterir.</p>
+<h3 id="server">SERVER</h3>
+<p>Sorgunun cevaplandığı DNS
+sunucusunu gösterir.</p>
+<hr />
+<h2 id="21-dns-response-codes">21. DNS Response Codes</h2>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOERROR</td>
+<td>DNS sorgusu hata olmadan işlendi</td>
+</tr>
+<tr>
+<td>NXDOMAIN</td>
+<td>Sorgulanan DNS adı mevcut değil</td>
+</tr>
+<tr>
+<td>SERVFAIL</td>
+<td>DNS sunucusu sorguyu tamamlayamadı</td>
+</tr>
+<tr>
+<td>REFUSED</td>
+<td>DNS sunucusu sorguyu reddetti</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nxdomain">NXDOMAIN</h3>
+<div class="highlight"><pre><span></span><code>status: NXDOMAIN
+</code></pre></div>
+<p>Sorgulanan DNS adının mevcut
+olmadığını belirtir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Yanlış domain adı.</li>
+<li>Eksik DNS yapılandırması.</li>
+<li>Henüz oluşturulmamış subdomain.</li>
+</ul>
+<h3 id="servfail">SERVFAIL</h3>
+<div class="highlight"><pre><span></span><code>status: SERVFAIL
+</code></pre></div>
+<p>DNS sunucusunun sorguyu başarıyla
+tamamlayamadığını gösterir.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Upstream DNS problemi.</li>
+<li>DNSSEC doğrulama hatası.</li>
+<li>Authoritative DNS erişim problemi.</li>
+</ul>
+<h3 id="noerror">NOERROR</h3>
+<p>Sorgunun hata olmadan işlendiğini
+gösterir.</p>
+<p>Ancak istenen kayıt türünün mutlaka
+bulunduğu anlamına gelmez.</p>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>NXDOMAIN: DNS adı bulunamadı.</p>
+<p>SERVFAIL: DNS çözümleme işlemi
+başarıyla tamamlanamadı.</p>
+</div>
+<hr />
+<h2 id="22-nslookup-komutu">22. nslookup komutu</h2>
+<p>DNS sorgulamak için kullanılan
+bir diğer araçtır.</p>
+<p>Windows ve Linux sistemlerinde
+kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>example.com
+</code></pre></div>
+<p>Belirli DNS sunucusunu kullanmak:</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>example.com<span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<p>MX kaydını sorgulamak:</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>-type<span class="o">=</span>MX<span class="w"> </span>example.com
+</code></pre></div>
+<h3 id="dig-ve-nslookup-fark">dig ve nslookup farkı</h3>
+<p>dig genellikle DNS yanıtlarının
+ayrıntılı incelenmesinde tercih edilir.</p>
+<p>nslookup ise hızlı DNS kontrolleri
+için kullanılabilir.</p>
+<hr />
+<h2 id="23-getent-komutu">23. getent komutu</h2>
+<p>Linux sisteminin normal isim
+çözümleme mekanizmasını kullanarak
+sonuçları gösterir.</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>hosts<span class="w"> </span>example.com
+</code></pre></div>
+<p>IPv4 adreslerini incelemek için:</p>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>ahostsv4<span class="w"> </span>example.com
+</code></pre></div>
+<h3 id="devops-icin-neden-onemli">DevOps için neden önemli?</h3>
+<p>dig doğrudan DNS sorgusu yapar.</p>
+<p>getent ise sistemin isim çözümleme
+yapılandırmasını kullanır.</p>
+<p>Bu nedenle hosts dosyası veya
+sistem yapılandırması nedeniyle
+sonuçlar farklı olabilir.</p>
+<hr />
+<h2 id="24-docker-networking-ve-dns">24. Docker Networking ve DNS</h2>
+<p>Docker container'ları birbirleriyle
+IP adresleri veya uygun ağlarda
+container isimleri üzerinden
+iletişim kurabilir.</p>
+<p>User-defined bridge network
+üzerinde Docker, container isimleri
+için otomatik DNS çözümlemesi sağlar.</p>
+<h3 id="gercek-devops-senaryosu_7">Gerçek DevOps senaryosu</h3>
+<p>Bir Django uygulaması ve PostgreSQL
+veritabanı çalıştırıyoruz.</p>
+<div class="highlight"><pre><span></span><code>Docker Network
+
+Django Container
+       |
+       | db:5432
+       v
+PostgreSQL Container
+</code></pre></div>
+<p>Django uygulamasında veritabanı
+sunucusunu IP adresiyle tanımlamak
+yerine servis adı kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>DB_HOST=db
+DB_PORT=5432
+</code></pre></div>
+<p>Container yeniden oluşturulduğunda
+IP adresi değişebilir.</p>
+<p>Servis adı sabit kaldığı sürece
+uygulama yeni IP adresini
+çözümleyebilir.</p>
+<h3 id="docker-compose-ornegi">Docker Compose örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">web</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">      </span><span class="nt">DB_PORT</span><span class="p">:</span><span class="w"> </span><span class="s">"5432"</span>
+
+<span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+</code></pre></div>
+<p>Bu örnek DNS mantığını göstermek
+içindir. Tam bir Django deployment
+yapılandırması değildir.</p>
+<p>DB_PASSWORD güvenli şekilde
+tanımlanmalı ve uygulama tarafında
+da gerekli bağlantı bilgileri
+yapılandırılmalıdır.</p>
+<p>Docker Compose varsayılan olarak
+servislerin iletişim kurabileceği
+bir ağ oluşturur.</p>
+<div class="admonition danger">
+<p class="admonition-title">Sık yapılan hata</p>
+<p>Bir container içerisinde localhost
+yazıldığında genellikle o container'ın
+kendisi kastedilir.</p>
+<p>Başka bir container'a bağlanmak için
+uygun ağdaki servis adı kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="25-kubernetes-dns-ve-coredns">25. Kubernetes DNS ve CoreDNS</h2>
+<p>Kubernetes cluster'larında servislerin
+isim üzerinden bulunabilmesi için
+DNS mekanizması kullanılır.</p>
+<p>CoreDNS yaygın olarak kullanılan
+cluster DNS bileşenidir.</p>
+<h3 id="service-discovery-nedir">Service Discovery nedir?</h3>
+<p>Uygulamaların diğer servisleri
+isimleri üzerinden bulabilmesidir.</p>
+<div class="highlight"><pre><span></span><code>Frontend Pod
+     |
+     | backend-service
+     v
+Backend Service
+     |
+     v
+Backend Pods
+</code></pre></div>
+<p>Frontend uygulamasının her Pod'un
+IP adresini bilmesi gerekmez.</p>
+<p>Backend Service adı üzerinden
+iletişim kurabilir.</p>
+<h3 id="kubernetes-dns-ornegi">Kubernetes DNS örneği</h3>
+<div class="highlight"><pre><span></span><code>backend-service.default.svc.cluster.local
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Bölüm</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>backend-service</td>
+<td>Service adı</td>
+</tr>
+<tr>
+<td>default</td>
+<td>Namespace</td>
+</tr>
+<tr>
+<td>svc</td>
+<td>Service alanı</td>
+</tr>
+<tr>
+<td>cluster.local</td>
+<td>Cluster domain</td>
+</tr>
+</tbody>
+</table>
+<p>Aynı namespace içerisindeki
+uygulamalar çoğunlukla kısa servis
+adını kullanabilir.</p>
+<p>Farklı namespace için:</p>
+<div class="highlight"><pre><span></span><code>backend-service.production
+</code></pre></div>
+<p>gibi bir isim kullanılabilir.</p>
+<h3 id="dns-problemi-nasl-incelenir">DNS problemi nasıl incelenir?</h3>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>kube-system
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>endpointslices
+</code></pre></div>
+<p>CoreDNS loglarını incelemek için
+yaygın bir örnek:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>-n<span class="w"> </span>kube-system<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>deployment/coredns
+</code></pre></div>
+<p>CoreDNS deployment adı cluster
+yapılandırmasına göre değişebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps için önemi</p>
+<p>Pod IP adresleri değişebilir.</p>
+<p>Kubernetes Service ve DNS,
+uygulamaların sabit isimler
+üzerinden iletişim kurmasına
+yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="26-cloud-networking-ve-dns">26. Cloud Networking ve DNS</h2>
+<p>Cloud ortamlarında DNS yönetimi
+için çeşitli servisler bulunur.</p>
+<table>
+<thead>
+<tr>
+<th>Cloud Provider</th>
+<th>DNS Servisi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS</td>
+<td>Route 53</td>
+</tr>
+<tr>
+<td>Microsoft Azure</td>
+<td>Azure DNS</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>Cloud DNS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="public-dns">Public DNS</h3>
+<p>İnternet üzerinden çözümlenebilen
+DNS kayıtlarıdır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>api.example.com
+</code></pre></div>
+<h3 id="private-dns">Private DNS</h3>
+<p>Belirli özel ağlar içerisinden
+çözümlenebilen DNS kayıtlarıdır.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>database.internal.example.com
+</code></pre></div>
+<h3 id="gercek-devops-senaryosu_8">Gerçek DevOps senaryosu</h3>
+<p>Bir uygulamanın frontend servisi
+internete açık olabilir.</p>
+<p>Ancak veritabanı yalnızca private
+network üzerinden erişilebilir.</p>
+<p>Private DNS kullanılarak veritabanı
+servisine özel ağ içerisinden
+isimle erişilebilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Private DNS tek başına erişim
+kontrolü sağlamaz.</p>
+<p>Firewall, routing ve cloud
+güvenlik kuralları da doğru
+yapılandırılmalıdır.</p>
+</div>
+<hr />
+<h2 id="27-dns-ve-load-balancing">27. DNS ve Load Balancing</h2>
+<p>Bir alan adı birden fazla IP adresiyle
+ilişkilendirilebilir.</p>
+<div class="highlight"><pre><span></span><code>api.example.com
+       |
+       +-- 192.0.2.10
+       |
+       +-- 192.0.2.20
+       |
+       +-- 192.0.2.30
+</code></pre></div>
+<p>Bu yaklaşım DNS tabanlı trafik
+dağıtımında kullanılabilir.</p>
+<h3 id="dns-round-robin">DNS Round Robin</h3>
+<p>DNS cevaplarında birden fazla
+sunucu adresinin döndürülmesi
+ve sıralamanın değiştirilebilmesi
+yöntemidir.</p>
+<p>Ancak DNS cache nedeniyle trafik
+her zaman eşit dağıtılmaz.</p>
+<p>Standart DNS Round Robin tek başına
+sunucuların sağlık durumunu kontrol
+etmez.</p>
+<h3 id="load-balancer-ile-fark">Load Balancer ile farkı</h3>
+<p>Load balancer, yapılandırmasına
+bağlı olarak:</p>
+<ul>
+<li>Health check yapabilir.</li>
+<li>Trafiği sağlıklı sunuculara gönderebilir.</li>
+<li>Farklı algoritmalar kullanabilir.</li>
+</ul>
+<p>DNS tabanlı dağıtım ve load balancer
+birlikte de kullanılabilir.</p>
+<hr />
+<h2 id="28-dnssec-nedir">28. DNSSEC nedir?</h2>
+<p>DNS Security Extensions, DNS
+kayıtlarının doğruluğunun ve
+bütünlüğünün kriptografik olarak
+doğrulanmasına yardımcı olur.</p>
+<p>DNSSEC, sahte DNS cevaplarına karşı
+koruma sağlayabilir.</p>
+<p>Ancak DNS sorgularını şifrelemez.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>DNSSEC: DNS verisinin doğrulanması.</p>
+<p>DoH ve DoT: DNS iletişiminin
+şifrelenmesi.</p>
+</div>
+<hr />
+<h2 id="29-dns-troubleshooting">29. DNS Troubleshooting</h2>
+<p>Bir uygulama alan adı üzerinden
+erişilemiyor.</p>
+<p>Öncelikle problemin DNS kaynaklı
+olup olmadığını anlamalıyız.</p>
+<h3 id="adm-1-dns-cozumlemesini-kontrol-et">Adım 1 — DNS çözümlemesini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>+short
+</code></pre></div>
+<p>IP adresi dönüyor mu?</p>
+<h3 id="adm-2-farkl-resolver-ile-karslastr">Adım 2 — Farklı resolver ile karşılaştır</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@8.8.8.8<span class="w"> </span>example.com
+</code></pre></div>
+<p>Sonuçlar farklı mı?</p>
+<h3 id="adm-3-sistem-cozumlemesini-kontrol-et">Adım 3 — Sistem çözümlemesini kontrol et</h3>
+<div class="highlight"><pre><span></span><code>getent<span class="w"> </span>hosts<span class="w"> </span>example.com
+</code></pre></div>
+<h3 id="adm-4-http-baglantsn-test-et">Adım 4 — HTTP bağlantısını test et</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://example.com
+</code></pre></div>
+<h3 id="adm-5-dnsi-gecici-olarak-atlayarak-test-et">Adım 5 — DNS'i geçici olarak atlayarak test et</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resolve<span class="w"> </span>api.example.com:443:192.0.2.10<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com
+</code></pre></div>
+<p>Bu komut curl'ün ilgili alan adı
+için belirtilen IP adresini
+kullanmasını sağlar.</p>
+<p>URL'deki alan adı korunduğundan
+HTTP Host ve TLS SNI bilgileri de
+alan adıyla uyumlu kalır.</p>
+<p>Buradaki IP adresi temsili bir
+dokümantasyon adresidir.</p>
+<p>Gerçek testte yetkili olduğumuz
+sunucunun IP adresi kullanılmalıdır.</p>
+<h3 id="olas-hata-mesajlar">Olası hata mesajları</h3>
+<table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Olası problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Could not resolve host</td>
+<td>İsim çözümleme problemi</td>
+</tr>
+<tr>
+<td>NXDOMAIN</td>
+<td>DNS adı bulunamadı</td>
+</tr>
+<tr>
+<td>SERVFAIL</td>
+<td>DNS çözümleme başarısız</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>Servis veya port problemi</td>
+</tr>
+<tr>
+<td>Connection timed out</td>
+<td>Ağ, firewall veya bağlantı problemi</td>
+</tr>
+<tr>
+<td>Certificate error</td>
+<td>TLS doğrulama problemi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Her bağlantı hatası DNS hatası
+değildir.</p>
+<p>DNS başarılı olsa bile TCP,
+TLS veya HTTP seviyesinde
+problem yaşanabilir.</p>
+</div>
+<hr />
+<h2 id="30-mini-lab-dns-ve-http-raporu">30. Mini Lab — DNS ve HTTP Raporu</h2>
+<p>Bu uygulama Linux veya WSL ortamında
+gerçekleştirilebilir.</p>
+<p>Ubuntu üzerinde gerekli araçları
+kurmak için:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>dnsutils<span class="w"> </span>curl
+</code></pre></div>
+<h3 id="adm-1-dns-sorgusu">Adım 1 — DNS sorgusu</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="adm-2-ksa-dns-sonucu">Adım 2 — Kısa DNS sonucu</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>+short
+</code></pre></div>
+<h3 id="adm-3-farkl-resolverlar-karslastr">Adım 3 — Farklı resolver'ları karşılaştır</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com<span class="w"> </span>A
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>@8.8.8.8<span class="w"> </span>example.com<span class="w"> </span>A
+</code></pre></div>
+<h3 id="adm-4-ttl-degerini-incele">Adım 4 — TTL değerini incele</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A<span class="w"> </span>+noall<span class="w"> </span>+answer
+</code></pre></div>
+<h3 id="adm-5-http-baslklarn-incele">Adım 5 — HTTP başlıklarını incele</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
+</code></pre></div>
+<h3 id="adm-6-http-durum-kodunu-ogren">Adım 6 — HTTP durum kodunu öğren</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s2">"HTTP Status: %{http_code}\n"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://example.com
+</code></pre></div>
+<h3 id="adm-7-baglant-surelerini-incele">Adım 7 — Bağlantı sürelerini incele</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s2">"DNS: %{time_namelookup}s\nTCP: %{time_connect}s\nTLS: %{time_appconnect}s\nTotal: %{time_total}s\n"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://example.com
+</code></pre></div>
+<p>Bu süreler isteğin başlangıcından
+ilgili aşamaya kadar geçen toplam
+süreleri gösterir.</p>
+<p>Her aşamanın bağımsız süresi değildir.</p>
+<hr />
+<h2 id="31-mini-proje-dnshttp-report-script">31. Mini Proje — DNS/HTTP Report Script</h2>
+<p>DNS ve HTTP kontrollerini otomatik
+yapan basit bir Bash script'i
+hazırlayabiliriz.</p>
+<p>Dosya adı:</p>
+<div class="highlight"><pre><span></span><code>network-report.sh
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+
+<span class="nv">DOMAIN</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">example</span><span class="p">.com</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"============================"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"DNS &amp; HTTP REPORT"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"============================"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Domain: </span><span class="nv">$DOMAIN</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Date: </span><span class="k">$(</span>date<span class="k">)</span><span class="s2">"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[1] DNS Records"</span>
+dig<span class="w"> </span><span class="s2">"</span><span class="nv">$DOMAIN</span><span class="s2">"</span><span class="w"> </span>A<span class="w"> </span>+noall<span class="w"> </span>+answer
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[2] Cloudflare DNS"</span>
+dig<span class="w"> </span>@1.1.1.1<span class="w"> </span><span class="s2">"</span><span class="nv">$DOMAIN</span><span class="s2">"</span><span class="w"> </span>A<span class="w"> </span>+short
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[3] Google DNS"</span>
+dig<span class="w"> </span>@8.8.8.8<span class="w"> </span><span class="s2">"</span><span class="nv">$DOMAIN</span><span class="s2">"</span><span class="w"> </span>A<span class="w"> </span>+short
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[4] HTTP Headers"</span>
+curl<span class="w"> </span>-I<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"https://</span><span class="nv">$DOMAIN</span><span class="s2">"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"[5] Connection Metrics"</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s2">"HTTP: %{http_code}\nDNS: %{time_namelookup}s\nTotal: %{time_total}s\n"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://</span><span class="nv">$DOMAIN</span><span class="s2">"</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Report finished."</span>
+</code></pre></div>
+<h3 id="calstrma-izni-ver">Çalıştırma izni ver</h3>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>network-report.sh
+</code></pre></div>
+<h3 id="scripti-calstr">Script'i çalıştır</h3>
+<div class="highlight"><pre><span></span><code>./network-report.sh<span class="w"> </span>example.com
+</code></pre></div>
+<h3 id="sonucu-dosyaya-kaydet">Sonucu dosyaya kaydet</h3>
+<div class="highlight"><pre><span></span><code>./network-report.sh<span class="w"> </span>example.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&gt;<span class="w"> </span>report.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</code></pre></div>
+<p>Bu script ile:</p>
+<ul>
+<li>DNS kayıtlarını sorgulayabiliriz.</li>
+<li>Farklı resolver'ları karşılaştırabiliriz.</li>
+<li>HTTP başlıklarını inceleyebiliriz.</li>
+<li>Bağlantı sürelerini ölçebiliriz.</li>
+<li>Sonuçları rapor dosyasına yazabiliriz.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Geliştirme fikri</p>
+<p>Bu script başlangıç seviyesinde
+bir raporlama örneğidir.</p>
+<p>Daha sonra hata kontrolü, exit code,
+JSON çıktı ve otomatik alarm
+özellikleri eklenebilir.</p>
+</div>
+<hr />
+<h2 id="32-sozlu-mulakat-sorular">32. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>DNS nedir?</summary>
+<p>Alan adlarıyla ilişkili IP adreslerini
+ve diğer DNS kayıtlarını çözümleyen
+dağıtık ve hiyerarşik sistemdir.</p>
+</details>
+<details class="question">
+<summary>DNS hangi portu kullanır?</summary>
+<p>Geleneksel DNS, TCP ve UDP 53
+üzerinden çalışabilir.</p>
+</details>
+<details class="question">
+<summary>A ve AAAA kayıtlarının farkı nedir?</summary>
+<p>A kaydı IPv4, AAAA kaydı IPv6
+adresini belirtir.</p>
+</details>
+<details class="question">
+<summary>CNAME nedir?</summary>
+<p>Bir DNS adını başka bir DNS adına
+takma ad olarak bağlayan kayıttır.</p>
+</details>
+<details class="question">
+<summary>TTL nedir?</summary>
+<p>DNS kayıtlarının cache içerisinde
+ne kadar süre saklanabileceğini
+belirten değerdir.</p>
+</details>
+<details class="question">
+<summary>DNS kaydını değiştirdim ama eski IP dönüyor. Neden?</summary>
+<p>Önceki DNS kaydı cache içerisinde
+bulunuyor olabilir.</p>
+<p>TTL ve authoritative DNS kayıtlarını
+kontrol ederim.</p>
+</details>
+<details class="question">
+<summary>DNS sorgularını hangi komutla incelersin?</summary>
+<p>dig veya nslookup kullanırım.</p>
+</details>
+<details class="question">
+<summary>Farklı DNS resolver'ları nasıl karşılaştırırsın?</summary>
+<p>dig @1.1.1.1 ve dig @8.8.8.8
+komutlarıyla aynı alan adını
+sorgularım.</p>
+</details>
+<details class="question">
+<summary>NXDOMAIN nedir?</summary>
+<p>Sorgulanan DNS adının mevcut
+olmadığını belirtir.</p>
+</details>
+<details class="question">
+<summary>SERVFAIL nedir?</summary>
+<p>DNS sunucusunun sorguyu başarıyla
+tamamlayamadığını belirtir.</p>
+</details>
+<details class="question">
+<summary>IP adresiyle erişim var ama domain ile erişim yok. Ne yaparsın?</summary>
+<p>DNS kayıtlarını, resolver
+yapılandırmasını, hosts dosyasını
+ve cache durumunu kontrol ederim.</p>
+<p>Ayrıca HTTP Host ve TLS sertifikası
+gibi alan adına bağlı yapılandırmaları
+incelerim.</p>
+</details>
+<details class="question">
+<summary>Docker'da neden container IP adresi yerine servis adı kullanılır?</summary>
+<p>Container IP adresleri değişebilir.</p>
+<p>Servis adı üzerinden DNS çözümlemesi
+daha esnek iletişim sağlar.</p>
+</details>
+<details class="question">
+<summary>Kubernetes'te CoreDNS ne işe yarar?</summary>
+<p>Cluster içerisindeki DNS çözümleme
+ve servis keşfi işlemlerini sağlar.</p>
+</details>
+<details class="question">
+<summary>Service Discovery nedir?</summary>
+<p>Uygulamaların diğer servisleri
+isimleri üzerinden bulabilmesidir.</p>
+</details>
+<details class="question">
+<summary>DNSSEC DNS trafiğini şifreler mi?</summary>
+<p>Hayır. DNS verisinin doğruluğunu
+ve bütünlüğünü doğrulamaya yardımcı
+olur.</p>
+</details>
+<details class="question">
+<summary>Private DNS nedir?</summary>
+<p>Belirli özel ağlardan çözümlenebilen
+DNS isimleri ve kayıtlarıdır.</p>
+</details>
+<details class="question">
+<summary>DNS kaydı oluşturmak uygulamayı internete açar mı?</summary>
+<p>Tek başına hayır.</p>
+<p>Ağ erişimi, firewall, web server
+ve uygulama yapılandırmaları da
+doğru olmalıdır.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>İsim çözümleme sistemi</td>
+</tr>
+<tr>
+<td>Resolver</td>
+<td>DNS sorgularını çözümler</td>
+</tr>
+<tr>
+<td>Root Server</td>
+<td>TLD seviyesine yönlendirir</td>
+</tr>
+<tr>
+<td>TLD</td>
+<td>.com, .org, .net gibi alanlar</td>
+</tr>
+<tr>
+<td>Authoritative Server</td>
+<td>Yetkili DNS kayıtları</td>
+</tr>
+<tr>
+<td>A</td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>AAAA</td>
+<td>IPv6</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>Başka bir DNS adına takma ad</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>Mail server</td>
+</tr>
+<tr>
+<td>TXT</td>
+<td>Metin ve doğrulama bilgileri</td>
+</tr>
+<tr>
+<td>NS</td>
+<td>Name server</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td>Reverse DNS</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Cache süresi</td>
+</tr>
+<tr>
+<td>FQDN</td>
+<td>Tam DNS adı</td>
+</tr>
+<tr>
+<td>NXDOMAIN</td>
+<td>DNS adı mevcut değil</td>
+</tr>
+<tr>
+<td>SERVFAIL</td>
+<td>Çözümleme başarısız</td>
+</tr>
+<tr>
+<td>CoreDNS</td>
+<td>Kubernetes DNS bileşeni</td>
+</tr>
+<tr>
+<td>Service Discovery</td>
+<td>Servislerin isimle bulunması</td>
+</tr>
+<tr>
+<td>DNSSEC</td>
+<td>DNS verisinin doğrulanması</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dig example.com</td>
+<td>DNS sorgusu</td>
+</tr>
+<tr>
+<td>dig +short</td>
+<td>Kısa DNS sonucu</td>
+</tr>
+<tr>
+<td>dig @1.1.1.1</td>
+<td>Belirli resolver kullanma</td>
+</tr>
+<tr>
+<td>dig +trace</td>
+<td>DNS delegasyonunu inceleme</td>
+</tr>
+<tr>
+<td>dig -x IP</td>
+<td>Reverse DNS</td>
+</tr>
+<tr>
+<td>nslookup</td>
+<td>DNS sorgulama</td>
+</tr>
+<tr>
+<td>getent hosts</td>
+<td>Sistem isim çözümlemesi</td>
+</tr>
+<tr>
+<td>cat /etc/hosts</td>
+<td>Yerel isim eşleştirmeleri</td>
+</tr>
+<tr>
+<td>cat /etc/resolv.conf</td>
+<td>Resolver yapılandırması</td>
+</tr>
+<tr>
+<td>resolvectl status</td>
+<td>DNS durum bilgisi</td>
+</tr>
+<tr>
+<td>curl -I</td>
+<td>HTTP yanıt başlıkları</td>
+</tr>
+<tr>
+<td>curl --resolve</td>
+<td>Belirli IP ile HTTP/TLS testi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>DNS çalışma mantığı.</p>
+<p>A, AAAA ve CNAME kayıtları.</p>
+<p>TTL ve DNS Cache.</p>
+<p>dig ve nslookup komutları.</p>
+<p>DNS troubleshooting.</p>
+<p>Docker container isim çözümlemesi.</p>
+<p>Kubernetes CoreDNS ve Service Discovery.</p>
+<p>DNS ve HTTP raporunun hazırlanması.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

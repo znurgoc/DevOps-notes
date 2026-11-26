@@ -1,0 +1,4689 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../ag-cihazlari/">
+      
+      
+        <link rel="next" href="../ip-adresleri/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>OSI & TCP/IP - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#osi-tcpip-ag-iletisim-modelleri" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              OSI & TCP/IP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-protocol-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network Protocol Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Network Protocol Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osi-modeli-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OSI Modeli Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. OSI Modeli Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-katmanlara-ayryoruz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden katmanlara ayırıyoruz?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osi-modelinin-7-katman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. OSI Modelinin 7 Katmanı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-layer-1-physical-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Layer 1 — Physical Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Layer 1 — Physical Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornekler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnekler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-layer-2-data-link-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Layer 2 — Data Link Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Layer 2 — Data Link Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-layer-3-network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Layer 3 — Network Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Layer 3 — Network Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-layer-4-transport-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Layer 4 — Transport Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Layer 4 — Transport Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-transmission-control-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP (Transmission Control Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-user-datagram-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP (User Datagram Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-layer-5-session-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Layer 5 — Session Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Layer 5 — Session Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-bilinmesi-gereken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için bilinmesi gereken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-layer-6-presentation-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Layer 6 — Presentation Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Layer 6 — Presentation Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temel-islevler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel işlevler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-layer-7-application-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Layer 7 — Application Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Layer 7 — Application Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-protokoller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli protokoller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-http-durum-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli HTTP durum kodları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tcpip-modeli-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. TCP/IP Modeli Nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-osi-ve-tcpip-karslastrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. OSI ve TCP/IP Karşılaştırması
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-encapsulation-kapsulleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Encapsulation (Kapsülleme)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Encapsulation (Kapsülleme)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Encapsulation nasıl gerçekleşir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transport-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-link-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Link Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#physical-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-semas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation şeması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-de-encapsulation-kapsulden-ckarma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. De-encapsulation (Kapsülden Çıkarma)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. De-encapsulation (Kapsülden Çıkarma)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-ve-de-encapsulation-karslastrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation ve De-encapsulation karşılaştırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-header-payload-ve-trailer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Header, Payload ve Trailer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Header, Payload ve Trailer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trailer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trailer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-pdu-protocol-data-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. PDU (Protocol Data Unit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. PDU (Protocol Data Unit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#segment-packet-ve-frame-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segment, Packet ve Frame arasındaki fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-router-uzerinden-gecerken-ne-olur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Router Üzerinden Geçerken Ne Olur?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Router Üzerinden Geçerken Ne Olur?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ttl-time-to-live-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTL (Time To Live) Nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-gercek-devops-senaryosu-moviepick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Gerçek DevOps Senaryosu — MoviePick
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Gerçek DevOps Senaryosu — MoviePick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iletisim-nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İletişim nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protokollerin-gorevleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protokollerin görevleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-troubleshooting-ag-sorunlarn-cozme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Troubleshooting — Ağ Sorunlarını Çözme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Troubleshooting — Ağ Sorunlarını Çözme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-1-ve-layer-2-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 1 ve Layer 2 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-3-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 3 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-ve-layer-7-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS ve Layer 7 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-hata-mesajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın hata mesajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#katmanlara-gore-olas-problemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Katmanlara göre olası problemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-wireshark-ve-tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Wireshark ve tcpdump
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Wireshark ve tcpdump">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wireshark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wireshark
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hangi-bilgiler-incelenebilir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hangi bilgiler incelenebilir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-tcpdump-kullanm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel tcpdump kullanımı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-bir-ip-adresinin-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli bir IP adresinin trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-layer-4-ve-layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Layer 4 ve Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Layer 4 ve Layer 7 Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference — Hap Bilgiler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#osi-katmanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OSI katmanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kaynaklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaynaklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-protocol-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network Protocol Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Network Protocol Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osi-modeli-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. OSI Modeli Nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. OSI Modeli Nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-katmanlara-ayryoruz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden katmanlara ayırıyoruz?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osi-modelinin-7-katman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. OSI Modelinin 7 Katmanı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-layer-1-physical-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Layer 1 — Physical Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Layer 1 — Physical Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornekler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnekler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-layer-2-data-link-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Layer 2 — Data Link Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Layer 2 — Data Link Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-layer-3-network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Layer 3 — Network Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Layer 3 — Network Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-layer-4-transport-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Layer 4 — Transport Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Layer 4 — Transport Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-kavramlar_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp-transmission-control-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP (Transmission Control Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#udp-user-datagram-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP (User Datagram Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#port-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-layer-5-session-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Layer 5 — Session Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Layer 5 — Session Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-bilinmesi-gereken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için bilinmesi gereken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-layer-6-presentation-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Layer 6 — Presentation Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Layer 6 — Presentation Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#temel-islevler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel işlevler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-layer-7-application-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Layer 7 — Application Layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Layer 7 — Application Layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onemli-protokoller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli protokoller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-http-durum-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli HTTP durum kodları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-tcpip-modeli-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. TCP/IP Modeli Nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-osi-ve-tcpip-karslastrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. OSI ve TCP/IP Karşılaştırması
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-encapsulation-kapsulleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Encapsulation (Kapsülleme)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Encapsulation (Kapsülleme)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Encapsulation nasıl gerçekleşir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transport-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-link-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Link Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#physical-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-semas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation şeması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-de-encapsulation-kapsulden-ckarma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. De-encapsulation (Kapsülden Çıkarma)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. De-encapsulation (Kapsülden Çıkarma)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-ve-de-encapsulation-karslastrmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation ve De-encapsulation karşılaştırması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-header-payload-ve-trailer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Header, Payload ve Trailer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Header, Payload ve Trailer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trailer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trailer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-pdu-protocol-data-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. PDU (Protocol Data Unit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. PDU (Protocol Data Unit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#segment-packet-ve-frame-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Segment, Packet ve Frame arasındaki fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-router-uzerinden-gecerken-ne-olur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Router Üzerinden Geçerken Ne Olur?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Router Üzerinden Geçerken Ne Olur?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ttl-time-to-live-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTL (Time To Live) Nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-gercek-devops-senaryosu-moviepick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Gerçek DevOps Senaryosu — MoviePick
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Gerçek DevOps Senaryosu — MoviePick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iletisim-nasl-gerceklesir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İletişim nasıl gerçekleşir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protokollerin-gorevleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protokollerin görevleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-troubleshooting-ag-sorunlarn-cozme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Troubleshooting — Ağ Sorunlarını Çözme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Troubleshooting — Ağ Sorunlarını Çözme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-1-ve-layer-2-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 1 ve Layer 2 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-3-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 3 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-ve-layer-7-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS ve Layer 7 kontrolü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaygn-hata-mesajlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yaygın hata mesajları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#katmanlara-gore-olas-problemler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Katmanlara göre olası problemler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-wireshark-ve-tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Wireshark ve tcpdump
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Wireshark ve tcpdump">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wireshark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wireshark
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcpdump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tcpdump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hangi-bilgiler-incelenebilir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hangi bilgiler incelenebilir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-tcpdump-kullanm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel tcpdump kullanımı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-bir-ip-adresinin-trafigini-incelemek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli bir IP adresinin trafiğini incelemek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-layer-4-ve-layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Layer 4 ve Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Layer 4 ve Layer 7 Load Balancer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#layer-4-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layer-7-load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 7 Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#karslastrma_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Karşılaştırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Reference — Hap Bilgiler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#osi-katmanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OSI katmanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel kavramlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onemli-linux-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Önemli Linux komutları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kaynaklar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaynaklar
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="osi-tcpip-ag-iletisim-modelleri">OSI &amp; TCP/IP — Ağ İletişim Modelleri</h1>
+<h2 id="1-network-protocol-nedir">1. Network Protocol Nedir?</h2>
+<p>Ağ üzerindeki cihazların birbirleriyle nasıl iletişim
+kuracağını belirleyen kurallar bütünüdür.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>İki insanın anlaşabilmesi için ortak bir dil
+konuşması gerekir.</p>
+<p>Bilgisayarların da anlaşabilmesi için ortak
+iletişim kurallarına ihtiyacı vardır.</p>
+<p>Bu kurallara protokol denir.</p>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>Web iletişimi</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Güvenilir veri aktarımı</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>Bağlantısız veri aktarımı</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>Adresleme ve yönlendirme</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Alan adı çözümleme</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>Güvenli uzak sunucu erişimi</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>Otomatik ağ yapılandırması</td>
+</tr>
+</tbody>
+</table>
+<p>Bir ağ iletişiminde birden fazla protokol
+birlikte çalışabilir.</p>
+<hr />
+<h2 id="2-osi-modeli-nedir">2. OSI Modeli Nedir?</h2>
+<p>OSI (Open Systems Interconnection), ağ iletişimini
+7 farklı katmana ayıran bir referans modelidir.</p>
+<p>Her katmanın kendine ait bir görevi vardır.</p>
+<h3 id="neden-katmanlara-ayryoruz">Neden katmanlara ayırıyoruz?</h3>
+<ul>
+<li>Ağ iletişiminin nasıl gerçekleştiğini anlamak.</li>
+<li>Teknolojileri standartlaştırmak.</li>
+<li>Farklı sistemlerin birlikte çalışmasını sağlamak.</li>
+<li>Ağ sorunlarını daha kolay tespit etmek.</li>
+</ul>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>Bir web uygulamasına erişilemiyorsa sorun:</p>
+<ul>
+<li>Fiziksel bağlantıda,</li>
+<li>IP adreslemesinde,</li>
+<li>TCP bağlantısında,</li>
+<li>Firewall kurallarında,</li>
+<li>DNS çözümlemesinde,</li>
+<li>Uygulamanın kendisinde</li>
+</ul>
+<p>olabilir.</p>
+<p>OSI modeli sorunu sistematik olarak
+araştırmamızı sağlar.</p>
+<hr />
+<h2 id="3-osi-modelinin-7-katman">3. OSI Modelinin 7 Katmanı</h2>
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>İngilizce</th>
+<th>Türkçe</th>
+<th>Temel görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>Uygulama</td>
+<td>Uygulamalar arası iletişim</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Presentation</td>
+<td>Sunum</td>
+<td>Veri formatı ve gösterimi</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>Oturum</td>
+<td>İletişim oturumlarının yönetimi</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td>Taşıma</td>
+<td>Uçtan uca veri aktarımı</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network</td>
+<td>Ağ</td>
+<td>IP adresleme ve yönlendirme</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data Link</td>
+<td>Veri Bağlantı</td>
+<td>Yerel ağda frame iletimi</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physical</td>
+<td>Fiziksel</td>
+<td>Bitlerin fiziksel iletimi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-layer-1-physical-layer">4. Layer 1 — Physical Layer</h2>
+<p>Verinin elektriksel, optik veya radyo sinyalleri
+aracılığıyla iletilmesini sağlar.</p>
+<h3 id="ornekler">Örnekler</h3>
+<ul>
+<li>Ethernet kablosu</li>
+<li>Fiber optik kablo</li>
+<li>Radyo sinyalleri</li>
+</ul>
+<p>Bu katmandaki veri birimi bit'tir.</p>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir telefon görüşmesinde sesimizin karşı tarafa
+ulaşabilmesi için bir iletişim ortamına
+ihtiyaç duymamız gibi düşünülebilir.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Fiziksel bir sunucunun Ethernet kablosu çıkarılırsa
+sunucu çalışmaya devam edebilir ancak ilgili ağ
+bağlantısı kesilir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Ağ arayüzlerinin durumunu kontrol eder.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 1 = Fiziksel bağlantı ve sinyaller.</p>
+</div>
+<hr />
+<h2 id="5-layer-2-data-link-layer">5. Layer 2 — Data Link Layer</h2>
+<p>Yerel ağ bağlantısı üzerinden frame'lerin
+iletilmesini sağlar.</p>
+<h3 id="onemli-kavramlar">Önemli kavramlar</h3>
+<ul>
+<li>MAC Address</li>
+<li>Ethernet Frame</li>
+<li>Switch</li>
+<li>VLAN</li>
+<li>Bridge</li>
+</ul>
+<p>Switch, MAC adreslerini kullanarak
+frame'leri ilgili porta yönlendirir.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Bir apartmanda mektubun doğru daireye
+teslim edilmesi gibi düşünülebilir.</p>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Aynı Docker bridge ağına bağlı iki container'ın
+iletişiminde sanal ağ arayüzleri ve Linux bridge
+gibi Layer 2 bileşenleri kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Ağ arayüzlerinin MAC adresleri de bu komutla
+incelenebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 2 = MAC + Switch + Frame.</p>
+</div>
+<hr />
+<h2 id="6-layer-3-network-layer">6. Layer 3 — Network Layer</h2>
+<p>IP adresleme ve farklı ağlar arasında
+paketlerin yönlendirilmesini sağlar.</p>
+<h3 id="onemli-kavramlar_1">Önemli kavramlar</h3>
+<ul>
+<li>IPv4</li>
+<li>IPv6</li>
+<li>Router</li>
+<li>Routing Table</li>
+<li>ICMP</li>
+</ul>
+<p>Bu katmandaki veri birimi packet (paket)
+olarak adlandırılır.</p>
+<h3 id="gercek-hayat-ornegi_3">Gerçek hayat örneği</h3>
+<p>İstanbul'dan Ankara'ya bir kargo gönderdiğimizi
+düşünelim.</p>
+<p>Kargonun hangi şehre ve adrese gideceği,
+yönlendirme işlemini belirler.</p>
+<p>Ağ katmanında da hedef IP adresi kullanılarak
+paketlerin hangi ağa gönderileceği belirlenir.</p>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Backend sunucusu ve veritabanı farklı subnet'lerde
+bulunuyorsa aralarında routing yapılması gerekir.</p>
+<p>Uygun rota bulunmadığında paketler hedefe
+ulaşamayabilir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr
+</code></pre></div>
+<p>IP adreslerini gösterir.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
+</code></pre></div>
+<p>Yönlendirme tablosunu gösterir.</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">1</span>.1.1.1
+</code></pre></div>
+<p>ICMP kullanarak IP erişilebilirliğini test eder.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 3 = IP + Router + Packet.</p>
+</div>
+<hr />
+<h2 id="7-layer-4-transport-layer">7. Layer 4 — Transport Layer</h2>
+<p>Uygulamalar arasındaki uçtan uca veri
+aktarımıyla ilgilenir.</p>
+<p>DevOps için en önemli katmanlardan biridir.</p>
+<h3 id="onemli-kavramlar_2">Önemli kavramlar</h3>
+<ul>
+<li>TCP</li>
+<li>UDP</li>
+<li>Port Number</li>
+<li>Socket</li>
+<li>TCP Connection</li>
+</ul>
+<h3 id="tcp-transmission-control-protocol">TCP (Transmission Control Protocol)</h3>
+<p>Bağlantı odaklı, güvenilir ve sıralı
+veri aktarımı sağlar.</p>
+<p>Kayıp verilerin yeniden gönderilmesini
+sağlayan mekanizmaları vardır.</p>
+<h3 id="udp-user-datagram-protocol">UDP (User Datagram Protocol)</h3>
+<p>Bağlantı kurmadan veri gönderir.</p>
+<p>Verinin teslim edilmesini veya doğru sırayla
+ulaşmasını garanti etmez.</p>
+<h3 id="gercek-hayat-ornegi_4">Gerçek hayat örneği</h3>
+<p>TCP, teslimatı takip edilen bir kargo
+gönderisine benzetilebilir.</p>
+<p>UDP ise karşı tarafın alıp almadığını
+kontrol etmeden mesaj göndermeye benzer.</p>
+<h3 id="port-nedir">Port nedir?</h3>
+<p>Bir cihaz üzerindeki ağ iletişiminin
+hangi uygulama veya servise ait olduğunu
+belirlemeye yardımcı olan numaradır.</p>
+<table>
+<thead>
+<tr>
+<th>Servis</th>
+<th>Yaygın port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH</td>
+<td>22/TCP</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>80/TCP</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>443/TCP</td>
+</tr>
+<tr>
+<td>HTTP/3</td>
+<td>443/UDP</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>53/TCP ve UDP</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>5432/TCP</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>3306/TCP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-ornegi_3">DevOps örneği</h3>
+<p>Bir Linux sunucusuna ping atabiliyoruz ancak
+SSH ile bağlanamıyoruz.</p>
+<p>Sunucu ağ üzerinden erişilebilir olabilir fakat:</p>
+<ul>
+<li>SSH servisi çalışmıyor olabilir.</li>
+<li>SSH portu dinlenmiyor olabilir.</li>
+<li>Firewall bağlantıyı engelliyor olabilir.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lnt
+</code></pre></div>
+<p>Dinleme durumundaki TCP portlarını gösterir.</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.168.1.10<span class="w"> </span><span class="m">22</span>
+</code></pre></div>
+<p>Belirtilen IP adresinin 22 numaralı TCP portuna
+bağlantı kurulup kurulamadığını test eder.</p>
+<p>IP adresi örnek olarak verilmiştir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 4 = TCP + UDP + Port.</p>
+<p>Bir IP adresine erişebilmek, o cihazdaki
+bütün servislere erişebileceğimiz anlamına gelmez.</p>
+</div>
+<hr />
+<h2 id="8-layer-5-session-layer">8. Layer 5 — Session Layer</h2>
+<p>İletişim oturumlarının kurulması, yönetilmesi
+ve sonlandırılmasıyla ilgilenen katmandır.</p>
+<h3 id="gercek-hayat-ornegi_5">Gerçek hayat örneği</h3>
+<p>Bir telefon görüşmesinin başlatılması,
+sürdürülmesi ve sonlandırılması gibi
+düşünülebilir.</p>
+<h3 id="devops-icin-bilinmesi-gereken">DevOps için bilinmesi gereken</h3>
+<p>Modern TCP/IP uygulamalarında oturum yönetimi
+genellikle uygulamalar ve ilgili protokoller
+tarafından gerçekleştirilir.</p>
+<p>OSI modelindeki Session Layer her zaman
+ayrı bir yazılım katmanı olarak bulunmaz.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 5 = İletişim oturumlarının yönetimi.</p>
+</div>
+<hr />
+<h2 id="9-layer-6-presentation-layer">9. Layer 6 — Presentation Layer</h2>
+<p>Verinin karşı taraf tarafından anlaşılabilecek
+biçimde temsil edilmesiyle ilgilenir.</p>
+<h3 id="temel-islevler">Temel işlevler</h3>
+<ul>
+<li>Veri formatlama</li>
+<li>Kodlama</li>
+<li>Sıkıştırma</li>
+<li>Şifreleme ve şifre çözme</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_6">Gerçek hayat örneği</h3>
+<p>Türkçe konuşan bir kişiyle İngilizce konuşan
+bir kişi arasındaki çevirmen gibi düşünülebilir.</p>
+<h3 id="devops-ornegi_4">DevOps örneği</h3>
+<p>Uygulamalar arasında JSON formatında veri
+alışverişi yapılması veya iletişimde
+şifreleme kullanılması bu katmanın
+işlevleriyle ilişkilendirilebilir.</p>
+<p>TLS, OSI modelinin sunum katmanı işlevleriyle
+sıklıkla ilişkilendirilir. Ancak gerçek TCP/IP
+yığınında kesin olarak tek bir OSI katmanına
+yerleştirilmesi doğru değildir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 6 = Verinin temsil edilme biçimi.</p>
+</div>
+<hr />
+<h2 id="10-layer-7-application-layer">10. Layer 7 — Application Layer</h2>
+<p>Uygulamaların ağ üzerinden iletişim kurmak
+için kullandığı protokolleri kapsar.</p>
+<h3 id="onemli-protokoller">Önemli protokoller</h3>
+<ul>
+<li>HTTP</li>
+<li>HTTPS</li>
+<li>DNS</li>
+<li>SSH</li>
+<li>DHCP</li>
+<li>SMTP</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_7">Gerçek hayat örneği</h3>
+<p>Bir restoranda müşterinin menüden yemek
+seçip sipariş vermesi gibi düşünülebilir.</p>
+<p>İletişimin amacı bu seviyede belirlenir.</p>
+<h3 id="devops-ornegi_5">DevOps örneği</h3>
+<p>Bir kullanıcı MoviePick uygulamasında
+film listesini görüntülemek istediğinde
+tarayıcı HTTP isteği gönderir.</p>
+<p>Örnek istek:</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/filmler/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">example.com</span>
+</code></pre></div>
+<p>Sunucu isteği işler ve HTTP cevabı döndürür.</p>
+<h3 id="onemli-http-durum-kodlar">Önemli HTTP durum kodları</h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>İstek başarılı</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Kalıcı yönlendirme</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Hatalı istek</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Kimlik doğrulama gerekli</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Erişim reddedildi</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Kaynak bulunamadı</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Sunucu tarafında hata</td>
+</tr>
+<tr>
+<td>502</td>
+<td>Upstream sunucudan geçersiz cevap</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Servis kullanılamıyor</td>
+</tr>
+<tr>
+<td>504</td>
+<td>Upstream cevap zaman aşımı</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
+</code></pre></div>
+<p>HTTP HEAD isteği göndererek cevap başlıklarını
+görüntüler.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://example.com
+</code></pre></div>
+<p>Bağlantı, TLS ve HTTP iletişimi hakkında
+ayrıntılı bilgi gösterir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Layer 7 = HTTP, DNS, SSH ve uygulama iletişimi.</p>
+<p>HTTP 500 hatası almak, uygulama seviyesinde
+bir HTTP cevabı alabildiğimizi gösterir.</p>
+</div>
+<hr />
+<h2 id="11-tcpip-modeli-nedir">11. TCP/IP Modeli Nedir?</h2>
+<p>İnternet iletişiminde kullanılan TCP/IP protokol
+ailesinin işlevlerini açıklayan katmanlı modeldir.</p>
+<p>Dört katmandan oluşur.</p>
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Görevi</th>
+<th>Örnekler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Uygulama iletişimi</td>
+<td>HTTP, DNS, SSH</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Uçtan uca aktarım</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Adresleme ve yönlendirme</td>
+<td>IP, ICMP</td>
+</tr>
+<tr>
+<td>Network Access</td>
+<td>Yerel ağ ve fiziksel iletim</td>
+<td>Ethernet, Wi-Fi</td>
+</tr>
+</tbody>
+</table>
+<p>OSI modeli bir referans modelidir.</p>
+<p>TCP/IP modeli ise TCP/IP protokol ailesinin
+iletişim işlevlerini açıklar.</p>
+<hr />
+<h2 id="12-osi-ve-tcpip-karslastrmas">12. OSI ve TCP/IP Karşılaştırması</h2>
+<table>
+<thead>
+<tr>
+<th>OSI Modeli</th>
+<th>TCP/IP Modeli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application (7)</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Presentation (6)</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Session (5)</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Transport (4)</td>
+<td>Transport</td>
+</tr>
+<tr>
+<td>Network (3)</td>
+<td>Internet</td>
+</tr>
+<tr>
+<td>Data Link (2)</td>
+<td>Network Access</td>
+</tr>
+<tr>
+<td>Physical (1)</td>
+<td>Network Access</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>OSI = 7 katmanlı referans modeli.</p>
+<p>TCP/IP = 4 katmanlı protokol modeli.</p>
+<p>Her iki model de ağ iletişimini anlamamıza
+yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="13-encapsulation-kapsulleme">13. Encapsulation (Kapsülleme)</h2>
+<p>Verinin ağ üzerinden gönderilmeye hazırlanırken
+ilgili protokol bilgileriyle kapsüllenmesi işlemidir.</p>
+<p>Veri üst katmandan alt katmana doğru ilerlerken
+ilgili protokol bilgileri eklenir.</p>
+<p>Bu bilgiler genellikle Header (başlık) olarak
+eklenir. Ethernet gibi bazı protokollerde
+Trailer (son ek) de bulunur.</p>
+<h3 id="gercek-hayat-ornegi_8">Gerçek hayat örneği</h3>
+<p>Bir arkadaşımıza mektup gönderdiğimizi düşünelim.</p>
+<ul>
+<li>Mektup: Göndermek istediğimiz veri.</li>
+<li>Zarf: Veriyi kapsülleyen yapı.</li>
+<li>Gönderici adresi: Kaynak adres.</li>
+<li>Alıcı adresi: Hedef adres.</li>
+</ul>
+<p>Mektubun doğru kişiye ulaşabilmesi için
+adres bilgilerinin eklenmesi gerekir.</p>
+<p>Ağ iletişiminde de veri, iletim için gerekli
+bilgilerle katman katman hazırlanır.</p>
+<h3 id="encapsulation-nasl-gerceklesir">Encapsulation nasıl gerçekleşir?</h3>
+<p>Bir kullanıcının HTTP üzerinden web sunucusuna
+istek gönderdiğini düşünelim.</p>
+<h4 id="application-layer">Application Layer</h4>
+<p>Tarayıcı HTTP isteğini oluşturur.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">example.com</span>
+</code></pre></div>
+<p>Bu aşamada uygulama verisi bulunur.</p>
+<h4 id="transport-layer">Transport Layer</h4>
+<p>TCP, veriye TCP Header bilgilerini ekler.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Source Port: 51000</li>
+<li>Destination Port: 80</li>
+</ul>
+<p>Bu aşamada veri TCP Segment olarak adlandırılır.</p>
+<h4 id="network-layer">Network Layer</h4>
+<p>IP Header eklenir.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Source IP: 192.168.1.10</li>
+<li>Destination IP: 203.0.113.20</li>
+</ul>
+<p>Bu aşamada veri Packet olarak adlandırılır.</p>
+<p>IP adresleri örnek amaçlı verilmiştir.</p>
+<h4 id="data-link-layer">Data Link Layer</h4>
+<p>Ethernet Header ve Trailer eklenir.</p>
+<p>Ethernet Header içerisinde kaynak ve
+hedef MAC adresleri bulunur.</p>
+<p>Bu aşamada veri Frame olarak adlandırılır.</p>
+<h4 id="physical-layer">Physical Layer</h4>
+<p>Frame, fiziksel ağ ortamında iletilecek
+sinyallerle temsil edilir.</p>
+<p>Elektriksel, optik veya kablosuz sinyaller
+kullanılabilir.</p>
+<h3 id="encapsulation-semas">Encapsulation şeması</h3>
+<div class="highlight"><pre><span></span><code>Application Data
+       |
+       v
+[TCP Header | Data]
+       |
+       v
+[IP Header | TCP Header | Data]
+       |
+       v
+[Ethernet Header | IP Header | TCP Header | Data | FCS]
+       |
+       v
+      Bits
+</code></pre></div>
+<hr />
+<h2 id="14-de-encapsulation-kapsulden-ckarma">14. De-encapsulation (Kapsülden Çıkarma)</h2>
+<p>Hedef cihazın aldığı veriyi alt katmanlardan
+üst katmanlara doğru işlemesidir.</p>
+<p>Her katman kendisine ait protokol bilgilerini
+inceler ve ilgili içeriği üst katmana iletir.</p>
+<p>Encapsulation işleminin tersidir.</p>
+<h3 id="nasl-gerceklesir">Nasıl gerçekleşir?</h3>
+<ol>
+<li>Fiziksel ortamdan sinyaller alınır.</li>
+<li>Ethernet frame işlenir.</li>
+<li>IP paketi işlenir.</li>
+<li>TCP segmenti işlenir.</li>
+<li>Uygulama verisi ilgili uygulamaya teslim edilir.</li>
+</ol>
+<h3 id="encapsulation-ve-de-encapsulation-karslastrmas">Encapsulation ve De-encapsulation karşılaştırması</h3>
+<div class="highlight"><pre><span></span><code>Gönderici:
+
+Data -&gt; Segment -&gt; Packet -&gt; Frame -&gt; Bits
+
+Alıcı:
+
+Bits -&gt; Frame -&gt; Packet -&gt; Segment -&gt; Data
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Encapsulation = Verinin gönderime hazırlanması.</p>
+<p>De-encapsulation = Alınan verinin katmanlar
+boyunca işlenerek uygulamaya teslim edilmesi.</p>
+</div>
+<hr />
+<h2 id="15-header-payload-ve-trailer">15. Header, Payload ve Trailer</h2>
+<h3 id="header">Header</h3>
+<p>Verinin iletilmesi ve işlenmesi için gerekli
+protokol bilgilerinin bulunduğu bölümdür.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Kaynak IP adresi.</li>
+<li>Hedef IP adresi.</li>
+<li>Kaynak port numarası.</li>
+<li>Hedef port numarası.</li>
+<li>Kaynak ve hedef MAC adresleri.</li>
+</ul>
+<p>Bu bilgiler ilgili protokolün başlığında bulunur.</p>
+<h3 id="payload">Payload</h3>
+<p>Bir protokolün taşıdığı içeriktir.</p>
+<p>Örneğin TCP segmentinin payload bölümü
+uygulamadan gelen veriyi taşıyabilir.</p>
+<p>Bir IP paketinin payload bölümü ise
+TCP segmentini taşıyabilir.</p>
+<h3 id="trailer">Trailer</h3>
+<p>Bazı protokollerde verinin sonuna eklenen bilgidir.</p>
+<p>Örneğin Ethernet frame'in sonundaki FCS
+(Frame Check Sequence), iletim sırasında oluşan
+hataların tespit edilmesine yardımcı olur.</p>
+<h3 id="karslastrma">Karşılaştırma</h3>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>Protokol başlık bilgilerini taşır</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>İlgili protokolün taşıdığı içeriktir</td>
+</tr>
+<tr>
+<td>Trailer</td>
+<td>Sona eklenen protokol bilgileridir</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>+----------+----------+----------+
+|  Header  | Payload  | Trailer  |
++----------+----------+----------+
+</code></pre></div>
+<p>Bu şema trailer içeren bir protokol
+veri biriminin basitleştirilmiş gösterimidir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Gerçek hayat örneği</p>
+<p>Bir kargo paketinde:</p>
+<p>Header = Adres ve gönderi bilgileri.</p>
+<p>Payload = Kutunun içerisindeki ürün.</p>
+<p>Trailer = İletim kontrolüne yardımcı olan
+ek bilgiler gibi düşünülebilir.</p>
+</div>
+<hr />
+<h2 id="16-pdu-protocol-data-unit">16. PDU (Protocol Data Unit)</h2>
+<p>Verinin ağ modelinin ilgili katmanındaki
+protokol veri birimidir.</p>
+<table>
+<thead>
+<tr>
+<th>OSI Katmanı</th>
+<th>PDU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>Transport (TCP)</td>
+<td>Segment</td>
+</tr>
+<tr>
+<td>Transport (UDP)</td>
+<td>Datagram</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Packet</td>
+</tr>
+<tr>
+<td>Data Link</td>
+<td>Frame</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td>Bits</td>
+</tr>
+</tbody>
+</table>
+<h3 id="segment-packet-ve-frame-arasndaki-fark">Segment, Packet ve Frame arasındaki fark</h3>
+<ul>
+<li>Segment: TCP taşıma katmanındaki veri birimi.</li>
+<li>Datagram: UDP taşıma katmanındaki veri birimi.</li>
+<li>Packet: Ağ katmanındaki veri birimi.</li>
+<li>Frame: Veri bağlantı katmanındaki veri birimi.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Ezberlenmesi gereken sıra</p>
+<p>Data → Segment → Packet → Frame → Bits</p>
+<p>Bu sıralama TCP ve Ethernet kullanılan
+bir iletişim örneğidir.</p>
+</div>
+<hr />
+<h2 id="17-router-uzerinden-gecerken-ne-olur">17. Router Üzerinden Geçerken Ne Olur?</h2>
+<p>Bir IP paketi router üzerinden başka bir
+ağa gönderildiğinde Ethernet frame'in
+MAC adresleri değişebilir.</p>
+<p>Router gelen Layer 2 frame'i işler,
+IP paketinin hedef adresini inceler ve
+paketi uygun çıkış arayüzüne yönlendirir.</p>
+<p>Yeni bağlantı Ethernet kullanıyorsa paket
+yeni bir Ethernet frame içerisinde gönderilir.</p>
+<p>Normal yönlendirme sırasında:</p>
+<ul>
+<li>Kaynak ve hedef IP adresleri korunur.</li>
+<li>Ethernet kaynak ve hedef MAC adresleri
+  ilgili bağlantıya göre değişir.</li>
+<li>IPv4 TTL değeri azaltılır.</li>
+</ul>
+<h3 id="ttl-time-to-live-nedir">TTL (Time To Live) Nedir?</h3>
+<p>Bir IPv4 paketinin ağ içerisinde sonsuza
+kadar dolaşmasını önleyen IP Header alanıdır.</p>
+<p>Router paketi yönlendirirken TTL değerini
+en az bir azaltır.</p>
+<p>TTL değeri sıfıra ulaştığında paket düşürülür.</p>
+<p>IPv6 protokolünde benzer görevi Hop Limit
+alanı gerçekleştirir.</p>
+<h3 id="devops-ornegi_6">DevOps örneği</h3>
+<p>Bir paketin hedef sunucuya ulaşırken hangi
+router'lardan geçtiğini incelemek için Linux
+üzerinde traceroute kullanılabilir.</p>
+<div class="highlight"><pre><span></span><code>traceroute<span class="w"> </span>example.com
+</code></pre></div>
+<p>Traceroute, TTL değerlerinden ve ilgili
+ağ cevaplarından yararlanarak güzergah
+hakkında bilgi edinmeye çalışır.</p>
+<p>Bazı router'lar cevap vermeyebilir.
+Bu durum tek başına bağlantının
+başarısız olduğunu göstermez.</p>
+<div class="admonition warning">
+<p class="admonition-title">NAT ve PAT istisnası</p>
+<p>Normal routing sırasında kaynak ve hedef
+IP adresleri korunur.</p>
+<p>NAT kullanıldığında kaynak veya hedef
+IP adresleri değiştirilebilir.</p>
+<p>PAT kullanıldığında port numaraları da
+değiştirilebilir.</p>
+</div>
+<hr />
+<h2 id="18-gercek-devops-senaryosu-moviepick">18. Gerçek DevOps Senaryosu — MoviePick</h2>
+<p>MoviePick Django uygulamasının bir Linux
+sunucusunda yayınlandığını düşünelim.</p>
+<p>Kullanıcı tarayıcıdan uygulamaya erişmek istiyor.</p>
+<p>Bu örnekte HTTPS, TCP ve HTTP/1.1
+kullanıldığını varsayıyoruz.</p>
+<h3 id="iletisim-nasl-gerceklesir">İletişim nasıl gerçekleşir?</h3>
+<ol>
+<li>DNS, alan adını IP adresine çözümler.</li>
+<li>Tarayıcı hedef sunucunun 443 numaralı
+   portuna TCP bağlantısı kurar.</li>
+<li>TLS bağlantısı oluşturulur.</li>
+<li>HTTP isteği şifreli bağlantı üzerinden gönderilir.</li>
+<li>IP paketleri ağlar arasında yönlendirilir.</li>
+<li>Yerel bağlantılarda frame'ler iletilir.</li>
+<li>Veriler fiziksel ortam üzerinden taşınır.</li>
+<li>Sunucu isteği işler ve cevap döndürür.</li>
+</ol>
+<p>DNS, TCP, TLS ve HTTP iletişiminin her aşamasında
+veriler ilgili alt katmanlar üzerinden taşınır.</p>
+<h3 id="protokollerin-gorevleri">Protokollerin görevleri</h3>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>Alan adını IP adresine çözümleme</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>Uygulama isteği ve cevabı</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>İletişimin şifrelenmesi</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Güvenilir veri aktarımı</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>Adresleme ve yönlendirme</td>
+</tr>
+<tr>
+<td>Ethernet</td>
+<td>Yerel bağlantıda frame iletimi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Önemli ayrım</p>
+<p>IP adresi hangi ağ uç noktasına ulaşacağımızı,
+port numarası ise o uç noktadaki hangi
+servisle iletişim kuracağımızı belirlemeye
+yardımcı olur.</p>
+</div>
+<hr />
+<h2 id="19-troubleshooting-ag-sorunlarn-cozme">19. Troubleshooting — Ağ Sorunlarını Çözme</h2>
+<h3 id="senaryo">Senaryo</h3>
+<p>Bir kullanıcı web uygulamasına erişemediğini
+bildiriyor.</p>
+<p>Bir DevOps mühendisi olarak sorunu katmanlara
+ayırarak inceleyebiliriz.</p>
+<h3 id="layer-1-ve-layer-2-kontrolu">Layer 1 ve Layer 2 kontrolü</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show
+</code></pre></div>
+<p>Ağ arayüzü aktif mi?</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>neigh
+</code></pre></div>
+<p>Yerel ağdaki komşu adresleri çözümlenebiliyor mu?</p>
+<h3 id="layer-3-kontrolu">Layer 3 kontrolü</h3>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr
+ip<span class="w"> </span>route
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">1</span>.1.1.1
+</code></pre></div>
+<ul>
+<li>IP adresi doğru mu?</li>
+<li>Uygun bir rota var mı?</li>
+<li>Test edilen IP adresine erişilebiliyor mu?</li>
+</ul>
+<h3 id="dns-kontrolu">DNS kontrolü</h3>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com
+</code></pre></div>
+<p>Alan adı doğru şekilde çözümleniyor mu?</p>
+<h3 id="layer-4-kontrolu">Layer 4 kontrolü</h3>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>example.com<span class="w"> </span><span class="m">443</span>
+</code></pre></div>
+<p>HTTPS için kullanılan TCP portuna
+bağlantı kurulabiliyor mu?</p>
+<p>Sunucunun kendi terminalinde:</p>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-lnt
+</code></pre></div>
+<p>İlgili servis portu dinliyor mu?</p>
+<h3 id="tls-ve-layer-7-kontrolu">TLS ve Layer 7 kontrolü</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://example.com
+</code></pre></div>
+<ul>
+<li>TLS bağlantısı kurulabiliyor mu?</li>
+<li>HTTP cevabı geliyor mu?</li>
+<li>Sunucu hangi durum kodunu döndürüyor?</li>
+</ul>
+<h3 id="yaygn-hata-mesajlar">Yaygın hata mesajları</h3>
+<table>
+<thead>
+<tr>
+<th>Hata</th>
+<th>Olası neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network is unreachable</td>
+<td>Ağ veya routing sorunu</td>
+</tr>
+<tr>
+<td>Connection refused</td>
+<td>Servis dinlemiyor veya bağlantı reddediliyor</td>
+</tr>
+<tr>
+<td>Connection timed out</td>
+<td>Firewall, routing veya bağlantı sorunu</td>
+</tr>
+<tr>
+<td>Could not resolve host</td>
+<td>DNS çözümleme sorunu</td>
+</tr>
+<tr>
+<td>SSL certificate problem</td>
+<td>TLS sertifikası doğrulama sorunu</td>
+</tr>
+<tr>
+<td>HTTP 500</td>
+<td>Uygulama veya sunucu tarafında hata</td>
+</tr>
+<tr>
+<td>HTTP 502</td>
+<td>Proxy ve upstream iletişiminde sorun</td>
+</tr>
+<tr>
+<td>HTTP 503</td>
+<td>Servis kullanılamıyor</td>
+</tr>
+<tr>
+<td>HTTP 504</td>
+<td>Upstream cevap zaman aşımı</td>
+</tr>
+</tbody>
+</table>
+<h3 id="katmanlara-gore-olas-problemler">Katmanlara göre olası problemler</h3>
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Olası problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>HTTP 500 hatası</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>TCP bağlantısı başarısız</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Yanlış IP adresi veya routing problemi</td>
+</tr>
+<tr>
+<td>Data Link</td>
+<td>ARP veya yerel ağ bağlantı problemi</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td>Fiziksel bağlantı problemi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Hata mesajları bize sorunun kaynağı hakkında
+ipucu verir ancak tek başına kesin teşhis değildir.</p>
+<p>Ping başarısızlığı, hedefin kesinlikle
+erişilemez olduğunu kanıtlamaz.</p>
+<p>ICMP trafiği firewall tarafından
+engellenmiş olabilir.</p>
+<p>Loglar, servis durumu ve ağ yapılandırması
+birlikte incelenmelidir.</p>
+</div>
+<hr />
+<h2 id="20-wireshark-ve-tcpdump">20. Wireshark ve tcpdump</h2>
+<p>Wireshark ve tcpdump, ağ trafiğini
+yakalamak ve incelemek için kullanılan araçlardır.</p>
+<h3 id="wireshark">Wireshark</h3>
+<p>Grafiksel arayüze sahip ağ protokolü
+analiz aracıdır.</p>
+<p>Ağ paketlerini ayrıntılı şekilde
+incelemeye yardımcı olur.</p>
+<h3 id="tcpdump">tcpdump</h3>
+<p>Komut satırı üzerinden ağ trafiğini
+yakalamak ve incelemek için kullanılan araçtır.</p>
+<p>Özellikle grafiksel arayüzü bulunmayan
+Linux sunucularında faydalıdır.</p>
+<h3 id="hangi-bilgiler-incelenebilir">Hangi bilgiler incelenebilir?</h3>
+<ul>
+<li>Kaynak ve hedef IP adresleri.</li>
+<li>TCP ve UDP port numaraları.</li>
+<li>TCP bağlantı bayrakları.</li>
+<li>DNS sorguları.</li>
+<li>Ethernet frame bilgileri.</li>
+</ul>
+<p>Görülebilen bilgiler kullanılan ağ arayüzüne
+ve yakalama yöntemine göre değişebilir.</p>
+<h3 id="temel-tcpdump-kullanm">Temel tcpdump kullanımı</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">10</span>
+</code></pre></div>
+<p>Komutun açıklaması:</p>
+<table>
+<thead>
+<tr>
+<th>Parametre</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sudo</td>
+<td>Yönetici yetkisiyle çalıştırır</td>
+</tr>
+<tr>
+<td>-i any</td>
+<td>Desteklenen tüm ağ arayüzlerini dinler</td>
+</tr>
+<tr>
+<td>-nn</td>
+<td>Adres ve port isim çözümlemesini kapatır</td>
+</tr>
+<tr>
+<td>-c 10</td>
+<td>10 paket yakaladıktan sonra durur</td>
+</tr>
+</tbody>
+</table>
+<h3 id="https-trafigini-incelemek">HTTPS trafiğini incelemek</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s1">'tcp port 443'</span>
+</code></pre></div>
+<p>TCP 443 portuyla ilişkili trafiği gösterir.</p>
+<h3 id="dns-trafigini-incelemek">DNS trafiğini incelemek</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s1">'port 53'</span>
+</code></pre></div>
+<p>53 numaralı portu kullanan geleneksel
+DNS trafiğini incelemeye yardımcı olur.</p>
+<h3 id="belirli-bir-ip-adresinin-trafigini-incelemek">Belirli bir IP adresinin trafiğini incelemek</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s1">'host 192.168.1.10'</span>
+</code></pre></div>
+<p>Belirtilen IP adresiyle ilişkili ağ
+paketlerini gösterir.</p>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>Bir backend uygulaması veritabanına bağlanamıyor.</p>
+<p>Veritabanının PostgreSQL olduğunu ve
+5432 numaralı TCP portunu kullandığını
+varsayalım.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>-nn<span class="w"> </span><span class="s1">'tcp port 5432'</span>
+</code></pre></div>
+<p>Bu komutla veritabanı portuyla ilişkili
+ağ trafiği incelenebilir.</p>
+<p>İstek gönderiliyor mu?</p>
+<p>Karşı taraftan cevap geliyor mu?</p>
+<p>TCP bağlantısı kurulabiliyor mu?</p>
+<p>Bu soruların cevaplarını araştırarak
+problemin kaynağına yaklaşabiliriz.</p>
+<p>Komutu durdurmak için Ctrl + C kullanılır.</p>
+<div class="admonition note">
+<p class="admonition-title">Önemli</p>
+<p>HTTPS kullanıldığında uygulama verisi
+şifrelenir.</p>
+<p>Paket yakalama araçları IP adresleri ve
+port numaraları gibi bilgileri görebilir,
+ancak normal koşullarda şifreli HTTP
+içeriğini doğrudan okuyamaz.</p>
+<p>tcpdump aracının sistemde kurulu olması
+ve trafik yakalama yetkisinin bulunması gerekir.</p>
+<p>Yalnızca yetkili olduğumuz sistemlerde
+ağ trafiğini incelemeliyiz.</p>
+</div>
+<hr />
+<h2 id="21-layer-4-ve-layer-7-load-balancer">21. Layer 4 ve Layer 7 Load Balancer</h2>
+<p>DevOps alanında L4 ve L7 ifadeleriyle
+sıklıkla karşılaşılır.</p>
+<h3 id="layer-4-load-balancer">Layer 4 Load Balancer</h3>
+<p>Trafiği IP adresi, port ve taşıma katmanı
+bağlantı bilgilerine göre dağıtır.</p>
+<h3 id="layer-7-load-balancer">Layer 7 Load Balancer</h3>
+<p>HTTP gibi uygulama protokollerini anlayarak
+istekleri içeriklerine göre yönlendirebilir.</p>
+<h3 id="karslastrma_1">Karşılaştırma</h3>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Layer 4</th>
+<th>Layer 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Katman</td>
+<td>Transport</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Yönlendirme</td>
+<td>IP ve port bilgileri</td>
+<td>HTTP içeriği</td>
+</tr>
+<tr>
+<td>URL path kontrolü</td>
+<td>Hayır</td>
+<td>Evet</td>
+</tr>
+<tr>
+<td>HTTP Header kontrolü</td>
+<td>Hayır</td>
+<td>Evet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-devops-ornegi">Gerçek DevOps örneği</h3>
+<p>Bir web sitesinde:</p>
+<ul>
+<li>/api/ istekleri backend servisine,</li>
+<li>/images/ istekleri görsel servisine,</li>
+<li>/admin/ istekleri yönetim servisine</li>
+</ul>
+<p>yönlendirilebilir.</p>
+<p>Bu, Layer 7 seviyesinde yapılan
+yönlendirmeye bir örnektir.</p>
+<div class="highlight"><pre><span></span><code>                Kullanıcı
+                    |
+                    v
+           Layer 7 Load Balancer
+              /      |      \
+             /       |       \
+          /api/   /images/   /admin/
+            |        |          |
+         Backend   Görsel     Yönetim
+         Servisi   Servisi    Servisi
+</code></pre></div>
+<p>Proxy &amp; Load Balancer bölümünde bu konu
+daha ayrıntılı olarak incelenmektedir.</p>
+<hr />
+<h2 id="22-sozlu-mulakat-sorular">22. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Network Protocol nedir?</summary>
+<p>Ağ üzerindeki cihazların birbirleriyle nasıl
+iletişim kuracağını belirleyen kurallar bütünüdür.</p>
+</details>
+<details class="question">
+<summary>OSI modeli nedir ve neden kullanılır?</summary>
+<p>Ağ iletişimini yedi katmana ayıran referans
+modelidir. Ağ iletişimini anlamak,
+standartlaştırmak ve sorunları analiz etmek
+için kullanılır.</p>
+</details>
+<details class="question">
+<summary>OSI ve TCP/IP arasındaki fark nedir?</summary>
+<p>OSI yedi katmanlı bir referans modelidir.</p>
+<p>TCP/IP ise internet iletişiminde kullanılan
+protokol ailesini açıklayan dört katmanlı modeldir.</p>
+</details>
+<details class="question">
+<summary>Router ve switch hangi katmanlarda çalışır?</summary>
+<p>Router Layer 3, klasik switch Layer 2
+seviyesinde çalışır.</p>
+</details>
+<details class="question">
+<summary>TCP ve UDP hangi katmanda çalışır?</summary>
+<p>Layer 4, Transport Layer.</p>
+</details>
+<details class="question">
+<summary>TCP ve UDP arasındaki fark nedir?</summary>
+<p>TCP bağlantı odaklı, güvenilir ve sıralı
+veri aktarımı sağlar.</p>
+<p>UDP bağlantısızdır ve verinin teslimini
+veya sıralı ulaşmasını garanti etmez.</p>
+</details>
+<details class="question">
+<summary>IP adresi ile port numarası arasındaki fark nedir?</summary>
+<p>IP adresi ağdaki uç noktayı, port numarası
+ise ilgili taşıma protokolündeki servis veya
+iletişim uç noktasını belirlemeye yardımcı olur.</p>
+</details>
+<details class="question">
+<summary>HTTP ve DNS hangi katmanda çalışır?</summary>
+<p>Layer 7, Application Layer.</p>
+</details>
+<details class="question">
+<summary>Encapsulation nedir?</summary>
+<p>Verinin gönderilmeden önce gerekli protokol
+başlıkları ve gerektiğinde son eklerle
+kapsüllenmesi işlemidir.</p>
+</details>
+<details class="question">
+<summary>De-encapsulation nedir?</summary>
+<p>Alınan verinin ilgili protokol bilgileri
+işlenerek üst katmanlara teslim edilmesidir.</p>
+</details>
+<details class="question">
+<summary>Header ve Payload arasındaki fark nedir?</summary>
+<p>Header, ilgili protokolün kontrol ve
+adresleme gibi bilgilerini içerir.</p>
+<p>Payload ise protokolün taşıdığı içeriktir.</p>
+</details>
+<details class="question">
+<summary>PDU nedir?</summary>
+<p>Protocol Data Unit, ilgili katmandaki
+protokol veri birimidir.</p>
+</details>
+<details class="question">
+<summary>Segment, Packet ve Frame arasındaki fark nedir?</summary>
+<p>TCP segmenti taşıma katmanına,
+IP paketi ağ katmanına,
+frame ise veri bağlantı katmanına aittir.</p>
+</details>
+<details class="question">
+<summary>IP adresleri hangi katmanda bulunur?</summary>
+<p>Network Layer, yani Layer 3.</p>
+</details>
+<details class="question">
+<summary>TCP port numaraları hangi katmanda bulunur?</summary>
+<p>Transport Layer, yani Layer 4.</p>
+</details>
+<details class="question">
+<summary>MAC adresleri hangi katmanda bulunur?</summary>
+<p>Data Link Layer, yani Layer 2.</p>
+</details>
+<details class="question">
+<summary>Router üzerinden geçerken MAC adresleri değişir mi?</summary>
+<p>Farklı Ethernet bağlantıları arasında
+yönlendirme yapılırken yeni frame oluşturulur
+ve ilgili MAC adresleri değişir.</p>
+</details>
+<details class="question">
+<summary>Router üzerinden geçerken IP adresleri değişir mi?</summary>
+<p>Normal routing sırasında kaynak ve hedef
+IP adresleri korunur.</p>
+<p>NAT kullanıldığında değiştirilebilir.</p>
+</details>
+<details class="question">
+<summary>TTL nedir?</summary>
+<p>IPv4 paketinin ağ içerisinde sonsuza kadar
+dolaşmasını önleyen IP Header alanıdır.</p>
+<p>Router paketi yönlendirirken TTL değerini azaltır.</p>
+</details>
+<details class="question">
+<summary>Ping başarılı ama SSH başarısız. Neden?</summary>
+<p>IP erişimi mevcut olabilir ancak SSH servisi
+durmuş, port kapalı veya firewall tarafından
+engellenmiş olabilir.</p>
+</details>
+<details class="question">
+<summary>HTTP 500 hatası hangi seviyede incelenir?</summary>
+<p>Uygulama seviyesinde incelenir.</p>
+<p>Uygulama ve sunucu logları kontrol edilmelidir.</p>
+</details>
+<details class="question">
+<summary>L4 ve L7 Load Balancer arasındaki fark nedir?</summary>
+<p>L4, IP ve port gibi bağlantı bilgilerine göre;</p>
+<p>L7 ise HTTP isteğinin içeriğine göre
+trafik yönlendirebilir.</p>
+</details>
+<details class="question">
+<summary>tcpdump ne işe yarar?</summary>
+<p>Ağ trafiğini yakalamak ve incelemek için
+kullanılan komut satırı aracıdır.</p>
+</details>
+<details class="question">
+<summary>Wireshark ve tcpdump arasındaki fark nedir?</summary>
+<p>Wireshark grafiksel arayüz üzerinden
+ağ paketlerini analiz etmeye yardımcı olur.</p>
+<p>tcpdump ise komut satırı üzerinden
+ağ trafiğini yakalamak ve incelemek için kullanılır.</p>
+</details>
+<details class="question">
+<summary>Bir web uygulamasına erişilemiyorsa hangi komutları kullanırsın?</summary>
+<p>Ağ arayüzleri için ip link,</p>
+<p>IP ve routing için ip addr ve ip route,</p>
+<p>Komşu tablosu için ip neigh,</p>
+<p>Erişilebilirlik için ping,</p>
+<p>DNS için dig,</p>
+<p>TCP portu için nc ve ss,</p>
+<p>HTTP ve TLS için curl,</p>
+<p>Ağ paketlerini incelemek için tcpdump
+kullanabilirim.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<h3 id="osi-katmanlar">OSI katmanları</h3>
+<table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L7 Application</td>
+<td>HTTP, DNS, SSH</td>
+</tr>
+<tr>
+<td>L6 Presentation</td>
+<td>Veri formatı</td>
+</tr>
+<tr>
+<td>L5 Session</td>
+<td>Oturum yönetimi</td>
+</tr>
+<tr>
+<td>L4 Transport</td>
+<td>TCP, UDP, Port</td>
+</tr>
+<tr>
+<td>L3 Network</td>
+<td>IP, Router, Packet</td>
+</tr>
+<tr>
+<td>L2 Data Link</td>
+<td>MAC, Switch, Frame</td>
+</tr>
+<tr>
+<td>L1 Physical</td>
+<td>Sinyal, Kablo, Bit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="temel-kavramlar">Temel kavramlar</h3>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Hatırlanması gereken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encapsulation</td>
+<td>Verinin kapsüllenmesi</td>
+</tr>
+<tr>
+<td>De-encapsulation</td>
+<td>Kapsülden çıkarma</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>Protokol başlık bilgileri</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>Taşınan içerik</td>
+</tr>
+<tr>
+<td>Trailer</td>
+<td>Sona eklenen protokol bilgileri</td>
+</tr>
+<tr>
+<td>PDU</td>
+<td>Protokol veri birimi</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>TCP veri birimi</td>
+</tr>
+<tr>
+<td>Datagram</td>
+<td>UDP veri birimi</td>
+</tr>
+<tr>
+<td>Packet</td>
+<td>Network Layer</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td>Data Link Layer</td>
+</tr>
+<tr>
+<td>Bits</td>
+<td>Physical Layer</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>IPv4 paketinin dolaşımını sınırlar</td>
+</tr>
+<tr>
+<td>FCS</td>
+<td>Ethernet hata tespiti</td>
+</tr>
+</tbody>
+</table>
+<h3 id="onemli-linux-komutlar">Önemli Linux komutları</h3>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ip link</td>
+<td>Ağ arayüzlerinin durumu</td>
+</tr>
+<tr>
+<td>ip addr</td>
+<td>IP adreslerini görüntüleme</td>
+</tr>
+<tr>
+<td>ip route</td>
+<td>Routing tablosunu görüntüleme</td>
+</tr>
+<tr>
+<td>ip neigh</td>
+<td>Komşu tablosunu görüntüleme</td>
+</tr>
+<tr>
+<td>ping</td>
+<td>IP erişilebilirliğini test etme</td>
+</tr>
+<tr>
+<td>traceroute</td>
+<td>Ağ güzergahını inceleme</td>
+</tr>
+<tr>
+<td>dig</td>
+<td>DNS sorgulama</td>
+</tr>
+<tr>
+<td>ss -lnt</td>
+<td>Dinlenen TCP portlarını görüntüleme</td>
+</tr>
+<tr>
+<td>nc -vz</td>
+<td>TCP port bağlantısını test etme</td>
+</tr>
+<tr>
+<td>curl</td>
+<td>HTTP ve TLS iletişimini inceleme</td>
+</tr>
+<tr>
+<td>tcpdump</td>
+<td>Ağ trafiğini yakalama</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için en önemli katmanlar</p>
+<p>Layer 3: IP ve routing.</p>
+<p>Layer 4: TCP, UDP ve portlar.</p>
+<p>Layer 7: HTTP, DNS ve uygulama iletişimi.</p>
+<p>Layer 2 bilgisi de yerel ağ, ARP,
+Docker bridge ve sanal ağ sorunlarının
+anlaşılması açısından önemlidir.</p>
+<p>Diğer katmanların temel görevleri bilinmelidir.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Uygulama ortamı</p>
+<p>Bu sayfadaki terminal komutları ağırlıklı
+olarak Linux sistemleri içindir.</p>
+<p>Windows kullanıcıları uygun komutları
+WSL veya Linux sanal makinesi üzerinde
+deneyebilir.</p>
+<p>dig, nc, traceroute ve tcpdump gibi
+araçların ayrıca kurulması gerekebilir.</p>
+<p>WSL'nin ağ yapısı fiziksel Linux sunucusundan
+farklı olabilir.</p>
+</div>
+<hr />
+<h2 id="kaynaklar">Kaynaklar</h2>
+<p><strong>Cisco Networking Essentials 3.0</strong></p>
+<ul>
+<li>Module 5 — Communication Principles</li>
+<li>Module 7 — The Access Layer</li>
+</ul>
+<p>OSI ve TCP/IP modelleri, protokol kavramları
+ve encapsulation konuları Cisco eğitim
+dokümanları temel alınarak hazırlanmıştır.</p>
+<p>DevOps senaryoları, Linux komutları,
+MoviePick örneği, PDU ayrıntıları, TTL,
+NAT, PAT, Wireshark, tcpdump ve sözlü
+mülakat soruları tamamlayıcı çalışma notlarıdır.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

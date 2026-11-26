@@ -1,0 +1,2033 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../ag-cihazlari/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Network Fundamentals - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#network-fundamentals-ag-temelleri" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Network Fundamentals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#network-ag-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network (Ağ) nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network (Ağ) nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#host-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-ve-server-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client ve Server nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client ve Server nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-istemci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client (İstemci)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-sunucu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server (Sunucu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lan-ve-wan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAN ve WAN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LAN ve WAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lan-local-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAN — Local Area Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wan-wide-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WAN — Wide Area Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bandwidth-bant-genisligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth (Bant Genişliği)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latency-gecikme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency (Gecikme)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latency (Gecikme)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mini-lab-ag-baglantsn-test-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini Lab — Ağ bağlantısını test etmek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bandwidth-throughput-ve-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth, Throughput ve Latency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bandwidth, Throughput ve Latency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-bant-genisligi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth (Bant Genişliği)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throughput-gercek-veri-aktarm-hz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput (Gerçek Veri Aktarım Hızı)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latency-gecikme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency (Gecikme)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aralarndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aralarındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unicast-broadcast-ve-multicast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unicast, Broadcast ve Multicast
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unicast, Broadcast ve Multicast">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unicast-bire-bir-iletisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unicast (Bire Bir İletişim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-bire-tum-iletisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast (Bire Tüm İletişim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multicast-bire-secili-grup-iletisimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multicast (Bire Seçili Grup İletişimi)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iletisim-turlerinin-karslastrlmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İletişim Türlerinin Karşılaştırılması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devops-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#network-ag-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network (Ağ) nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network (Ağ) nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#host-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-ve-server-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client ve Server nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client ve Server nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-istemci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client (İstemci)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-sunucu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server (Sunucu)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lan-ve-wan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAN ve WAN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LAN ve WAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lan-local-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LAN — Local Area Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wan-wide-area-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WAN — Wide Area Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bandwidth-bant-genisligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth (Bant Genişliği)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latency-gecikme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency (Gecikme)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latency (Gecikme)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mini-lab-ag-baglantsn-test-etmek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini Lab — Ağ bağlantısını test etmek
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bandwidth-throughput-ve-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth, Throughput ve Latency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bandwidth, Throughput ve Latency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-bant-genisligi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth (Bant Genişliği)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throughput-gercek-veri-aktarm-hz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput (Gerçek Veri Aktarım Hızı)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latency-gecikme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency (Gecikme)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aralarndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aralarındaki Fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unicast-broadcast-ve-multicast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unicast, Broadcast ve Multicast
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unicast, Broadcast ve Multicast">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unicast-bire-bir-iletisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unicast (Bire Bir İletişim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#broadcast-bire-tum-iletisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Broadcast (Bire Tüm İletişim)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multicast-bire-secili-grup-iletisimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multicast (Bire Seçili Grup İletişimi)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iletisim-turlerinin-karslastrlmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İletişim Türlerinin Karşılaştırılması
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devops-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="network-fundamentals-ag-temelleri">Network Fundamentals — Ağ Temelleri</h1>
+<h2 id="network-ag-nedir">Network (Ağ) nedir?</h2>
+<p>İki veya daha fazla cihazın veri alışverişi ve kaynak
+paylaşımı yapabilmek için birbirine bağlanmasıdır.</p>
+<p>İnternet ise birbirine bağlı çok sayıda ağdan oluşur.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Evde telefonumuzun ve bilgisayarımızın aynı modeme
+bağlanması küçük bir ağ oluşturur.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Bir e-ticaret sisteminde web sunucusu, backend sunucusu
+ve veritabanı sunucusu ağ üzerinden haberleşir.</p>
+<p>Bu bağlantılardan biri kesilirse uygulama düzgün
+çalışmayabilir.</p>
+<hr />
+<h2 id="host-nedir">Host nedir?</h2>
+<p>Ağa bağlı olan ve ağ iletişimine doğrudan katılan
+uç cihazdır.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Bilgisayar</li>
+<li>Sunucu</li>
+<li>Sanal makine (Virtual Machine)</li>
+<li>Akıllı telefon</li>
+</ul>
+<hr />
+<h2 id="client-ve-server-nedir">Client ve Server nedir?</h2>
+<h3 id="client-istemci">Client (İstemci)</h3>
+<p>Bir hizmeti veya bilgiyi talep eden taraftır.</p>
+<h3 id="server-sunucu">Server (Sunucu)</h3>
+<p>Gelen isteklere cevap veren ve hizmet sunan taraftır.</p>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir restoranda müşteri yemek siparişi verir.
+Mutfak ise siparişi hazırlayarak müşteriye sunar.</p>
+<ul>
+<li>Müşteri: Client</li>
+<li>Mutfak: Server</li>
+<li>Sipariş: Request</li>
+<li>Hazırlanan yemek: Response</li>
+</ul>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Bir kullanıcı tarayıcı üzerinden Django uygulamasına
+erişmek istediğinde tarayıcı sunucuya HTTP isteği gönderir.</p>
+<p>Sunucu isteği işler ve kullanıcıya cevap döndürür.</p>
+<p>Bir backend sunucusu, veritabanından veri isterken
+kendisi de client rolünde olabilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Client ve server birer roldür.
+Aynı cihaz hem client hem server olabilir.</p>
+</div>
+<hr />
+<h2 id="lan-ve-wan">LAN ve WAN</h2>
+<h3 id="lan-local-area-network">LAN — Local Area Network</h3>
+<p>Sınırlı bir alandaki yerel ağdır.</p>
+<p>Örnek: Ev, ofis veya veri merkezindeki yerel ağ.</p>
+<h3 id="wan-wide-area-network">WAN — Wide Area Network</h3>
+<p>Coğrafi olarak uzak ağları birbirine bağlayan geniş
+alan ağıdır.</p>
+<p>Örnek: Bir şirketin İstanbul ve Ankara ofislerinin
+birbirine bağlanması.</p>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>Bir şirketin veritabanı sunucusuna yalnızca özel ağ
+üzerinden erişilmesi sağlanabilir.</p>
+<p>Böylece veritabanının doğrudan internete açılması
+önlenebilir.</p>
+<hr />
+<h2 id="bandwidth-bant-genisligi">Bandwidth (Bant Genişliği)</h2>
+<p>Bir ağ bağlantısının birim zamanda taşıyabileceği
+verinin kapasitesidir.</p>
+<p>Genellikle Mbps veya Gbps ile ifade edilir.</p>
+<h2 id="throughput">Throughput</h2>
+<p>Birim zamanda gerçekten aktarılan veri miktarıdır.</p>
+<p>Örneğin 100 Mbps kapasiteli bir bağlantıda gerçek
+aktarım hızı 75 Mbps olabilir.</p>
+<h2 id="latency-gecikme">Latency (Gecikme)</h2>
+<p>Verinin bir noktadan diğerine ulaşması için geçen
+süredir. Genellikle milisaniye (ms) ile ölçülür.</p>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Bir otoyol düşünelim:</p>
+<ul>
+<li>Bandwidth: Yolun taşıyabileceği araç kapasitesi.</li>
+<li>Throughput: Gerçekte geçen araç sayısı.</li>
+<li>Latency: Bir aracın hedefe ulaşma süresi.</li>
+</ul>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Bir CI/CD pipeline'ında büyük bir Docker imajının
+indirilmesi düşük throughput nedeniyle uzun sürebilir.</p>
+<p>Backend ile veritabanı arasındaki yüksek latency ise
+uygulamanın yavaş cevap vermesine neden olabilir.</p>
+<hr />
+<h2 id="mini-lab-ag-baglantsn-test-etmek">Mini Lab — Ağ bağlantısını test etmek</h2>
+<p>Linux terminalinde:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span>example.com
+</code></pre></div>
+<p>ICMP üzerinden erişilebilirliği ve gidiş-dönüş
+süresini (RTT) kontrol eder.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
+</code></pre></div>
+<p>Web sunucusuna HTTP HEAD isteği gönderir ve
+cevap başlıklarını gösterir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Ping başarısız olsa bile web sunucusu çalışıyor
+olabilir. ICMP trafiği engellenmiş olabilir.</p>
+</div>
+<hr />
+<h2 id="sozlu-mulakat-sorular">Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Host nedir?</summary>
+<p>Ağ iletişimine doğrudan katılan uç cihazdır.</p>
+</details>
+<details class="question">
+<summary>Client ve server arasındaki fark nedir?</summary>
+<p>Client hizmet talep eder, server hizmet sunar.</p>
+</details>
+<details class="question">
+<summary>Bir sunucu aynı zamanda client olabilir mi?</summary>
+<p>Evet. Backend sunucusu veritabanına istek
+gönderdiğinde client rolündedir.</p>
+</details>
+<details class="question">
+<summary>LAN ve WAN arasındaki fark nedir?</summary>
+<p>LAN sınırlı bir alanı kapsar. WAN uzak ağları
+birbirine bağlar.</p>
+</details>
+<details class="question">
+<summary>Bandwidth ve throughput arasındaki fark nedir?</summary>
+<p>Bandwidth bağlantının kapasitesi, throughput ise
+gerçekleşen veri aktarım hızıdır.</p>
+</details>
+<details class="question">
+<summary>Bandwidth yüksekse latency mutlaka düşük müdür?</summary>
+<p>Hayır. Kapasite ve gecikme farklı kavramlardır.</p>
+</details>
+<details class="question">
+<summary>Ping başarılıysa web uygulaması kesin çalışıyor mudur?</summary>
+<p>Hayır. Ağ erişilebilir olabilir ancak web servisi
+durmuş veya ilgili port kapalı olabilir.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network</td>
+<td>Birbirine bağlı cihazlar</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Ağ iletişimine katılan uç cihaz</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>İstek gönderen</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Hizmet sunan</td>
+</tr>
+<tr>
+<td>Request</td>
+<td>İstek</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>Cevap</td>
+</tr>
+<tr>
+<td>LAN</td>
+<td>Yerel ağ</td>
+</tr>
+<tr>
+<td>WAN</td>
+<td>Geniş alan ağı</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>Bağlantı kapasitesi</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Gerçek veri aktarım hızı</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Gecikme</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="bandwidth-throughput-ve-latency">Bandwidth, Throughput ve Latency</h2>
+<h3 id="bandwidth-bant-genisligi_1">Bandwidth (Bant Genişliği)</h3>
+<p>Bir ağ bağlantısının birim zamanda taşıyabileceği teorik veri miktarıdır.</p>
+<p>Genellikle şu birimlerle ifade edilir:</p>
+<ul>
+<li>bps: bit/saniye</li>
+<li>Kbps: kilobit/saniye</li>
+<li>Mbps: megabit/saniye</li>
+<li>Gbps: gigabit/saniye</li>
+</ul>
+<p>Örneğin 1 Gbps kapasiteli bir ağ bağlantısı, teorik olarak saniyede 1 milyar bit taşıyabilir.</p>
+<h3 id="throughput-gercek-veri-aktarm-hz">Throughput (Gerçek Veri Aktarım Hızı)</h3>
+<p>Ağ üzerinden birim zamanda gerçekten aktarılan veri miktarıdır.</p>
+<p>Bandwidth teorik kapasiteyi, throughput ise gerçekleşen aktarım hızını ifade eder.</p>
+<p>Throughput değerini etkileyen faktörler:</p>
+<ul>
+<li>Ağ yoğunluğu</li>
+<li>Ağ cihazlarının kapasitesi</li>
+<li>Bağlantı üzerindeki darboğazlar</li>
+<li>Paket kayıpları</li>
+<li>Protokol ek yükleri</li>
+</ul>
+<h3 id="latency-gecikme_1">Latency (Gecikme)</h3>
+<p>Verinin kaynaktan hedefe ulaşması için geçen süredir.</p>
+<p>Genellikle milisaniye (ms) cinsinden ifade edilir.</p>
+<div class="admonition example">
+<p class="admonition-title">Gerçek Hayatta DevOps</p>
+<p>Bir şirketin sunucusunda aşağıdaki değerler ölçülüyor:</p>
+<ul>
+<li>Bandwidth: 1000 Mbps</li>
+<li>Throughput: 200 Mbps</li>
+<li>Latency: 150 ms</li>
+</ul>
+<p>Ağ bağlantısının kapasitesi yüksek olmasına rağmen gerçek aktarım hızı düşüktür ve gecikme yüksektir.</p>
+<p>Bir DevOps mühendisi ağ yoğunluğunu, paket kayıplarını, bağlantı kalitesini ve ağ üzerindeki darboğazları incelemelidir.</p>
+</div>
+<h3 id="aralarndaki-fark">Aralarındaki Fark</h3>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth</td>
+<td>Teorik veri taşıma kapasitesi</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Gerçekleşen veri aktarım hızı</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Verinin hedefe ulaşma süresi</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda Kalması İçin</p>
+<p>Bir otoyol düşünelim.</p>
+<ul>
+<li>Bandwidth: Yolun taşıyabileceği araç kapasitesi.</li>
+<li>Throughput: Gerçekte geçen araç sayısı.</li>
+<li>Latency: Bir aracın hedefine ulaşma süresi.</li>
+</ul>
+<p>Yolun geniş olması, araçların hedeflerine mutlaka hızlı ulaşacağı anlamına gelmez.</p>
+</div>
+<h2 id="unicast-broadcast-ve-multicast">Unicast, Broadcast ve Multicast</h2>
+<p>Ağ üzerinde verinin hangi alıcılara gönderildiğini ifade eden iletişim türleridir.</p>
+<h3 id="unicast-bire-bir-iletisim">Unicast (Bire Bir İletişim)</h3>
+<p>Bir cihazın tek bir hedef cihaza veri göndermesidir.</p>
+<p>Örnekler:</p>
+<ul>
+<li>Bir web sunucusuna HTTP isteği göndermek.</li>
+<li>SSH ile bir Linux sunucusuna bağlanmak.</li>
+<li>Bir uygulamanın veritabanına sorgu göndermesi.</li>
+</ul>
+<p>DevOps ortamlarında en sık karşılaşılan iletişim türüdür.</p>
+<h3 id="broadcast-bire-tum-iletisim">Broadcast (Bire Tüm İletişim)</h3>
+<p>Bir cihazın kendi broadcast domain içerisindeki tüm cihazlara veri göndermesidir.</p>
+<p>Örneğin:</p>
+<p>192.168.1.0/24 ağının broadcast adresi:</p>
+<p><code>192.168.1.255</code></p>
+<p>IPv4 sınırlı broadcast adresi:</p>
+<p><code>255.255.255.255</code></p>
+<p>Router cihazları varsayılan olarak broadcast trafiğini diğer ağlara iletmez.</p>
+<div class="admonition example">
+<p class="admonition-title">Gerçek Hayatta DevOps</p>
+<p>Yeni açılan bir cihaz henüz IP adresine sahip değildir.</p>
+<p>DHCP sunucusunu bulmak için yerel ağa DHCP Discover broadcast mesajı gönderir.</p>
+</div>
+<h3 id="multicast-bire-secili-grup-iletisimi">Multicast (Bire Seçili Grup İletişimi)</h3>
+<p>Bir cihazın belirli bir multicast grubuna üye olan cihazlara veri göndermesidir.</p>
+<p>IPv4 multicast adres aralığı:</p>
+<p><code>224.0.0.0 - 239.255.255.255</code></p>
+<p>Örnek kullanım alanları:</p>
+<ul>
+<li>Canlı yayın sistemleri</li>
+<li>Bazı routing protokolleri</li>
+<li>Multicast destekleyen servis keşif sistemleri</li>
+</ul>
+<h3 id="iletisim-turlerinin-karslastrlmas">İletişim Türlerinin Karşılaştırılması</h3>
+<table>
+<thead>
+<tr>
+<th>İletişim Türü</th>
+<th>Hedef</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unicast</td>
+<td>Tek bir cihaz</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>Broadcast domain içerisindeki tüm cihazlar</td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td>Belirli bir cihaz grubu</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Önemli Bilgi</p>
+<p>IPv6 protokolünde broadcast bulunmaz. Bunun yerine multicast gibi mekanizmalar kullanılır.</p>
+</div>
+<h2 id="devops-mulakat-sorular">DevOps Mülakat Soruları</h2>
+<details class="question">
+<summary>Bandwidth ve Throughput arasındaki fark nedir?</summary>
+<p>Bandwidth teorik veri taşıma kapasitesidir. Throughput ise gerçekte gerçekleşen veri aktarım hızıdır.</p>
+</details>
+<details class="question">
+<summary>Bandwidth yüksek olmasına rağmen bir uygulama yavaş çalışabilir mi?</summary>
+<p>Evet. Yüksek latency, paket kaybı, ağ yoğunluğu veya uygulama kaynaklı problemler nedeniyle yavaş çalışabilir.</p>
+</details>
+<details class="question">
+<summary>Latency nedir?</summary>
+<p>Verinin kaynaktan hedefe ulaşması için geçen süredir.</p>
+</details>
+<details class="question">
+<summary>SSH bağlantısı hangi iletişim türüne örnektir?</summary>
+<p>Unicast.</p>
+</details>
+<details class="question">
+<summary>Router broadcast trafiğini diğer ağlara iletir mi?</summary>
+<p>Varsayılan olarak hayır.</p>
+</details>
+<details class="question">
+<summary>DHCP Discover neden broadcast kullanır?</summary>
+<p>İstemci başlangıçta DHCP sunucusunun IP adresini bilmediği için broadcast kullanarak sunucuyu bulmaya çalışır.</p>
+</details>
+<details class="question">
+<summary>Broadcast ve Multicast arasındaki fark nedir?</summary>
+<p>Broadcast ağ segmentindeki tüm cihazlara, multicast ise belirli bir gruba veri gönderir.</p>
+</details>
+<hr />
+<p><strong>Kaynak:</strong> Cisco Networking Essentials 3.0,
+Module 1 ve Module 2.</p>
+<p>DevOps senaryoları ve terminal örnekleri ek çalışma
+notlarıdır.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

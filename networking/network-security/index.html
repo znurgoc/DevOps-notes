@@ -1,0 +1,4543 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../routing-nat/">
+      
+      
+        <link rel="next" href="../proxy-load-balancer/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Network Security - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#network-security" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Network Security
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-security-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network Security nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Network Security nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cia-triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CIA Triad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. CIA Triad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Availability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-firewall-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Firewall nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Firewall nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-firewall-kurallar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek firewall kuralları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inbound-ve-outbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inbound ve Outbound Traffic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Inbound ve Outbound Traffic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inbound Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outbound Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-stateful-ve-stateless-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Stateful ve Stateless Firewall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Stateful ve Stateless Firewall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stateful-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stateful Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stateless-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stateless Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-linux-firewall-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Linux Firewall — UFW
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Linux Firewall — UFW">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-durumunu-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall durumunu kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-trafigine-izin-verme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP trafiğine izin verme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-trafigine-izin-verme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS trafiğine izin verme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-bir-ip-icin-ssh-izni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli bir IP için SSH izni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-portu-engelleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir portu engelleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kurallar-numaral-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kuralları numaralı görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-kural-silme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir kuralı silme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewallu-etkinlestirme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall'u etkinleştirme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-iptables-ve-nftables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. iptables ve nftables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. iptables ve nftables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iptables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iptables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nftables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nftables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-chain-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel chain kavramları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-acl-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. ACL nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. ACL nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aws-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. AWS Security Group
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. AWS Security Group">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-web-server-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Web Server Security Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#00000-ne-demektir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0/0 ne demektir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aws-network-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. AWS Network ACL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. AWS Network ACL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-group-ve-nacl-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Group ve NACL farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-least-privilege-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Least Privilege Principle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Least Privilege Principle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ssh-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. SSH Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. SSH Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-key-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH Key Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-guvenlik-onerileri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH güvenlik önerileri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-encryption-ve-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Encryption ve TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Encryption ve TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#http-ve-https-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP ve HTTPS farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ssltls-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. SSL/TLS Certificate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. SSL/TLS Certificate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#certificate-authority-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificate Authority (CA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sertifika-suresini-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sertifika süresini kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-vpn-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. VPN nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. VPN nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-network-segmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Network Segmentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Network Segmentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-mimarisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps mimarisi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-docker-network-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Docker Network Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Docker Network Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-ve-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ve UFW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-kubernetes-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Kubernetes Network Policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Kubernetes Network Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Network Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-waf-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. WAF nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. WAF nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-ve-waf-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall ve WAF farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-ids-ve-ips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. IDS ve IPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. IDS ve IPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ids-intrusion-detection-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDS (Intrusion Detection System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ips-intrusion-prevention-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPS (Intrusion Prevention System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-ddos-ve-brute-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. DDoS ve Brute Force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. DDoS ve Brute Force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ddos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DDoS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brute-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brute Force
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-fail2ban-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Fail2ban nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-network-security-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Network Security Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. Network Security Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-mini-lab-firewall-ve-port-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Mini Lab — Firewall ve Port Kontrolü
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Mini Lab — Firewall ve Port Kontrolü">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-mini-lab-docker-guvenli-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Mini Lab — Docker Güvenli Port Yayınlama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Mini Lab — Docker Güvenli Port Yayınlama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-network-security-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Network Security nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Network Security nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cia-triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. CIA Triad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. CIA Triad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Availability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-firewall-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Firewall nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Firewall nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-firewall-kurallar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek firewall kuralları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inbound-ve-outbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inbound ve Outbound Traffic
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Inbound ve Outbound Traffic">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inbound Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outbound-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outbound Traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-stateful-ve-stateless-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Stateful ve Stateless Firewall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Stateful ve Stateless Firewall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stateful-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stateful Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stateless-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stateless Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-linux-firewall-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Linux Firewall — UFW
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Linux Firewall — UFW">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-durumunu-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall durumunu kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-trafigine-izin-verme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP trafiğine izin verme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-trafigine-izin-verme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS trafiğine izin verme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#belirli-bir-ip-icin-ssh-izni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Belirli bir IP için SSH izni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-portu-engelleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir portu engelleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kurallar-numaral-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kuralları numaralı görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bir-kural-silme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bir kuralı silme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewallu-etkinlestirme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall'u etkinleştirme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-iptables-ve-nftables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. iptables ve nftables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. iptables ve nftables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iptables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iptables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nftables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nftables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temel-chain-kavramlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temel chain kavramları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-acl-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. ACL nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. ACL nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-aws-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. AWS Security Group
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. AWS Security Group">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-web-server-security-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Web Server Security Group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#00000-ne-demektir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0/0 ne demektir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-aws-network-acl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. AWS Network ACL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. AWS Network ACL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-group-ve-nacl-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Group ve NACL farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-least-privilege-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Least Privilege Principle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Least Privilege Principle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ssh-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. SSH Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. SSH Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-key-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH Key Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-guvenlik-onerileri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH güvenlik önerileri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-encryption-ve-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Encryption ve TLS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Encryption ve TLS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#http-ve-https-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP ve HTTPS farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ssltls-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. SSL/TLS Certificate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. SSL/TLS Certificate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#certificate-authority-ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificate Authority (CA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sertifika-suresini-kontrol-etme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sertifika süresini kontrol etme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-vpn-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. VPN nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. VPN nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-network-segmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Network Segmentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Network Segmentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-mimarisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps mimarisi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-docker-network-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Docker Network Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Docker Network Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-compose-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Compose örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-ve-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker ve UFW
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-kubernetes-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Kubernetes Network Policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Kubernetes Network Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-network-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek Network Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-waf-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. WAF nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. WAF nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-ve-waf-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall ve WAF farkı
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-ids-ve-ips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. IDS ve IPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. IDS ve IPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ids-intrusion-detection-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDS (Intrusion Detection System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ips-intrusion-prevention-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPS (Intrusion Prevention System)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-ddos-ve-brute-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. DDoS ve Brute Force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. DDoS ve Brute Force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ddos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DDoS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brute-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brute Force
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-fail2ban-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Fail2ban nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-network-security-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Network Security Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. Network Security Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-mini-lab-firewall-ve-port-kontrolu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Mini Lab — Firewall ve Port Kontrolü
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Mini Lab — Firewall ve Port Kontrolü">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-mini-lab-docker-guvenli-port-yaynlama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Mini Lab — Docker Güvenli Port Yayınlama
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Mini Lab — Docker Güvenli Port Yayınlama">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="network-security">Network Security</h1>
+<h2 id="1-network-security-nedir">1. Network Security nedir?</h2>
+<p>Network Security (Ağ Güvenliği),
+ağların, sunucuların, uygulamaların
+ve ağ üzerinden taşınan verilerin
+yetkisiz erişimlere ve saldırılara
+karşı korunmasıdır.</p>
+<h3 id="devops-icin-neden-onemlidir">DevOps için neden önemlidir?</h3>
+<p>Bir DevOps Engineer yalnızca
+uygulamayı çalıştırmakla değil,
+güvenli bir ortamda çalışmasını
+sağlamakla da ilgilenir.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Sunuculara kimler bağlanabilir?</li>
+<li>Hangi portlar internete açık?</li>
+<li>Veritabanına kimler erişebilir?</li>
+<li>Ağ trafiği şifreleniyor mu?</li>
+<li>Container'lar birbirlerine
+  erişebiliyor mu?</li>
+</ul>
+<p>Bu sorular ağ güvenliği ile
+doğrudan ilişkilidir.</p>
+<hr />
+<h2 id="2-cia-triad">2. CIA Triad</h2>
+<p>Bilgi güvenliğinin üç temel
+prensibidir.</p>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidentiality</td>
+<td>Gizlilik</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Bütünlük</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Erişilebilirlik</td>
+</tr>
+</tbody>
+</table>
+<h3 id="confidentiality">Confidentiality</h3>
+<p>Bilgilerin yalnızca yetkili
+kişiler tarafından erişilebilir
+olmasıdır.</p>
+<p>Örnek:</p>
+<p>Veritabanındaki kullanıcı
+bilgilerine herkesin erişememesi.</p>
+<h3 id="integrity">Integrity</h3>
+<p>Bilgilerin yetkisiz şekilde
+değiştirilmemesidir.</p>
+<p>Örnek:</p>
+<p>Bir banka hesabındaki bakiyenin
+yetkisiz kişilerce değiştirilememesi.</p>
+<h3 id="availability">Availability</h3>
+<p>Sistemlerin ihtiyaç duyulduğunda
+erişilebilir olmasıdır.</p>
+<p>Örnek:</p>
+<p>Bir e-ticaret sitesinin yoğun
+trafik altında da hizmet vermesi.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>HTTPS: Confidentiality ve Integrity.</p>
+<p>Monitoring ve Load Balancing:
+Availability.</p>
+</div>
+<hr />
+<h2 id="3-firewall-nedir">3. Firewall nedir?</h2>
+<p>Firewall (Güvenlik Duvarı),
+gelen ve giden ağ trafiğini
+belirli kurallara göre kontrol
+eden güvenlik mekanizmasıdır.</p>
+<p>Trafiği izin verilen veya
+engellenen kurallara göre işler.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir şirketin girişinde güvenlik
+görevlisi olduğunu düşünelim.</p>
+<ul>
+<li>Çalışanlar içeri girebilir.</li>
+<li>Yetkili ziyaretçiler girebilir.</li>
+<li>Yetkisiz kişiler engellenir.</li>
+</ul>
+<p>Firewall da ağ trafiği için
+benzer bir görev gerçekleştirir.</p>
+<h3 id="ornek-firewall-kurallar">Örnek firewall kuralları</h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Servis</th>
+<th>Karar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80</td>
+<td>HTTP</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>443</td>
+<td>HTTPS</td>
+<td>Allow</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SSH</td>
+<td>Sadece yönetici IP</td>
+</tr>
+<tr>
+<td>5432</td>
+<td>PostgreSQL</td>
+<td>Sadece backend</td>
+</tr>
+<tr>
+<td>Diğerleri</td>
+<td>Gereksiz servisler</td>
+<td>Deny</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Firewall, hangi ağ trafiğinin
+geçebileceğini kontrol eder.</p>
+</div>
+<hr />
+<h2 id="4-inbound-ve-outbound-traffic">4. Inbound ve Outbound Traffic</h2>
+<h3 id="inbound-traffic">Inbound Traffic</h3>
+<p>Bir sunucuya veya ağa dışarıdan
+gelen trafiktir.</p>
+<p>Örnek:</p>
+<p>Kullanıcının web sunucusuna
+HTTPS isteği göndermesi.</p>
+<h3 id="outbound-traffic">Outbound Traffic</h3>
+<p>Bir sunucudan veya ağdan
+dışarıya gönderilen trafiktir.</p>
+<p>Örnek:</p>
+<p>Linux sunucusunun paket
+güncellemesi için internete
+bağlanması.</p>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+   | Inbound
+   v
+Server
+   |
+   | Outbound
+   v
+Internet
+</code></pre></div>
+<h3 id="devops-senaryosu">DevOps senaryosu</h3>
+<p>Bir AWS EC2 sunucusunda:</p>
+<p>Inbound:</p>
+<ul>
+<li>HTTPS istekleri</li>
+<li>SSH bağlantıları</li>
+</ul>
+<p>Outbound:</p>
+<ul>
+<li>Paket güncellemeleri</li>
+<li>Harici API istekleri</li>
+<li>Docker image indirme</li>
+</ul>
+<p>Inbound ve outbound kuralları
+ayrı ayrı kontrol edilebilir.</p>
+<hr />
+<h2 id="5-stateful-ve-stateless-firewall">5. Stateful ve Stateless Firewall</h2>
+<h3 id="stateful-firewall">Stateful Firewall</h3>
+<p>Bağlantıların durumunu takip eder.</p>
+<p>İzin verilen bir bağlantının
+cevap trafiğine otomatik olarak
+izin verebilir.</p>
+<p>Örneğin sunucu dışarıya HTTPS
+bağlantısı başlatırsa, bağlantının
+cevabı mevcut bağlantı durumuna
+göre kabul edilebilir.</p>
+<h3 id="stateless-firewall">Stateless Firewall</h3>
+<p>Bağlantı durumunu takip etmeden
+paketleri tanımlanan kurallara
+göre değerlendirir.</p>
+<p>Gelen ve giden trafik için
+uygun kurallar ayrı ayrı
+tanımlanmalıdır.</p>
+<table>
+<thead>
+<tr>
+<th>Stateful</th>
+<th>Stateless</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bağlantı durumunu takip eder</td>
+<td>Bağlantı durumunu takip etmez</td>
+</tr>
+<tr>
+<td>Cevap trafiğini tanıyabilir</td>
+<td>Her yön ayrı değerlendirilir</td>
+</tr>
+<tr>
+<td>AWS Security Group</td>
+<td>AWS Network ACL</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-linux-firewall-ufw">6. Linux Firewall — UFW</h2>
+<p>UFW (Uncomplicated Firewall),
+Linux üzerinde firewall
+yönetimini kolaylaştıran bir
+araçtır.</p>
+<p>Özellikle Ubuntu sistemlerinde
+yaygın olarak kullanılır.</p>
+<h3 id="firewall-durumunu-kontrol-etme">Firewall durumunu kontrol etme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</code></pre></div>
+<h3 id="http-trafigine-izin-verme">HTTP trafiğine izin verme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">80</span>/tcp
+</code></pre></div>
+<h3 id="https-trafigine-izin-verme">HTTPS trafiğine izin verme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">443</span>/tcp
+</code></pre></div>
+<h3 id="belirli-bir-ip-icin-ssh-izni">Belirli bir IP için SSH izni</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">192</span>.168.1.50<span class="w"> </span><span class="se">\</span>
+to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">22</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</code></pre></div>
+<h3 id="bir-portu-engelleme">Bir portu engelleme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>deny<span class="w"> </span><span class="m">3306</span>/tcp
+</code></pre></div>
+<p>Kuralların sırası ve mevcut
+izinler sonucu etkileyebilir.</p>
+<h3 id="kurallar-numaral-goruntuleme">Kuralları numaralı görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>numbered
+</code></pre></div>
+<h3 id="bir-kural-silme">Bir kuralı silme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>delete<span class="w"> </span><span class="m">3</span>
+</code></pre></div>
+<p>Buradaki 3, silinmek istenen
+kuralın güncel sıra numarasıdır.</p>
+<h3 id="firewallu-etkinlestirme">Firewall'u etkinleştirme</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Dikkat</p>
+<p>Uzak sunucuda firewall'u
+etkinleştirmeden önce SSH
+bağlantına izin verildiğinden
+emin ol.</p>
+<p>Aksi halde kendi sunucuna
+erişimini kaybedebilirsin.</p>
+</div>
+<hr />
+<h2 id="7-iptables-ve-nftables">7. iptables ve nftables</h2>
+<p>Linux sistemlerinde paket
+filtreleme ve NAT işlemlerinde
+Netfilter altyapısı kullanılır.</p>
+<h3 id="iptables">iptables</h3>
+<p>Linux firewall kurallarını
+yönetmek için kullanılan
+araçlardan biridir.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>iptables<span class="w"> </span>-L<span class="w"> </span>-n<span class="w"> </span>-v
+</code></pre></div>
+<h3 id="nftables">nftables</h3>
+<p>Modern Linux sistemlerinde
+kullanılan paket filtreleme
+altyapısı ve araçlarıdır.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nft<span class="w"> </span>list<span class="w"> </span>ruleset
+</code></pre></div>
+<h3 id="temel-chain-kavramlar">Temel chain kavramları</h3>
+<table>
+<thead>
+<tr>
+<th>Chain</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INPUT</td>
+<td>Sisteme gelen trafik</td>
+</tr>
+<tr>
+<td>OUTPUT</td>
+<td>Sistemden çıkan trafik</td>
+</tr>
+<tr>
+<td>FORWARD</td>
+<td>Sistem üzerinden iletilen trafik</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>Docker, container ağlarını ve
+port yayınlama işlemlerini
+yönetirken Linux firewall
+mekanizmalarından yararlanabilir.</p>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Başlangıç seviyesinde karmaşık
+iptables kurallarını ezberlemek
+zorunlu değildir.</p>
+<p>Firewall mantığını ve mevcut
+kuralları incelemeyi öğrenmek
+daha önemlidir.</p>
+</div>
+<hr />
+<h2 id="8-acl-nedir">8. ACL nedir?</h2>
+<p>ACL (Access Control List),
+erişim izinlerini belirleyen
+kurallar listesidir.</p>
+<p>Ağ ortamlarında şu bilgilere
+göre trafik kontrolü yapılabilir:</p>
+<ul>
+<li>Source IP</li>
+<li>Destination IP</li>
+<li>Protocol</li>
+<li>Port</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir şirketin veritabanına
+yalnızca backend sunucularının
+erişmesini istiyoruz.</p>
+<div class="highlight"><pre><span></span><code>Backend Server -&gt; Database : Allow
+
+Public Internet -&gt; Database : Deny
+</code></pre></div>
+<p>Bu erişim kontrolü uygun
+ACL veya firewall kurallarıyla
+sağlanabilir.</p>
+<hr />
+<h2 id="9-aws-security-group">9. AWS Security Group</h2>
+<p>Security Group, AWS kaynaklarının
+ağ arayüzleri seviyesinde trafik
+kontrolü sağlayan sanal firewall
+mekanizmasıdır.</p>
+<h3 id="ozellikleri">Özellikleri</h3>
+<ul>
+<li>Stateful çalışır.</li>
+<li>Inbound kuralları bulunur.</li>
+<li>Outbound kuralları bulunur.</li>
+<li>Allow kuralları tanımlanır.</li>
+<li>Açık bir Deny kuralı tanımlanmaz.</li>
+<li>İzin verilmeyen trafik engellenir.</li>
+</ul>
+<h3 id="ornek-web-server-security-group">Örnek Web Server Security Group</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Port</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS</td>
+<td>443</td>
+<td>0.0.0.0/0</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>80</td>
+<td>0.0.0.0/0</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>22</td>
+<td>Yönetici IP /32</td>
+</tr>
+</tbody>
+</table>
+<p>HTTP erişimi yalnızca ihtiyaç
+varsa açılmalıdır.</p>
+<h3 id="00000-ne-demektir">0.0.0.0/0 ne demektir?</h3>
+<p>Tüm IPv4 adreslerini kapsar.</p>
+<p>Bir SSH kuralında kullanılırsa
+ağ üzerinden erişebilen herhangi
+bir IPv4 adresinden SSH bağlantısı
+başlatılmasına izin verebilir.</p>
+<p>Bu durum kimlik doğrulamasını
+ortadan kaldırmaz ancak saldırı
+yüzeyini genişletir.</p>
+<div class="admonition danger">
+<p class="admonition-title">Güvenlik</p>
+<p>SSH portunu mümkün olduğunca
+belirli yönetici IP adresleriyle
+sınırlandır.</p>
+<p>Veritabanı portlarını gereksiz
+yere internete açma.</p>
+</div>
+<hr />
+<h2 id="10-aws-network-acl">10. AWS Network ACL</h2>
+<p>Network ACL (NACL), AWS VPC
+içerisinde subnet seviyesinde
+trafik kontrolü sağlar.</p>
+<h3 id="ozellikleri_1">Özellikleri</h3>
+<ul>
+<li>Stateless çalışır.</li>
+<li>Subnet seviyesinde uygulanır.</li>
+<li>Allow ve Deny kuralları vardır.</li>
+<li>Kurallar numara sırasına göre
+  değerlendirilir.</li>
+<li>İlk eşleşen kural uygulanır.</li>
+</ul>
+<h3 id="security-group-ve-nacl-fark">Security Group ve NACL farkı</h3>
+<table>
+<thead>
+<tr>
+<th>Security Group</th>
+<th>Network ACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ağ arayüzü seviyesinde</td>
+<td>Subnet seviyesinde</td>
+</tr>
+<tr>
+<td>Stateful</td>
+<td>Stateless</td>
+</tr>
+<tr>
+<td>Allow kuralları</td>
+<td>Allow ve Deny kuralları</td>
+</tr>
+<tr>
+<td>Tüm kurallar değerlendirilir</td>
+<td>İlk eşleşen kural uygulanır</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>Security Group ve NACL,
+AWS ağ güvenliğinin farklı
+seviyelerinde çalışır.</p>
+</div>
+<hr />
+<h2 id="11-least-privilege-principle">11. Least Privilege Principle</h2>
+<p>Least Privilege (En Az Yetki)
+prensibi, bir kullanıcıya veya
+servise yalnızca görevini yerine
+getirmek için ihtiyaç duyduğu
+yetkilerin verilmesidir.</p>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>Bir Django uygulamasının
+PostgreSQL veritabanına
+bağlanması gerekiyor.</p>
+<p>Gereken erişim:</p>
+<div class="highlight"><pre><span></span><code>Django Backend -&gt; PostgreSQL:5432
+</code></pre></div>
+<p>Gereksiz erişim:</p>
+<div class="highlight"><pre><span></span><code>Entire Internet -&gt; PostgreSQL:5432
+</code></pre></div>
+<p>Veritabanına yalnızca gerekli
+uygulamaların erişebilmesi
+sağlanmalıdır.</p>
+<div class="admonition success">
+<p class="admonition-title">Güvenlik yaklaşımı</p>
+<p>Her şeyi açıp daha sonra
+kapatmak yerine, varsayılan
+olarak erişimi sınırlandır.</p>
+<p>Yalnızca ihtiyaç duyulan
+bağlantılara izin ver.</p>
+</div>
+<hr />
+<h2 id="12-ssh-security">12. SSH Security</h2>
+<p>SSH, uzak sunuculara güvenli
+bağlantı kurmak için kullanılır.</p>
+<p>Varsayılan portu TCP 22'dir.</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>user@SERVER_IP
+</code></pre></div>
+<h3 id="ssh-key-authentication">SSH Key Authentication</h3>
+<p>Parola yerine açık ve özel
+anahtarlar kullanılarak kimlik
+doğrulaması yapılabilir.</p>
+<p>Anahtar oluşturma:</p>
+<div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519
+</code></pre></div>
+<p>Oluşan dosyalar:</p>
+<div class="highlight"><pre><span></span><code>id_ed25519
+id_ed25519.pub
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id_ed25519</td>
+<td>Private Key</td>
+</tr>
+<tr>
+<td>id_ed25519.pub</td>
+<td>Public Key</td>
+</tr>
+</tbody>
+</table>
+<p>Public key uzak sunucuya
+eklenebilir.</p>
+<p>Private key kullanıcıda
+güvenli şekilde saklanmalıdır.</p>
+<h3 id="ssh-guvenlik-onerileri">SSH güvenlik önerileri</h3>
+<ul>
+<li>SSH key kullan.</li>
+<li>Private key'i paylaşma.</li>
+<li>Anahtar için passphrase kullan.</li>
+<li>Root ile doğrudan girişi sınırlandır.</li>
+<li>SSH erişimini gerekli IP'lerle sınırlandır.</li>
+<li>Başarısız girişleri izle.</li>
+<li>Anahtarlı erişim doğrulandıktan sonra
+  parola girişini kapatmayı değerlendir.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">GitHub güvenliği</p>
+<p>Private key dosyaları hiçbir
+zaman GitHub repository'sine
+yüklenmemelidir.</p>
+</div>
+<hr />
+<h2 id="13-encryption-ve-tls">13. Encryption ve TLS</h2>
+<p>Encryption (Şifreleme),
+verilerin yetkisiz kişiler
+tarafından okunmasını
+zorlaştırmak için kullanılır.</p>
+<p>TLS (Transport Layer Security),
+ağ üzerinden güvenli iletişim
+sağlayan bir protokoldür.</p>
+<h3 id="http-ve-https-fark">HTTP ve HTTPS farkı</h3>
+<table>
+<thead>
+<tr>
+<th>HTTP</th>
+<th>HTTPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TLS şifrelemesi yok</td>
+<td>TLS kullanır</td>
+</tr>
+<tr>
+<td>Varsayılan port 80</td>
+<td>Varsayılan port 443</td>
+</tr>
+<tr>
+<td>Trafik okunabilir</td>
+<td>Trafik şifrelenir</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>Bir kullanıcı giriş formuna
+parolasını yazıyor.</p>
+<p>HTTP kullanıldığında ağ
+üzerindeki trafiği görebilen
+kişiler veriyi okuyabilir.</p>
+<p>HTTPS kullanıldığında iletişim
+TLS ile korunur.</p>
+<p>TLS ayrıca veri bütünlüğü ve
+sunucu kimliğinin doğrulanmasını
+destekler.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>HTTPS kullanmak uygulamanın
+tüm güvenlik açıklarını
+ortadan kaldırmaz.</p>
+</div>
+<hr />
+<h2 id="14-ssltls-certificate">14. SSL/TLS Certificate</h2>
+<p>TLS sertifikası, bir sunucunun
+kimliğinin doğrulanmasında
+kullanılır.</p>
+<p>Günlük kullanımda SSL sertifikası
+olarak da adlandırılır.</p>
+<p>Modern HTTPS bağlantılarında
+TLS kullanılır.</p>
+<h3 id="certificate-authority-ca">Certificate Authority (CA)</h3>
+<p>Dijital sertifikalar düzenleyen
+ve güven ilişkisini destekleyen
+kuruluştur.</p>
+<p>Örnek:</p>
+<ul>
+<li>Let's Encrypt</li>
+<li>DigiCert</li>
+</ul>
+<p>Let's Encrypt ücretsiz TLS
+sertifikaları sağlayabilir.</p>
+<h3 id="sertifika-suresini-kontrol-etme">Sertifika süresini kontrol etme</h3>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span><span class="se">\</span>
+-connect<span class="w"> </span>example.com:443<span class="w"> </span><span class="se">\</span>
+-servername<span class="w"> </span>example.com<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-dates
+</code></pre></div>
+<p>Örnek çıktı:</p>
+<div class="highlight"><pre><span></span><code>notBefore=...
+notAfter=...
+</code></pre></div>
+<h3 id="devops-icin-onemi_1">DevOps için önemi</h3>
+<p>TLS sertifikasının süresi
+dolduğunda kullanıcılar güvenlik
+uyarısıyla karşılaşabilir.</p>
+<p>Bu nedenle sertifika yenileme
+işlemleri otomatikleştirilmeli
+ve sertifika süreleri izlenmelidir.</p>
+<hr />
+<h2 id="15-vpn-nedir">15. VPN nedir?</h2>
+<p>VPN (Virtual Private Network),
+ağlar veya cihazlar arasında
+güvenli iletişim tüneli
+oluşturmak için kullanılır.</p>
+<h3 id="gercek-devops-senaryosu_1">Gerçek DevOps senaryosu</h3>
+<p>Bir şirketin production
+sunucuları doğrudan internete
+açık değil.</p>
+<p>DevOps Engineer önce şirketin
+VPN ağına bağlanır.</p>
+<p>Ardından private sunucuya
+SSH bağlantısı kurabilir.</p>
+<div class="highlight"><pre><span></span><code>DevOps Engineer
+       |
+       v
+      VPN
+       |
+       v
+Private Network
+       |
+       v
+Production Server
+</code></pre></div>
+<p>Yaygın VPN teknolojileri:</p>
+<ul>
+<li>WireGuard</li>
+<li>OpenVPN</li>
+<li>IPsec</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">DevOps bağlantısı</p>
+<p>VPN, private cloud kaynaklarına
+ve şirket içi sistemlere güvenli
+erişim için kullanılabilir.</p>
+</div>
+<hr />
+<h2 id="16-network-segmentation">16. Network Segmentation</h2>
+<p>Network Segmentation, bir ağın
+daha küçük ve kontrollü
+bölümlere ayrılmasıdır.</p>
+<p>Amaç, gereksiz erişimleri
+sınırlandırmak ve güvenlik
+risklerinin yayılmasını azaltmaktır.</p>
+<h3 id="gercek-devops-mimarisi">Gerçek DevOps mimarisi</h3>
+<div class="highlight"><pre><span></span><code>Internet
+   |
+   v
+Public Network
+Load Balancer
+   |
+   v
+Private Application Network
+Backend Servers
+   |
+   v
+Private Database Network
+PostgreSQL
+</code></pre></div>
+<p>Kullanıcılar doğrudan
+veritabanına erişmez.</p>
+<p>İstekler gerekli uygulama
+katmanları üzerinden ilerler.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Her servisin her servise
+erişebilmesi gerekmez.</p>
+</div>
+<hr />
+<h2 id="17-docker-network-security">17. Docker Network Security</h2>
+<p>Docker container'ları farklı
+ağlarda çalıştırılabilir.</p>
+<p>Bir uygulamanın ihtiyaç duymadığı
+container'lara erişimi uygun ağ
+yapılandırmalarıyla sınırlandırılabilir.</p>
+<h3 id="docker-compose-ornegi">Docker Compose örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">web</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:80"</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
+
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-backend</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+
+<span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+
+<span class="nt">networks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">frontend</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">internal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p>Bu örnekte:</p>
+<ul>
+<li>Nginx host üzerinden yerel
+  olarak erişilebilir.</li>
+<li>Backend iki ağa da bağlıdır.</li>
+<li>PostgreSQL yalnızca backend
+  ağına bağlıdır.</li>
+<li>PostgreSQL portu host üzerinde
+  yayınlanmamıştır.</li>
+</ul>
+<p>Bu bir mimari örneğidir.</p>
+<p>Çalışan bir uygulama için gerçek
+backend image'ı ve Nginx proxy
+yapılandırması da gerekir.</p>
+<h3 id="docker-ve-ufw">Docker ve UFW</h3>
+<p>Docker'ın yayınladığı portlar,
+bazı Linux yapılandırmalarında
+UFW kurallarını beklenmedik
+şekilde aşabilir.</p>
+<p>Bu nedenle yalnızca UFW çıktısına
+bakarak container'ın dışarıya
+kapalı olduğu varsayılmamalıdır.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Gereksiz container portlarını
+host üzerinde yayınlama.</p>
+<p>Parolaları Dockerfile veya
+GitHub repository'sine yazma.</p>
+</div>
+<hr />
+<h2 id="18-kubernetes-network-policy">18. Kubernetes Network Policy</h2>
+<p>Network Policy, Kubernetes
+ortamında Pod'lar arasındaki
+ağ erişimini kontrol etmek için
+kullanılır.</p>
+<h3 id="gercek-devops-senaryosu_2">Gerçek DevOps senaryosu</h3>
+<p>Bir uygulamada üç farklı
+bileşen bulunuyor:</p>
+<ul>
+<li>Frontend Pod</li>
+<li>Backend Pod</li>
+<li>Database Pod</li>
+</ul>
+<p>İstenen iletişim:</p>
+<div class="highlight"><pre><span></span><code>Frontend -&gt; Backend : Allow
+
+Backend -&gt; Database : Allow
+
+Frontend -&gt; Database : Deny
+</code></pre></div>
+<p>Bu yapı uygun Network Policy
+kurallarıyla oluşturulabilir.</p>
+<h3 id="ornek-network-policy">Örnek Network Policy</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database-access</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">podSelector</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database</span>
+<span class="w">  </span><span class="nt">policyTypes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+<span class="w">  </span><span class="nt">ingress</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">podSelector</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">              </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backend</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TCP</span>
+<span class="w">          </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5432</span>
+</code></pre></div>
+<p>Bu politika database etiketli
+Pod'lara aynı namespace içindeki
+backend etiketli Pod'lardan
+TCP 5432 trafiğine izin verir.</p>
+<p>Başka politikalar ek izinler
+sağlayabilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Network Policy'nin uygulanması
+için kullanılan Kubernetes
+ağ eklentisinin bu özelliği
+desteklemesi gerekir.</p>
+</div>
+<hr />
+<h2 id="19-waf-nedir">19. WAF nedir?</h2>
+<p>WAF (Web Application Firewall),
+web uygulamalarına gelen HTTP
+ve HTTPS trafiğini uygulama
+seviyesinde inceleyen güvenlik
+mekanizmasıdır.</p>
+<p>Bazı yaygın web saldırılarına
+karşı koruma sağlayabilir.</p>
+<p>Örnek:</p>
+<ul>
+<li>SQL Injection</li>
+<li>Cross-Site Scripting (XSS)</li>
+<li>Zararlı HTTP istekleri</li>
+</ul>
+<h3 id="firewall-ve-waf-fark">Firewall ve WAF farkı</h3>
+<table>
+<thead>
+<tr>
+<th>Network Firewall</th>
+<th>WAF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ağ trafiğini kontrol eder</td>
+<td>Web isteklerini inceler</td>
+</tr>
+<tr>
+<td>IP, port, protokol</td>
+<td>HTTP içeriği ve kuralları</td>
+</tr>
+<tr>
+<td>Ağ seviyesinde koruma</td>
+<td>Uygulama seviyesinde koruma</td>
+</tr>
+</tbody>
+</table>
+<p>WAF, güvenli kod geliştirme
+ihtiyacını ortadan kaldırmaz.</p>
+<hr />
+<h2 id="20-ids-ve-ips">20. IDS ve IPS</h2>
+<h3 id="ids-intrusion-detection-system">IDS (Intrusion Detection System)</h3>
+<p>Şüpheli ağ aktivitelerini
+tespit eden ve uyarı üreten
+sistemdir.</p>
+<h3 id="ips-intrusion-prevention-system">IPS (Intrusion Prevention System)</h3>
+<p>Şüpheli aktiviteleri tespit
+edebilir ve uygun kurallara
+göre engelleyebilir.</p>
+<table>
+<thead>
+<tr>
+<th>IDS</th>
+<th>IPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tespit eder</td>
+<td>Tespit eder ve engelleyebilir</td>
+</tr>
+<tr>
+<td>Uyarı üretir</td>
+<td>Trafiğe müdahale edebilir</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>DevOps başlangıç seviyesinde
+IDS ve IPS arasındaki farkı
+bilmek yeterlidir.</p>
+</div>
+<hr />
+<h2 id="21-ddos-ve-brute-force">21. DDoS ve Brute Force</h2>
+<h3 id="ddos">DDoS</h3>
+<p>Distributed Denial of Service,
+bir sistemin kaynaklarını yoğun
+trafikle tüketerek hizmetin
+erişilebilirliğini bozmayı
+amaçlayan saldırı türüdür.</p>
+<p>Korunma yöntemleri:</p>
+<ul>
+<li>DDoS Protection</li>
+<li>CDN</li>
+<li>Rate Limiting</li>
+<li>Trafik filtreleme</li>
+<li>Monitoring</li>
+</ul>
+<p>Load Balancing ve Auto Scaling
+bazı yoğunlukların yönetilmesine
+yardımcı olabilir ancak tek başına
+DDoS koruması değildir.</p>
+<h3 id="brute-force">Brute Force</h3>
+<p>Çok sayıda kimlik doğrulama
+denemesiyle geçerli parolanın
+veya erişim bilgisinin bulunmaya
+çalışılmasıdır.</p>
+<p>Korunma yöntemleri:</p>
+<ul>
+<li>SSH Key Authentication</li>
+<li>Multi-Factor Authentication</li>
+<li>Rate Limiting</li>
+<li>Fail2ban</li>
+<li>Erişim kısıtlamaları</li>
+</ul>
+<hr />
+<h2 id="22-fail2ban-nedir">22. Fail2ban nedir?</h2>
+<p>Fail2ban, sistem loglarını
+inceleyerek tekrarlanan şüpheli
+giriş denemelerine karşı geçici
+IP engelleme uygulayabilen
+bir güvenlik aracıdır.</p>
+<p>Örneğin bir sunucuya sürekli
+başarısız SSH girişleri
+yapılıyorsa ilgili IP adresi
+geçici olarak engellenebilir.</p>
+<p>Servis durumunu kontrol etme:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>fail2ban
+</code></pre></div>
+<p>Aktif jail'leri görüntüleme:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status
+</code></pre></div>
+<p>SSH jail durumunu inceleme:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status<span class="w"> </span>sshd
+</code></pre></div>
+<p>Bu komutlar Fail2ban kurulu
+ve ilgili jail yapılandırılmışsa
+kullanılabilir.</p>
+<hr />
+<h2 id="23-network-security-troubleshooting">23. Network Security Troubleshooting</h2>
+<h3 id="senaryo-1">Senaryo 1</h3>
+<p>Nginx çalışıyor ancak siteye
+dışarıdan erişilemiyor.</p>
+<p>Kontrol sırası:</p>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-tulnp
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://localhost
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</code></pre></div>
+<p>Cloud ortamında ayrıca:</p>
+<ul>
+<li>Security Group</li>
+<li>Network ACL</li>
+<li>Route Table</li>
+<li>Public IP</li>
+<li>Load Balancer</li>
+</ul>
+<p>kontrol edilmelidir.</p>
+<h3 id="senaryo-2">Senaryo 2</h3>
+<p>Backend uygulaması PostgreSQL
+veritabanına bağlanamıyor.</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-vz<span class="w"> </span>DB_HOST<span class="w"> </span><span class="m">5432</span>
+</code></pre></div>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Database servisi çalışıyor mu?</li>
+<li>5432 portu dinleniyor mu?</li>
+<li>Firewall bağlantıya izin veriyor mu?</li>
+<li>Security Group doğru mu?</li>
+<li>DNS doğru IP adresini döndürüyor mu?</li>
+<li>Database erişim izinleri doğru mu?</li>
+</ul>
+<p>DB_HOST yerine gerçek ve yetkili
+veritabanı adresi kullanılmalıdır.</p>
+<h3 id="senaryo-3">Senaryo 3</h3>
+<p>SSH bağlantısı kurulamıyor.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>SSH servisi çalışmıyor.</li>
+<li>Port 22 engellenmiş.</li>
+<li>Security Group izin vermiyor.</li>
+<li>Yanlış kullanıcı adı kullanılıyor.</li>
+<li>SSH key yanlış.</li>
+<li>Sunucuya giden route bulunmuyor.</li>
+</ul>
+<p>Ayrıntılı bağlantı incelemesi:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-v<span class="w"> </span>user@SERVER_IP
+</code></pre></div>
+<h3 id="senaryo-4">Senaryo 4</h3>
+<p>HTTPS sertifika hatası alınıyor.</p>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Sertifika süresi dolmuş mu?</li>
+<li>Domain sertifikayla eşleşiyor mu?</li>
+<li>Sertifika zinciri geçerli mi?</li>
+<li>Sunucunun sistem saati doğru mu?</li>
+</ul>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>https://example.com
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">DevOps yaklaşımı</p>
+<p>Güvenlik mekanizmalarını tamamen
+kapatmak yerine problemin hangi
+kuraldan kaynaklandığını belirle.</p>
+</div>
+<hr />
+<h2 id="24-mini-lab-firewall-ve-port-kontrolu">24. Mini Lab — Firewall ve Port Kontrolü</h2>
+<h3 id="amac">Amaç</h3>
+<p>Dinlenen portları, servisleri
+ve firewall durumunu incelemek.</p>
+<p>Bu çalışmayı kendi Linux test
+ortamında yap.</p>
+<h3 id="adm-1">Adım 1</h3>
+<p>Dinlenen portları görüntüle.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-tulnp
+</code></pre></div>
+<h3 id="adm-2">Adım 2</h3>
+<p>Firewall durumunu incele.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</code></pre></div>
+<h3 id="adm-3">Adım 3</h3>
+<p>Nginx kuruluysa servis
+durumunu kontrol et.</p>
+<div class="highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="adm-4">Adım 4</h3>
+<p>Yerel HTTP bağlantısını test et.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://localhost
+</code></pre></div>
+<h3 id="adm-5">Adım 5</h3>
+<p>Mevcut firewall kurallarını
+incele.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>numbered
+</code></pre></div>
+<h3 id="adm-6">Adım 6</h3>
+<p>Aşağıdaki soruları cevapla:</p>
+<ul>
+<li>Hangi portlar dinleniyor?</li>
+<li>Portları hangi servisler kullanıyor?</li>
+<li>Firewall aktif mi?</li>
+<li>Hangi bağlantılara izin verilmiş?</li>
+<li>Gereksiz bir port yayınlanmış mı?</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Lab kazanımları</p>
+<p>Firewall kurallarını inceleme.</p>
+<p>Açık ve dinlenen portları ayırt etme.</p>
+<p>Servis durumunu kontrol etme.</p>
+<p>Ağ güvenliği troubleshooting.</p>
+</div>
+<hr />
+<h2 id="25-mini-lab-docker-guvenli-port-yaynlama">25. Mini Lab — Docker Güvenli Port Yayınlama</h2>
+<h3 id="amac_1">Amaç</h3>
+<p>Bir container'ın portunu yalnızca
+yerel erişime açmayı öğrenmek.</p>
+<h3 id="adm-1_1">Adım 1</h3>
+<p>Nginx container oluştur.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>security-lab<span class="w"> </span><span class="se">\</span>
+-p<span class="w"> </span><span class="m">127</span>.0.0.1:8080:80<span class="w"> </span>nginx
+</code></pre></div>
+<p>Windows PowerShell kullanıyorsan
+komutu tek satırda çalıştır.</p>
+<h3 id="adm-2_1">Adım 2</h3>
+<p>Port eşlemesini kontrol et.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>port<span class="w"> </span>security-lab
+</code></pre></div>
+<p>Beklenen çıktı:</p>
+<div class="highlight"><pre><span></span><code>80/tcp -&gt; 127.0.0.1:8080
+</code></pre></div>
+<h3 id="adm-3_1">Adım 3</h3>
+<p>Yerel bağlantıyı test et.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://localhost:8080
+</code></pre></div>
+<p>Windows üzerinde gerekirse
+curl.exe kullan.</p>
+<h3 id="adm-4_1">Adım 4</h3>
+<p>Container bilgilerini incele.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>inspect<span class="w"> </span>security-lab
+</code></pre></div>
+<h3 id="adm-5_1">Adım 5</h3>
+<p>Laboratuvarı temizle.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>security-lab
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Lab kazanımı</p>
+<p>Bir container'ın portunu tüm
+ağ arayüzlerine açmak yerine
+yalnızca localhost üzerinde
+yayınlamayı öğrendik.</p>
+</div>
+<hr />
+<h2 id="26-sozlu-mulakat-sorular">26. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Firewall nedir?</summary>
+<p>Ağ trafiğini belirli güvenlik
+kurallarına göre kontrol eden
+mekanizmadır.</p>
+</details>
+<details class="question">
+<summary>Inbound ve outbound farkı nedir?</summary>
+<p>Inbound sisteme gelen,
+outbound sistemden çıkan
+ağ trafiğidir.</p>
+</details>
+<details class="question">
+<summary>Stateful firewall nedir?</summary>
+<p>Bağlantı durumunu takip eden
+firewall türüdür.</p>
+</details>
+<details class="question">
+<summary>Security Group ve NACL farkı nedir?</summary>
+<p>Security Group ağ arayüzü
+seviyesinde ve stateful çalışır.</p>
+<p>NACL subnet seviyesinde
+ve stateless çalışır.</p>
+</details>
+<details class="question">
+<summary>0.0.0.0/0 ne anlama gelir?</summary>
+<p>Tüm IPv4 adreslerini kapsar.</p>
+</details>
+<details class="question">
+<summary>Least Privilege nedir?</summary>
+<p>Yalnızca ihtiyaç duyulan
+erişim ve yetkilerin
+verilmesi prensibidir.</p>
+</details>
+<details class="question">
+<summary>SSH private key GitHub'a yüklenir mi?</summary>
+<p>Hayır. Private key güvenli
+şekilde saklanmalıdır.</p>
+</details>
+<details class="question">
+<summary>HTTP ve HTTPS farkı nedir?</summary>
+<p>HTTPS, HTTP iletişimini
+TLS kullanarak korur.</p>
+</details>
+<details class="question">
+<summary>Veritabanı neden private ağda tutulur?</summary>
+<p>Gereksiz dış erişimleri
+sınırlandırmak ve saldırı
+yüzeyini azaltmak için.</p>
+</details>
+<details class="question">
+<summary>VPN ne işe yarar?</summary>
+<p>Cihazlar veya ağlar arasında
+güvenli iletişim tüneli
+oluşturmak için kullanılır.</p>
+</details>
+<details class="question">
+<summary>Docker container portu nasıl yalnızca localhost'a açılır?</summary>
+<p>Port yayınlama sırasında
+127.0.0.1 adresi belirtilir.</p>
+<p>Örnek:</p>
+<p>docker run -p 127.0.0.1:8080:80 nginx</p>
+</details>
+<details class="question">
+<summary>Kubernetes Network Policy nedir?</summary>
+<p>Pod'ların ağ trafiğini
+kontrol eden mekanizmadır.</p>
+</details>
+<details class="question">
+<summary>WAF nedir?</summary>
+<p>Web uygulamalarına gelen
+HTTP ve HTTPS trafiğini
+uygulama seviyesinde inceler.</p>
+</details>
+<details class="question">
+<summary>IDS ve IPS farkı nedir?</summary>
+<p>IDS şüpheli aktiviteleri
+tespit eder.</p>
+<p>IPS ayrıca uygun kurallara
+göre engelleyebilir.</p>
+</details>
+<details class="question">
+<summary>Firewall ve NAT aynı şey midir?</summary>
+<p>Hayır.</p>
+<p>Firewall trafik kontrolü yapar.</p>
+<p>NAT adres çevirisi yapar.</p>
+</details>
+<details class="question">
+<summary>Sunucu çalışıyor ancak dışarıdan erişilemiyor. Ne yaparsın?</summary>
+<p>Servis durumunu, dinlenen portu,
+bind adresini, firewall'u,
+Security Group kurallarını
+ve routing yapılandırmasını
+kontrol ederim.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firewall</td>
+<td>Ağ trafiğini kontrol eder</td>
+</tr>
+<tr>
+<td>Inbound</td>
+<td>Gelen trafik</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>Giden trafik</td>
+</tr>
+<tr>
+<td>Stateful</td>
+<td>Bağlantı durumunu takip eder</td>
+</tr>
+<tr>
+<td>Stateless</td>
+<td>Paketleri kurallara göre değerlendirir</td>
+</tr>
+<tr>
+<td>UFW</td>
+<td>Linux firewall yönetimi</td>
+</tr>
+<tr>
+<td>ACL</td>
+<td>Erişim kontrol kuralları</td>
+</tr>
+<tr>
+<td>Security Group</td>
+<td>AWS ağ arayüzü güvenliği</td>
+</tr>
+<tr>
+<td>NACL</td>
+<td>AWS subnet güvenliği</td>
+</tr>
+<tr>
+<td>Least Privilege</td>
+<td>En az yetki</td>
+</tr>
+<tr>
+<td>SSH Key</td>
+<td>Anahtarlı kimlik doğrulama</td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>Güvenli ağ iletişimi</td>
+</tr>
+<tr>
+<td>VPN</td>
+<td>Güvenli ağ tüneli</td>
+</tr>
+<tr>
+<td>Network Policy</td>
+<td>Kubernetes Pod trafik kontrolü</td>
+</tr>
+<tr>
+<td>WAF</td>
+<td>Web uygulaması güvenliği</td>
+</tr>
+<tr>
+<td>IDS</td>
+<td>Saldırı tespiti</td>
+</tr>
+<tr>
+<td>IPS</td>
+<td>Saldırı tespiti ve engelleme</td>
+</tr>
+<tr>
+<td>Fail2ban</td>
+<td>Şüpheli girişlere karşı IP engelleme</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sudo ufw status</td>
+<td>Firewall durumu</td>
+</tr>
+<tr>
+<td>sudo ufw status numbered</td>
+<td>Numaralı kurallar</td>
+</tr>
+<tr>
+<td>sudo ss -tulnp</td>
+<td>Dinlenen portlar</td>
+</tr>
+<tr>
+<td>sudo iptables -L -n -v</td>
+<td>Firewall kurallarını inceleme</td>
+</tr>
+<tr>
+<td>sudo nft list ruleset</td>
+<td>nftables kuralları</td>
+</tr>
+<tr>
+<td>ssh -v user@host</td>
+<td>SSH bağlantı analizi</td>
+</tr>
+<tr>
+<td>nc -vz HOST PORT</td>
+<td>TCP bağlantı testi</td>
+</tr>
+<tr>
+<td>curl -v URL</td>
+<td>HTTP/HTTPS analizi</td>
+</tr>
+<tr>
+<td>docker port NAME</td>
+<td>Container port eşlemeleri</td>
+</tr>
+<tr>
+<td>docker inspect NAME</td>
+<td>Container detayları</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>Firewall mantığı.</p>
+<p>Inbound ve Outbound Traffic.</p>
+<p>Stateful ve Stateless farkı.</p>
+<p>Security Group ve Network ACL.</p>
+<p>SSH Key Authentication.</p>
+<p>HTTPS ve TLS.</p>
+<p>Least Privilege prensibi.</p>
+<p>Docker Network Security.</p>
+<p>Kubernetes Network Policy.</p>
+<p>Network Security Troubleshooting.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4024 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../proxy-load-balancer/">
+      
+      
+        <link rel="next" href="../kubernetes-networking/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Docker Networking - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#docker-networking" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Docker Networking
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-docker-networking-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Docker Networking nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Docker Networking nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-host-ve-container-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Host ve Container farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Host ve Container farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-network-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Network Namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-docker-network-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Docker Network türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bridge-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Bridge Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Bridge Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-defined-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User-Defined Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-default-bridge-ve-user-defined-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Default Bridge ve User-Defined Bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-host-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Host Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Host Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-none-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. None Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. None Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım alanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-overlay-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Overlay Network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-docker-ip-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Docker IP Addressing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Docker IP Addressing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-listesini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network listesini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-docker-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Docker DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-port-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Port Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Port Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#port-mapping-sozdizimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port mapping sözdizimi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farkl-host-portlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farklı host portları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-port-publishing-ve-expose-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Port Publishing ve EXPOSE farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-127001-ve-0000-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. 127.0.0.1 ve 0.0.0.0 farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. 127.0.0.1 ve 0.0.0.0 farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#127001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        127.0.0.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#django-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Django örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-container-icerisinde-localhost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Container içerisinde localhost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-containerdan-hosta-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Container'dan Host'a erişim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-docker-network-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Docker Network komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Docker Network komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aglar-listeleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağları listeleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yeni-ag-olusturma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yeni ağ oluşturma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ag-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağ detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-aga-baglama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container'ı ağa bağlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-agdan-ayrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container'ı ağdan ayırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanlmayan-ag-silme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanılmayan ağı silme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanlmayan-aglar-temizleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanılmayan ağları temizleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-docker-subnet-ve-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Docker Subnet ve Gateway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Docker Subnet ve Gateway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-docker-ve-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Docker ve NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-docker-compose-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Docker Compose Networking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Docker Compose Networking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-composeyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-docker-compose-network-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Docker Compose Network Isolation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Docker Compose Network Isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-composeyaml_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-docker-network-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Docker Network Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Docker Network Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guvensiz-olabilecek-ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Güvensiz olabilecek örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daha-kontrollu-yerel-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daha kontrollü yerel erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-depends_on-ve-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. depends_on ve Health Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. depends_on ve Health Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-check-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-docker-networking-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Docker Networking Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Docker Networking Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-mini-lab-container-iletisimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Mini Lab — Container İletişimi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Mini Lab — Container İletişimi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-network-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Network oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-nginx-container-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Nginx container oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-test-container-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Test container oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-network-detaylarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Network detaylarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-host-uzerinden-erisimi-dusun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Host üzerinden erişimi düşün
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-mini-lab-docker-compose-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Mini Lab — Docker Compose ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Mini Lab — Docker Compose ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proje-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proje yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#composeyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-servisleri-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Servisleri başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-servisleri-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Servisleri kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-container-dns-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Container DNS test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-http-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — HTTP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-host-uzerinden-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Host üzerinden test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-fark-anla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Farkı anla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-docker-networking-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Docker Networking nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Docker Networking nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-host-ve-container-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Host ve Container farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Host ve Container farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-network-namespace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Network Namespace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-docker-network-turleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Docker Network türleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bridge-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Bridge Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Bridge Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#default-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-defined-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User-Defined Bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-default-bridge-ve-user-defined-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Default Bridge ve User-Defined Bridge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-host-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Host Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Host Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ozellikleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Özellikleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-none-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. None Network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. None Network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kullanm-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanım alanları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-overlay-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Overlay Network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-docker-ip-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Docker IP Addressing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Docker IP Addressing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-listesini-goruntuleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network listesini görüntüleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-docker-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Docker DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-port-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Port Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Port Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#port-mapping-sozdizimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port mapping sözdizimi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#farkl-host-portlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Farklı host portları
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-port-publishing-ve-expose-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Port Publishing ve EXPOSE farkı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-127001-ve-0000-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. 127.0.0.1 ve 0.0.0.0 farkı
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. 127.0.0.1 ve 0.0.0.0 farkı">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#127001" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        127.0.0.1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.0.0.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#django-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Django örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-container-icerisinde-localhost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Container içerisinde localhost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-containerdan-hosta-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Container'dan Host'a erişim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-docker-network-komutlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Docker Network komutları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Docker Network komutları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aglar-listeleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağları listeleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yeni-ag-olusturma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Yeni ağ oluşturma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ag-detaylarn-inceleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ağ detaylarını inceleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-aga-baglama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container'ı ağa bağlama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#container-agdan-ayrma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container'ı ağdan ayırma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanlmayan-ag-silme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanılmayan ağı silme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kullanlmayan-aglar-temizleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kullanılmayan ağları temizleme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-docker-subnet-ve-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Docker Subnet ve Gateway
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Docker Subnet ve Gateway">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-docker-ve-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Docker ve NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-docker-compose-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Docker Compose Networking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Docker Compose Networking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-composeyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-docker-compose-network-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Docker Compose Network Isolation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Docker Compose Network Isolation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornek-composeyaml_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-docker-network-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Docker Network Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. Docker Network Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guvensiz-olabilecek-ornek" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Güvensiz olabilecek örnek
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#daha-kontrollu-yerel-erisim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Daha kontrollü yerel erişim
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-depends_on-ve-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. depends_on ve Health Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23. depends_on ve Health Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-check-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-docker-networking-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Docker Networking Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Docker Networking Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#senaryo-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Senaryo 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-mini-lab-container-iletisimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Mini Lab — Container İletişimi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="25. Mini Lab — Container İletişimi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-network-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Network oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-nginx-container-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Nginx container oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-test-container-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Test container oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-network-detaylarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — Network detaylarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-host-uzerinden-erisimi-dusun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Host üzerinden erişimi düşün
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-laboratuvar-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Laboratuvarı temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-mini-lab-docker-compose-ve-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Mini Lab — Docker Compose ve DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="26. Mini Lab — Docker Compose ve DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amac_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amaç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proje-yaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proje yapısı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#composeyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compose.yaml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-servisleri-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 — Servisleri başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-servisleri-kontrol-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 — Servisleri kontrol et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-container-dns-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3 — Container DNS test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-http-baglantsn-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 — HTTP bağlantısını test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-host-uzerinden-test-et" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 — Host üzerinden test et
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-fark-anla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6 — Farkı anla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-7-temizle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 7 — Temizle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="docker-networking">Docker Networking</h1>
+<h2 id="1-docker-networking-nedir">1. Docker Networking nedir?</h2>
+<p>Docker Networking, container'ların
+birbirleriyle, host makineyle ve
+dış ağlarla iletişim kurmasını
+sağlayan ağ altyapısıdır.</p>
+<p>Docker container'ları izole
+ortamlarda çalışır.</p>
+<p>Ancak uygulamaların çalışabilmesi
+için çoğu zaman diğer servislerle
+iletişim kurmaları gerekir.</p>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir web uygulamasında:</p>
+<ul>
+<li>Nginx</li>
+<li>Django</li>
+<li>PostgreSQL</li>
+<li>Redis</li>
+</ul>
+<p>farklı container'larda çalışabilir.</p>
+<div class="highlight"><pre><span></span><code>Internet
+    |
+  Nginx
+    |
+  Django
+   /  \
+Redis PostgreSQL
+</code></pre></div>
+<p>Bu container'ların birbirleriyle
+iletişim kurabilmesi Docker
+Networking ile sağlanabilir.</p>
+<hr />
+<h2 id="2-host-ve-container-fark">2. Host ve Container farkı</h2>
+<h3 id="host">Host</h3>
+<p>Docker'ın çalıştığı ana sistemdir.</p>
+<h3 id="container">Container</h3>
+<p>Uygulamanın izole bir ortamda
+çalıştırıldığı yapıdır.</p>
+<p>Bir host üzerinde birden fazla
+container çalışabilir.</p>
+<div class="highlight"><pre><span></span><code>Host Machine
+|
+|-- Container A
+|-- Container B
+|-- Container C
+</code></pre></div>
+<p>Container'lar kullanılan ağ
+modeline göre kendi IP adreslerine
+ve ağ arayüzlerine sahip olabilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>Host = Docker'ın çalıştığı sistem.</p>
+<p>Container = İzole uygulama ortamı.</p>
+</div>
+<hr />
+<h2 id="3-network-namespace">3. Network Namespace</h2>
+<p>Network Namespace, Linux
+üzerinde ağ kaynaklarının
+birbirinden izole edilmesini
+sağlayan mekanizmadır.</p>
+<p>Bir container kendi ağ ortamında
+şu kaynaklara sahip olabilir:</p>
+<ul>
+<li>Network Interface</li>
+<li>IP Address</li>
+<li>Routing Table</li>
+<li>Loopback Interface</li>
+</ul>
+<p>Bu nedenle iki farklı container
+aynı iç port numarasını
+kullanabilir.</p>
+<div class="highlight"><pre><span></span><code>Container A -&gt; Port 80
+
+Container B -&gt; Port 80
+</code></pre></div>
+<p>Ancak aynı host IP ve port
+kombinasyonunu aynı anda iki
+container için yayınlayamayız.</p>
+<hr />
+<h2 id="4-docker-network-turleri">4. Docker Network türleri</h2>
+<p>Docker farklı network driver
+seçenekleri sunar.</p>
+<table>
+<thead>
+<tr>
+<th>Network Driver</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bridge</td>
+<td>Aynı host üzerindeki container iletişimi</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Host ağ ortamını kullanma</td>
+</tr>
+<tr>
+<td>None</td>
+<td>Harici ağ bağlantısı olmadan çalışma</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>Farklı Docker host'ları arasında ağ</td>
+</tr>
+<tr>
+<td>Macvlan</td>
+<td>Container'ı fiziksel ağda ayrı cihaz gibi gösterme</td>
+</tr>
+<tr>
+<td>IPvlan</td>
+<td>IP tabanlı gelişmiş ağ bağlantısı</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Çalışma önceliği</p>
+<p>Başlangıç seviyesinde Bridge,
+Host ve None network türlerini
+iyi öğren.</p>
+<p>Overlay mantığını bil.</p>
+<p>Macvlan ve IPvlan ayrıntılarına
+şimdilik girmen gerekmez.</p>
+</div>
+<hr />
+<h2 id="5-bridge-network">5. Bridge Network</h2>
+<p>Bridge Network, Docker'ın
+yaygın olarak kullanılan ağ
+modelidir.</p>
+<p>Aynı Docker host üzerindeki
+container'ların sanal bir ağ
+üzerinden iletişim kurmasını sağlar.</p>
+<div class="highlight"><pre><span></span><code>Docker Host
+|
+|-- Virtual Bridge
+    |
+    |-- Container A
+    |-- Container B
+    |-- Container C
+</code></pre></div>
+<p>Container'lar bu ağ üzerinde
+IP adresleri alabilir.</p>
+<p>Örnek:</p>
+<div class="highlight"><pre><span></span><code>Container A: 172.18.0.2
+Container B: 172.18.0.3
+Container C: 172.18.0.4
+</code></pre></div>
+<p>IP adresleri örnektir ve
+ortama göre değişebilir.</p>
+<h3 id="default-bridge">Default Bridge</h3>
+<p>Docker Engine üzerinde
+network belirtilmeden
+container oluşturulduğunda
+genellikle varsayılan bridge
+ağı kullanılır.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="user-defined-bridge">User-Defined Bridge</h3>
+<p>Kullanıcının oluşturduğu
+özel bridge ağıdır.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>app-network
+</code></pre></div>
+<p>Container'ı bu ağa bağlamak:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web<span class="w"> </span>--network<span class="w"> </span>app-network<span class="w"> </span>nginx
+</code></pre></div>
+<p>User-defined bridge ağlarında
+container'lar birbirlerine
+isimleriyle erişebilir.</p>
+<div class="admonition success">
+<p class="admonition-title">DevOps için önemli</p>
+<p>Birden fazla container ile
+çalışırken user-defined bridge
+ağlarını tercih etmek genellikle
+daha kullanışlıdır.</p>
+</div>
+<hr />
+<h2 id="6-default-bridge-ve-user-defined-bridge">6. Default Bridge ve User-Defined Bridge</h2>
+<table>
+<thead>
+<tr>
+<th>Default Bridge</th>
+<th>User-Defined Bridge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker tarafından oluşturulur</td>
+<td>Kullanıcı tarafından oluşturulur</td>
+</tr>
+<tr>
+<td>Varsayılan ağdır</td>
+<td>Uygulamaya özel ağdır</td>
+</tr>
+<tr>
+<td>Otomatik isim çözümleme yoktur</td>
+<td>Container DNS desteği vardır</td>
+</tr>
+<tr>
+<td>Daha sınırlı izolasyon</td>
+<td>Uygulamaya özel izolasyon</td>
+</tr>
+</tbody>
+</table>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>Frontend Container
+        |
+   app-network
+        |
+Backend Container
+</code></pre></div>
+<p>Frontend, backend container'ına
+uygun network üzerinde ismiyle
+erişebilir.</p>
+<div class="highlight"><pre><span></span><code>http://backend:8000
+</code></pre></div>
+<p>IP adresini ezberlemeye
+gerek kalmaz.</p>
+<hr />
+<h2 id="7-host-network">7. Host Network</h2>
+<p>Host Network kullanıldığında
+container, Linux Docker Engine
+üzerinde host'un network
+namespace'ini paylaşır.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>nginx
+</code></pre></div>
+<h3 id="ozellikleri">Özellikleri</h3>
+<ul>
+<li>Ayrı container IP adresi kullanılmaz.</li>
+<li>Host ağ ortamı paylaşılır.</li>
+<li>Port mapping gerekmez.</li>
+<li>Ağ izolasyonu azalır.</li>
+<li>Port çakışması yaşanabilir.</li>
+</ul>
+<p>Örneğin Nginx container'ı
+80 portunda çalışıyorsa host
+üzerindeki başka bir servis
+aynı adres ve portu kullanamaz.</p>
+<div class="admonition warning">
+<p class="admonition-title">Docker Desktop</p>
+<p>Host networking davranışı
+işletim sistemine göre değişir.</p>
+<p>Docker Desktop 4.34 ve üzeri
+sürümlerde desteklenen host
+networking özelliğinin
+ayrıca etkinleştirilmesi
+gerekebilir.</p>
+</div>
+<hr />
+<h2 id="8-none-network">8. None Network</h2>
+<p>None Network, container'ın
+harici ağ bağlantısı olmadan
+çalıştırılmasını sağlar.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--network<span class="w"> </span>none<span class="w"> </span>alpine<span class="w"> </span>ip<span class="w"> </span>addr
+</code></pre></div>
+<p>Container içerisinde loopback
+arayüzü bulunabilir ancak
+normal dış ağ bağlantısı yoktur.</p>
+<h3 id="kullanm-alanlar">Kullanım alanları</h3>
+<ul>
+<li>Ağ erişimi gerektirmeyen işlemler.</li>
+<li>İzole veri işleme görevleri.</li>
+<li>Bazı güvenlik odaklı çalışmalar.</li>
+</ul>
+<hr />
+<h2 id="9-overlay-network">9. Overlay Network</h2>
+<p>Overlay Network, farklı Docker
+host'ları üzerinde çalışan
+container'ların ortak bir mantıksal
+ağ üzerinden iletişim kurmasını
+sağlayabilir.</p>
+<div class="highlight"><pre><span></span><code>Docker Host A       Docker Host B
+     |                    |
+ Container A          Container B
+     |                    |
+     +-- Overlay Network-+
+</code></pre></div>
+<p>Docker Swarm ortamlarında
+kullanılan önemli ağ
+modellerinden biridir.</p>
+<div class="admonition note">
+<p class="admonition-title">Kubernetes bağlantısı</p>
+<p>Kubernetes de farklı node'lar
+üzerindeki Pod'ların iletişim
+kurmasını sağlar.</p>
+<p>Ancak Kubernetes networking
+doğrudan Docker Overlay
+Network ile aynı şey değildir.</p>
+<p>Kubernetes ağ altyapısında
+CNI eklentileri kullanılır.</p>
+</div>
+<hr />
+<h2 id="10-docker-ip-addressing">10. Docker IP Addressing</h2>
+<p>Docker, oluşturulan ağlar
+içerisinde container'lara
+IP adresleri atayabilir.</p>
+<h3 id="network-listesini-goruntuleme">Network listesini görüntüleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls
+</code></pre></div>
+<h3 id="network-detaylarn-inceleme">Network detaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>bridge
+</code></pre></div>
+<h3 id="container-detaylarn-inceleme">Container detaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>inspect<span class="w"> </span>web
+</code></pre></div>
+<p>Container IP adresi,
+network bilgileri ve diğer
+yapılandırmalar incelenebilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Container IP adresleri
+yeniden oluşturma sırasında
+değişebilir.</p>
+<p>Uygulama bağlantılarında
+mümkün olduğunca servis
+isimlerini kullan.</p>
+</div>
+<hr />
+<h2 id="11-docker-dns">11. Docker DNS</h2>
+<p>Docker, user-defined network
+üzerindeki container'ların
+birbirlerini isimleriyle
+bulabilmesini sağlar.</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>backend -&gt; 172.18.0.2
+database -&gt; 172.18.0.3
+redis -&gt; 172.18.0.4
+</code></pre></div>
+<p>Backend uygulaması PostgreSQL'e
+şu adresle bağlanabilir:</p>
+<div class="highlight"><pre><span></span><code>database:5432
+</code></pre></div>
+<p>Redis bağlantısı:</p>
+<div class="highlight"><pre><span></span><code>redis:6379
+</code></pre></div>
+<p>Docker'ın embedded DNS
+mekanizması user-defined
+network'lerde isim çözümleme
+sağlar.</p>
+<p>Container içerisinde DNS
+yapılandırmasını incelemek:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>User-defined network üzerinde
+127.0.0.11 adresi Docker'ın
+embedded DNS sunucusu olarak
+görülebilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>Docker container'ları arasında
+iletişim kurarken sabit IP
+kullanmak yerine servis
+isimlerini tercih ederiz.</p>
+</div>
+<hr />
+<h2 id="12-port-mapping">12. Port Mapping</h2>
+<p>Port Mapping, host üzerindeki
+bir portun container portuna
+yönlendirilmesidir.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>nginx
+</code></pre></div>
+<p>Burada:</p>
+<div class="highlight"><pre><span></span><code>8080 -&gt; Host Port
+
+80 -&gt; Container Port
+</code></pre></div>
+<p>Kullanıcı tarayıcı üzerinden:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8080
+</code></pre></div>
+<p>adresine eriştiğinde istek
+container'ın 80 portuna
+yönlendirilir.</p>
+<div class="highlight"><pre><span></span><code>Browser
+   |
+Host:8080
+   |
+Container:80
+   |
+Nginx
+</code></pre></div>
+<h3 id="port-mapping-sozdizimi">Port mapping sözdizimi</h3>
+<div class="highlight"><pre><span></span><code>-p HOST_PORT:CONTAINER_PORT
+</code></pre></div>
+<h3 id="farkl-host-portlar">Farklı host portları</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web1<span class="w"> </span>-p<span class="w"> </span><span class="m">8081</span>:80<span class="w"> </span>nginx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web2<span class="w"> </span>-p<span class="w"> </span><span class="m">8082</span>:80<span class="w"> </span>nginx
+</code></pre></div>
+<p>Her iki container da kendi
+içerisinde 80 portunu kullanır.</p>
+<p>Ancak host portları farklıdır.</p>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Host Port</th>
+<th>Container Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>web1</td>
+<td>8081</td>
+<td>80</td>
+</tr>
+<tr>
+<td>web2</td>
+<td>8082</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13-port-publishing-ve-expose-fark">13. Port Publishing ve EXPOSE farkı</h2>
+<p>Dockerfile içerisinde:</p>
+<div class="highlight"><pre><span></span><code><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8000</span>
+</code></pre></div>
+<p>EXPOSE, uygulamanın hangi
+portta çalışmasının beklendiğini
+belirten bir metadata bilgisidir.</p>
+<p>Tek başına portu host
+üzerinde yayınlamaz.</p>
+<p>Port yayınlamak için:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>my-app
+</code></pre></div>
+<p>kullanılabilir.</p>
+<table>
+<thead>
+<tr>
+<th>EXPOSE</th>
+<th>Port Publishing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port hakkında bilgi verir</td>
+<td>Host üzerinden erişim sağlar</td>
+</tr>
+<tr>
+<td>Dockerfile içerisinde kullanılabilir</td>
+<td>docker run -p ile kullanılabilir</td>
+</tr>
+<tr>
+<td>Tek başına port yayınlamaz</td>
+<td>Port yönlendirmesi oluşturur</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>EXPOSE 8000 yazmak,
+uygulamanın otomatik olarak
+internete açılması anlamına
+gelmez.</p>
+</div>
+<hr />
+<h2 id="14-127001-ve-0000-fark">14. 127.0.0.1 ve 0.0.0.0 farkı</h2>
+<h3 id="127001">127.0.0.1</h3>
+<p>Loopback adresidir.</p>
+<p>Bir container içerisindeki
+127.0.0.1, o container'ın
+kendi ağ ortamını ifade eder.</p>
+<h3 id="0000">0.0.0.0</h3>
+<p>Bir uygulamanın tüm yerel
+IPv4 ağ arayüzlerinde
+dinlemesini belirtmek için
+kullanılabilir.</p>
+<h3 id="django-ornegi">Django örneği</h3>
+<p>Geliştirme ortamında:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">127</span>.0.0.1:8000
+</code></pre></div>
+<p>Uygulama yalnızca kendi
+loopback arayüzünde dinler.</p>
+<p>Docker içerisinde:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">0</span>.0.0.0:8000
+</code></pre></div>
+<p>Uygulama container'ın diğer
+ağ arayüzlerinden de gelen
+bağlantıları kabul edebilir.</p>
+<p>Production ortamında Gunicorn
+gibi uygun bir sunucu kullanılır.</p>
+<div class="highlight"><pre><span></span><code>gunicorn<span class="w"> </span>config.wsgi:application<span class="w"> </span>--bind<span class="w"> </span><span class="m">0</span>.0.0.0:8000
+</code></pre></div>
+<p>config yerine gerçek Django
+proje modülü kullanılmalıdır.</p>
+<div class="admonition danger">
+<p class="admonition-title">Sık yapılan hata</p>
+<p>Port mapping doğru olsa bile
+uygulama container içerisinde
+yalnızca 127.0.0.1 üzerinde
+dinliyorsa dışarıdan erişim
+sağlanamayabilir.</p>
+</div>
+<hr />
+<h2 id="15-container-icerisinde-localhost">15. Container içerisinde localhost</h2>
+<p>İki farklı container olduğunu
+düşünelim.</p>
+<div class="highlight"><pre><span></span><code>Container A: Django
+
+Container B: PostgreSQL
+</code></pre></div>
+<p>Django içerisinde şu bağlantı
+adresi kullanılıyor:</p>
+<div class="highlight"><pre><span></span><code>localhost:5432
+</code></pre></div>
+<p>Bu adres Django container'ının
+kendisini ifade eder.</p>
+<p>PostgreSQL farklı container'da
+çalıştığı için bağlantı
+başarısız olabilir.</p>
+<p>Doğru yaklaşım:</p>
+<div class="highlight"><pre><span></span><code>database:5432
+</code></pre></div>
+<p>Her iki container da uygun
+ortak network üzerinde
+bulunmalıdır.</p>
+<div class="admonition success">
+<p class="admonition-title">DevOps için çok önemli</p>
+<p>Container içerisindeki localhost,
+başka bir container veya host
+makine anlamına gelmez.</p>
+</div>
+<hr />
+<h2 id="16-containerdan-hosta-erisim">16. Container'dan Host'a erişim</h2>
+<p>Bazen container içerisindeki
+uygulamanın host makinede
+çalışan bir servise erişmesi
+gerekebilir.</p>
+<p>Docker Desktop ortamında:</p>
+<div class="highlight"><pre><span></span><code>host.docker.internal
+</code></pre></div>
+<p>adresinden yararlanılabilir.</p>
+<p>Örneğin host üzerinde
+8000 portunda çalışan API:</p>
+<div class="highlight"><pre><span></span><code>http://host.docker.internal:8000
+</code></pre></div>
+<p>Linux Docker Engine üzerinde
+gerekirse şu eşleme kullanılabilir:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--add-host<span class="o">=</span>host.docker.internal:host-gateway<span class="w"> </span>my-app
+</code></pre></div>
+<p>Host üzerindeki servisin uygun
+ağ arayüzünde dinlemesi ve
+firewall kurallarının bağlantıya
+izin vermesi gerekir.</p>
+<hr />
+<h2 id="17-docker-network-komutlar">17. Docker Network komutları</h2>
+<h3 id="aglar-listeleme">Ağları listeleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls
+</code></pre></div>
+<h3 id="yeni-ag-olusturma">Yeni ağ oluşturma</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>app-network
+</code></pre></div>
+<h3 id="ag-detaylarn-inceleme">Ağ detaylarını inceleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>app-network
+</code></pre></div>
+<h3 id="container-aga-baglama">Container'ı ağa bağlama</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>connect<span class="w"> </span>app-network<span class="w"> </span>web
+</code></pre></div>
+<h3 id="container-agdan-ayrma">Container'ı ağdan ayırma</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>disconnect<span class="w"> </span>app-network<span class="w"> </span>web
+</code></pre></div>
+<h3 id="kullanlmayan-ag-silme">Kullanılmayan ağı silme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>rm<span class="w"> </span>app-network
+</code></pre></div>
+<h3 id="kullanlmayan-aglar-temizleme">Kullanılmayan ağları temizleme</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>prune
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Dikkat</p>
+<p>Prune komutları kullanılmayan
+kaynakları silebilir.</p>
+<p>Production ortamında etkisini
+anlamadan çalıştırma.</p>
+</div>
+<hr />
+<h2 id="18-docker-subnet-ve-gateway">18. Docker Subnet ve Gateway</h2>
+<p>Docker network oluştururken
+özel subnet ve gateway
+belirlenebilir.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>--subnet<span class="w"> </span><span class="m">172</span>.25.0.0/24<span class="w"> </span>--gateway<span class="w"> </span><span class="m">172</span>.25.0.1<span class="w"> </span>custom-network
+</code></pre></div>
+<p>Bu örnekte:</p>
+<div class="highlight"><pre><span></span><code>Network: 172.25.0.0/24
+
+Gateway: 172.25.0.1
+</code></pre></div>
+<p>Container'lara bu ağdan
+IP adresleri atanabilir.</p>
+<h3 id="neden-onemlidir">Neden önemlidir?</h3>
+<ul>
+<li>Ağ segmentasyonu.</li>
+<li>IP adresi planlaması.</li>
+<li>VPN bağlantıları.</li>
+<li>Routing problemleri.</li>
+<li>Subnet çakışmalarını önleme.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Subnet çakışması</p>
+<p>Docker ağı ile şirket VPN ağı
+aynı IP aralığını kullanırsa
+routing problemleri yaşanabilir.</p>
+<p>Özel subnet belirlemeden önce
+mevcut ağları kontrol et.</p>
+</div>
+<hr />
+<h2 id="19-docker-ve-nat">19. Docker ve NAT</h2>
+<p>Bridge network üzerindeki
+container'lar, varsayılan Docker
+yapılandırmalarında NAT yardımıyla
+dış ağlara erişebilir.</p>
+<div class="highlight"><pre><span></span><code>Container Private IP
+         |
+     Docker Bridge
+         |
+      Host NAT
+         |
+       Internet
+</code></pre></div>
+<p>Container'ın dışarıya gönderdiği
+trafikte kaynak IP adresi
+host'un uygun ağ adresine
+çevrilebilir.</p>
+<p>Bu işlem IP Masquerading
+olarak da adlandırılır.</p>
+<p>Port Publishing işlemlerinde
+de NAT ve ilgili ağ yönlendirme
+mekanizmaları kullanılabilir.</p>
+<p>Docker Desktop gibi ortamlarda
+uygulama ayrıntıları farklı
+olabilir.</p>
+<hr />
+<h2 id="20-docker-compose-networking">20. Docker Compose Networking</h2>
+<p>Docker Compose, birden fazla
+container'ın birlikte
+yönetilmesini sağlar.</p>
+<p>Varsayılan olarak Compose
+projesine özel bir network
+oluşturulur.</p>
+<p>Servisler birbirlerine servis
+isimleriyle erişebilir.</p>
+<h3 id="ornek-composeyaml">Örnek compose.yaml</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-django-app</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8000:8000"</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database</span>
+<span class="w">      </span><span class="nt">DB_PORT</span><span class="p">:</span><span class="w"> </span><span class="s">"5432"</span>
+<span class="w">      </span><span class="nt">DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appdb</span>
+<span class="w">      </span><span class="nt">DB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appuser</span>
+<span class="w">      </span><span class="nt">DB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+
+<span class="w">  </span><span class="nt">database</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appdb</span>
+<span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appuser</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+</code></pre></div>
+<p>Backend, PostgreSQL'e
+şu adresle erişebilir:</p>
+<div class="highlight"><pre><span></span><code>database:5432
+</code></pre></div>
+<p>PostgreSQL portunu host
+üzerinde yayınlamak gerekmez.</p>
+<p>Bu örnek bir mimari şablondur.</p>
+<p>Çalışması için gerçek Django
+image'ı, veritabanı ayarları
+ve parola yapılandırması gerekir.</p>
+<hr />
+<h2 id="21-docker-compose-network-isolation">21. Docker Compose Network Isolation</h2>
+<p>Farklı uygulama katmanları
+ayrı network'lerde çalıştırılabilir.</p>
+<div class="highlight"><pre><span></span><code>Frontend Network
+       |
+     Nginx
+       |
+     Backend
+       |
+Database Network
+       |
+   PostgreSQL
+</code></pre></div>
+<h3 id="ornek-composeyaml_1">Örnek compose.yaml</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">nginx</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:80"</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
+
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-backend</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database-network</span>
+
+<span class="w">  </span><span class="nt">database</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+<span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database-network</span>
+
+<span class="nt">networks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">frontend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
+
+<span class="w">  </span><span class="nt">database-network</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
+<span class="w">    </span><span class="nt">internal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p>Bu mimaride:</p>
+<ul>
+<li>Nginx frontend ağına bağlıdır.</li>
+<li>Backend iki ağa da bağlıdır.</li>
+<li>PostgreSQL yalnızca database
+  ağına bağlıdır.</li>
+<li>PostgreSQL portu host üzerinde
+  yayınlanmamıştır.</li>
+<li>Database ağı harici bağlantılara
+  karşı izole edilmiştir.</li>
+</ul>
+<p>Nginx'in backend'e istek
+iletmesi için ayrıca reverse
+proxy yapılandırması gerekir.</p>
+<div class="admonition tip">
+<p class="admonition-title">Network Segmentation</p>
+<p>Her container'ın her
+container'a erişebilmesi
+gerekmez.</p>
+</div>
+<hr />
+<h2 id="22-docker-network-security">22. Docker Network Security</h2>
+<p>Docker ortamında ağ güvenliği
+için şu prensipler önemlidir:</p>
+<ul>
+<li>Gereksiz portları yayınlama.</li>
+<li>Uygulamaya özel network oluştur.</li>
+<li>Veritabanını internete açma.</li>
+<li>Container'ları ihtiyaçlarına
+  göre farklı ağlara ayır.</li>
+<li>Gereksiz host networking kullanma.</li>
+<li>Parolaları kaynak kodda saklama.</li>
+<li>TLS kullanılması gereken
+  bağlantıları koru.</li>
+</ul>
+<h3 id="guvensiz-olabilecek-ornek">Güvensiz olabilecek örnek</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">ports</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"5432:5432"</span>
+</code></pre></div>
+<p>Bu yapı PostgreSQL portunu
+varsayılan olarak host'un
+tüm uygun adreslerinde
+yayınlayabilir.</p>
+<h3 id="daha-kontrollu-yerel-erisim">Daha kontrollü yerel erişim</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">ports</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:5432:5432"</span>
+</code></pre></div>
+<p>Ancak yalnızca diğer
+container'ların veritabanına
+erişmesi gerekiyorsa port
+yayınlamamak daha uygundur.</p>
+<hr />
+<h2 id="23-depends_on-ve-health-check">23. depends_on ve Health Check</h2>
+<p>Docker Compose içerisinde
+depends_on, servislerin başlatılma
+sırasını yönetebilir.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database</span>
+</code></pre></div>
+<p>Ancak veritabanı container'ının
+başlatılmış olması, veritabanının
+bağlantı kabul etmeye hazır
+olduğu anlamına gelmez.</p>
+<h3 id="health-check-ornegi">Health Check örneği</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">database</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres:16</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">POSTGRES_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appuser</span>
+<span class="w">      </span><span class="nt">POSTGRES_DB</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">appdb</span>
+<span class="w">      </span><span class="nt">POSTGRES_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+<span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD-SHELL"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pg_isready</span><span class="nv"> </span><span class="s">-U</span><span class="nv"> </span><span class="s">appuser</span><span class="nv"> </span><span class="s">-d</span><span class="nv"> </span><span class="s">appdb"</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+<span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+
+<span class="w">  </span><span class="nt">backend</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-backend</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">database</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</code></pre></div>
+<p>Bu yapı backend'in başlatılmasını
+database health check sonucuna
+bağlayabilir.</p>
+<p>Uygulamanın daha sonra oluşabilecek
+bağlantı kesintilerine karşı da
+retry mekanizması bulunmalıdır.</p>
+<hr />
+<h2 id="24-docker-networking-troubleshooting">24. Docker Networking Troubleshooting</h2>
+<h3 id="senaryo-1">Senaryo 1</h3>
+<p>Container çalışıyor ancak
+tarayıcıdan erişilemiyor.</p>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Container gerçekten çalışıyor mu?</li>
+<li>Port mapping doğru mu?</li>
+<li>Uygulama doğru portta mı?</li>
+<li>Uygulama 0.0.0.0 üzerinde
+  dinliyor mu?</li>
+<li>Firewall bağlantıya izin veriyor mu?</li>
+</ul>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>port<span class="w"> </span>web
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>web
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>inspect<span class="w"> </span>web
+</code></pre></div>
+<hr />
+<h3 id="senaryo-2">Senaryo 2</h3>
+<p>Backend veritabanına bağlanamıyor.</p>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>DB_HOST doğru mu?</li>
+<li>localhost yanlış mı kullanılmış?</li>
+<li>Container'lar aynı network'te mi?</li>
+<li>Database servisi çalışıyor mu?</li>
+<li>Database bağlantıya hazır mı?</li>
+<li>Kullanıcı adı ve parola doğru mu?</li>
+</ul>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>database
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>ls
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>NETWORK_NAME
+</code></pre></div>
+<p>NETWORK_NAME yerine gerçek
+network adı yazılmalıdır.</p>
+<hr />
+<h3 id="senaryo-3">Senaryo 3</h3>
+<p>Container DNS çözümlemesi
+başarısız oluyor.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>cat<span class="w"> </span>/etc/resolv.conf
+</code></pre></div>
+<p>Container image'ında getent
+bulunuyorsa:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>backend<span class="w"> </span>getent<span class="w"> </span>hosts<span class="w"> </span>database
+</code></pre></div>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Servis adı doğru mu?</li>
+<li>Ortak network var mı?</li>
+<li>Hedef container mevcut mu?</li>
+<li>DNS yapılandırması doğru mu?</li>
+</ul>
+<hr />
+<h3 id="senaryo-4">Senaryo 4</h3>
+<p>Port already allocated hatası.</p>
+<p>Örnek hata:</p>
+<div class="highlight"><pre><span></span><code>Bind for 0.0.0.0:8080 failed:
+port is already allocated
+</code></pre></div>
+<p>Host üzerindeki 8080 portu
+başka bir işlem veya container
+tarafından kullanılıyor olabilir.</p>
+<p>Docker container'larını kontrol et:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+</code></pre></div>
+<p>Linux:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-ltnp
+</code></pre></div>
+<p>Windows PowerShell:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-NetTCPConnection</span> <span class="n">-LocalPort</span> <span class="n">8080</span>
+</code></pre></div>
+<p>Alternatif boş bir port kullan:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>web2<span class="w"> </span>-p<span class="w"> </span><span class="m">8081</span>:80<span class="w"> </span>nginx
+</code></pre></div>
+<hr />
+<h2 id="25-mini-lab-container-iletisimi">25. Mini Lab — Container İletişimi</h2>
+<h3 id="amac">Amaç</h3>
+<p>İki container'ın özel bir
+Docker ağı üzerinde isimleriyle
+iletişim kurmasını öğrenmek.</p>
+<p>Docker Desktop çalışıyor
+olmalıdır.</p>
+<h3 id="adm-1-network-olustur">Adım 1 — Network oluştur</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>create<span class="w"> </span>networking-lab
+</code></pre></div>
+<h3 id="adm-2-nginx-container-olustur">Adım 2 — Nginx container oluştur</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>lab-web<span class="w"> </span>--network<span class="w"> </span>networking-lab<span class="w"> </span>nginx:alpine
+</code></pre></div>
+<h3 id="adm-3-test-container-olustur">Adım 3 — Test container oluştur</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--network<span class="w"> </span>networking-lab<span class="w"> </span>alpine<span class="w"> </span>wget<span class="w"> </span>-qO-<span class="w"> </span>http://lab-web
+</code></pre></div>
+<p>Beklenen sonuç:</p>
+<p>Nginx'in varsayılan HTML
+sayfası terminalde görüntülenir.</p>
+<p>Burada lab-web isimli container'a
+IP adresi kullanmadan eriştik.</p>
+<h3 id="adm-4-network-detaylarn-incele">Adım 4 — Network detaylarını incele</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>inspect<span class="w"> </span>networking-lab
+</code></pre></div>
+<h3 id="adm-5-host-uzerinden-erisimi-dusun">Adım 5 — Host üzerinden erişimi düşün</h3>
+<p>Nginx container'ının portu
+host üzerinde yayınlanmadı.</p>
+<p>Bu nedenle localhost üzerinden
+doğrudan erişim sağlamak için
+ayrıca port yayınlama
+yapılandırması gerekir.</p>
+<h3 id="adm-6-laboratuvar-temizle">Adım 6 — Laboratuvarı temizle</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>lab-web
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>network<span class="w"> </span>rm<span class="w"> </span>networking-lab
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Lab kazanımları</p>
+<p>User-defined bridge network.</p>
+<p>Container DNS.</p>
+<p>Container-to-container iletişim.</p>
+<p>Port yayınlamadan servis erişimi.</p>
+</div>
+<hr />
+<h2 id="26-mini-lab-docker-compose-ve-dns">26. Mini Lab — Docker Compose ve DNS</h2>
+<h3 id="amac_1">Amaç</h3>
+<p>Docker Compose servislerinin
+birbirlerine servis isimleriyle
+erişmesini test etmek.</p>
+<h3 id="proje-yaps">Proje yapısı</h3>
+<div class="highlight"><pre><span></span><code>docker-network-lab/
+    compose.yaml
+</code></pre></div>
+<h3 id="composeyaml">compose.yaml</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">web</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nginx:alpine</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:80"</span>
+
+<span class="w">  </span><span class="nt">client</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alpine</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"sleep"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"3600"</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<h3 id="adm-1-servisleri-baslat">Adım 1 — Servisleri başlat</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<h3 id="adm-2-servisleri-kontrol-et">Adım 2 — Servisleri kontrol et</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>ps
+</code></pre></div>
+<h3 id="adm-3-container-dns-test-et">Adım 3 — Container DNS test et</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>nslookup<span class="w"> </span>web
+</code></pre></div>
+<h3 id="adm-4-http-baglantsn-test-et">Adım 4 — HTTP bağlantısını test et</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>wget<span class="w"> </span>-qO-<span class="w"> </span>http://web:80
+</code></pre></div>
+<h3 id="adm-5-host-uzerinden-test-et">Adım 5 — Host üzerinden test et</h3>
+<p>Windows PowerShell:</p>
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8080</span>
+</code></pre></div>
+<p>Linux:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8080
+</code></pre></div>
+<h3 id="adm-6-fark-anla">Adım 6 — Farkı anla</h3>
+<p>Container içerisinden:</p>
+<div class="highlight"><pre><span></span><code>http://web:80
+</code></pre></div>
+<p>Host makineden:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:8080
+</code></pre></div>
+<p>İki bağlantı da aynı Nginx
+servisine ulaşır.</p>
+<p>Ancak farklı ağ yolları
+kullanılır.</p>
+<h3 id="adm-7-temizle">Adım 7 — Temizle</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down
+</code></pre></div>
+<hr />
+<h2 id="27-sozlu-mulakat-sorular">27. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>Docker Networking nedir?</summary>
+<p>Container'ların birbirleriyle,
+host makineyle ve dış ağlarla
+iletişim kurmasını sağlayan
+ağ altyapısıdır.</p>
+</details>
+<details class="question">
+<summary>Bridge Network nedir?</summary>
+<p>Aynı Docker host üzerindeki
+container'ların sanal ağ
+üzerinden iletişim kurmasını
+sağlayan ağ modelidir.</p>
+</details>
+<details class="question">
+<summary>User-defined bridge avantajı nedir?</summary>
+<p>Uygulamaya özel ağ izolasyonu
+ve container isimleriyle
+otomatik DNS çözümleme sağlar.</p>
+</details>
+<details class="question">
+<summary>Host Network nedir?</summary>
+<p>Linux Docker Engine üzerinde
+container'ın host ağ ortamını
+paylaşmasıdır.</p>
+</details>
+<details class="question">
+<summary>None Network nedir?</summary>
+<p>Container'ın harici ağ
+bağlantısı olmadan çalışmasını
+sağlayan ağ modelidir.</p>
+</details>
+<details class="question">
+<summary>Overlay Network nedir?</summary>
+<p>Farklı Docker host'ları
+üzerindeki container'ların
+ortak mantıksal ağ üzerinden
+iletişim kurmasını sağlayabilir.</p>
+</details>
+<details class="question">
+<summary>docker run -p 8080:80 ne demektir?</summary>
+<p>Host üzerindeki 8080 portunun
+container içerisindeki 80
+portuna yönlendirilmesidir.</p>
+</details>
+<details class="question">
+<summary>EXPOSE portu dışarıya açar mı?</summary>
+<p>Hayır. EXPOSE tek başına
+host üzerinde port yayınlamaz.</p>
+</details>
+<details class="question">
+<summary>İki container aynı portta çalışabilir mi?</summary>
+<p>Evet. Ayrı ağ ortamlarında
+aynı container portunu
+kullanabilirler.</p>
+<p>Ancak aynı host IP ve port
+kombinasyonu iki kez
+yayınlanamaz.</p>
+</details>
+<details class="question">
+<summary>Container içerisinde localhost neyi ifade eder?</summary>
+<p>Normal izole ağ modelinde
+container'ın kendi ağ
+ortamını ifade eder.</p>
+</details>
+<details class="question">
+<summary>Django başka bir container'daki PostgreSQL'e nasıl bağlanır?</summary>
+<p>Ortak network üzerinde
+PostgreSQL servis adı ve
+5432 portu kullanılarak.</p>
+<p>Örnek: database:5432</p>
+</details>
+<details class="question">
+<summary>Container IP adresini sabit yazmak neden önerilmez?</summary>
+<p>Container yeniden oluşturulunca
+IP adresi değişebilir.</p>
+<p>Servis isimleri daha esnek
+bir bağlantı sağlar.</p>
+</details>
+<details class="question">
+<summary>Docker network listesini nasıl görüntülersin?</summary>
+<p>docker network ls</p>
+</details>
+<details class="question">
+<summary>Bir network'ün detaylarını nasıl incelersin?</summary>
+<p>docker network inspect NETWORK_NAME</p>
+</details>
+<details class="question">
+<summary>depends_on servisin hazır olduğunu garanti eder mi?</summary>
+<p>Basit depends_on kullanımı
+yalnızca başlatılma sırasını
+yönetir.</p>
+<p>Hazır olma durumunu beklemek
+için health check ve uygun
+condition kullanılabilir.</p>
+</details>
+<details class="question">
+<summary>Container çalışıyor ama erişilemiyor. Ne yaparsın?</summary>
+<p>Container durumunu, logları,
+port mapping'i, uygulamanın
+bind adresini, network ve
+firewall yapılandırmasını
+kontrol ederim.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bridge</td>
+<td>Aynı host üzerindeki sanal ağ</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Host ağ ortamını paylaşma</td>
+</tr>
+<tr>
+<td>None</td>
+<td>Harici ağ bağlantısı olmaması</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>Farklı host'lar arasında ağ</td>
+</tr>
+<tr>
+<td>Docker DNS</td>
+<td>Container isim çözümleme</td>
+</tr>
+<tr>
+<td>Port Mapping</td>
+<td>Host ve container port eşleme</td>
+</tr>
+<tr>
+<td>EXPOSE</td>
+<td>Container port metadata bilgisi</td>
+</tr>
+<tr>
+<td>Network Namespace</td>
+<td>Ağ kaynaklarının izolasyonu</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>IP adresi çevirisi</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Diğer ağlara erişim noktası</td>
+</tr>
+<tr>
+<td>localhost</td>
+<td>Kendi ağ ortamı</td>
+</tr>
+<tr>
+<td>0.0.0.0</td>
+<td>Tüm yerel IPv4 arayüzlerinde dinleme</td>
+</tr>
+<tr>
+<td>host.docker.internal</td>
+<td>Container'dan host'a erişim adı</td>
+</tr>
+<tr>
+<td>Health Check</td>
+<td>Servis sağlık kontrolü</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>docker network ls</td>
+<td>Ağları listeleme</td>
+</tr>
+<tr>
+<td>docker network create</td>
+<td>Ağ oluşturma</td>
+</tr>
+<tr>
+<td>docker network inspect</td>
+<td>Ağ detayları</td>
+</tr>
+<tr>
+<td>docker network connect</td>
+<td>Container'ı ağa bağlama</td>
+</tr>
+<tr>
+<td>docker network disconnect</td>
+<td>Container'ı ağdan ayırma</td>
+</tr>
+<tr>
+<td>docker network rm</td>
+<td>Ağ silme</td>
+</tr>
+<tr>
+<td>docker inspect</td>
+<td>Container detayları</td>
+</tr>
+<tr>
+<td>docker port</td>
+<td>Port eşlemeleri</td>
+</tr>
+<tr>
+<td>docker logs</td>
+<td>Container logları</td>
+</tr>
+<tr>
+<td>docker exec</td>
+<td>Container içerisinde komut çalıştırma</td>
+</tr>
+<tr>
+<td>docker compose ps</td>
+<td>Servis durumları</td>
+</tr>
+<tr>
+<td>docker compose logs</td>
+<td>Servis logları</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>Bridge Network.</p>
+<p>User-defined Network.</p>
+<p>Docker DNS.</p>
+<p>Port Mapping.</p>
+<p>EXPOSE ve Port Publishing farkı.</p>
+<p>localhost ve 0.0.0.0 farkı.</p>
+<p>Docker Compose Networking.</p>
+<p>Network Isolation.</p>
+<p>Health Check.</p>
+<p>Docker Networking Troubleshooting.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3342 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kişisel teknik notlar ve hızlı tekrar kütüphanem">
+      
+      
+        <meta name="author" content="Zülbiye Nur Göç">
+      
+      
+      
+        <link rel="prev" href="../tcp-udp/">
+      
+      
+        <link rel="next" href="../dns/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Application Protocols - Network Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#application-protocols" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Network Notes" class="md-header__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Network Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Application Protocols
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Network Notes" class="md-nav__button md-logo" aria-label="Network Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Network Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-temelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-cihazlari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ag-modelleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSI & TCP/IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ip-adresleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Addressing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subnetting & CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP & UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Protocols
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-application-layer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Application Layer nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-http-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. HTTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. HTTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-http-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HTTP Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. HTTP Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-http-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HTTP Status Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. HTTP Status Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemli-http-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemli HTTP kodları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu-502-bad-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu: 502 Bad Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu-504-gateway-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu: 504 Gateway Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-http-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. HTTP Headers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. HTTP Headers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-https-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. HTTPS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. HTTPS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-tls-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. TLS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. TLS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssl-ve-tls-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSL ve TLS arasındaki fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-certificate-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Certificate nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ca-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CA nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tls-termination-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. TLS Termination nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. TLS Termination nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ssh-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. SSH nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. SSH nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-key-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH Key Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-ssh-port-forwarding-ssh-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. SSH Port Forwarding (SSH Tunnel)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. SSH Port Forwarding (SSH Tunnel)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-dns-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. DNS nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-dhcp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. DHCP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. DHCP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dora-sureci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DORA süreci
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ftp-sftp-ve-scp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. FTP, SFTP ve SCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. FTP, SFTP ve SCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ftp-file-transfer-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTP (File Transfer Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sftp-ssh-file-transfer-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFTP (SSH File Transfer Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scp-secure-copy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCP (Secure Copy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ntp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. NTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. NTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-smtp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. SMTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. SMTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-health-check-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Health Check nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Health Check nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-mini-lab-http-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Mini Lab — HTTP Status Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Mini Lab — HTTP Status Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-test-klasoru-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1: Test klasörü oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-http-server-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2: HTTP server başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-yeni-terminal-ac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3: Yeni terminal aç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-olmayan-dosyay-iste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4: Olmayan dosyayı iste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-yalnzca-header-bilgilerini-al" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5: Yalnızca header bilgilerini al
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-baglant-ayrntlarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6: Bağlantı ayrıntılarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ports & Network Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing-nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxy-load-balancer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxy & Load Balancer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux & DevOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-application-layer-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Application Layer nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-http-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. HTTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. HTTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-http-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HTTP Methods
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. HTTP Methods">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-http-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HTTP Status Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. HTTP Status Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemli-http-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemli HTTP kodları
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu-502-bad-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu: 502 Bad Gateway
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu-504-gateway-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu: 504 Gateway Timeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-http-headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. HTTP Headers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. HTTP Headers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-https-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. HTTPS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. HTTPS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-tls-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. TLS nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. TLS nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssl-ve-tls-arasndaki-fark" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSL ve TLS arasındaki fark
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-certificate-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Certificate nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ca-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CA nedir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tls-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS Handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tls-termination-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. TLS Termination nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. TLS Termination nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ssh-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. SSH nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. SSH nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-key-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH Key Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-ssh-port-forwarding-ssh-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. SSH Port Forwarding (SSH Tunnel)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. SSH Port Forwarding (SSH Tunnel)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-dns-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. DNS nedir?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-dhcp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. DHCP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. DHCP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dora-sureci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DORA süreci
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-hayat-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek hayat örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-onemi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için önemi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-ftp-sftp-ve-scp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. FTP, SFTP ve SCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. FTP, SFTP ve SCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ftp-file-transfer-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FTP (File Transfer Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sftp-ssh-file-transfer-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFTP (SSH File Transfer Protocol)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scp-secure-copy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCP (Secure Copy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ntp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. NTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. NTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-icin-neden-onemlidir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps için neden önemlidir?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gercek-devops-senaryosu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gerçek DevOps senaryosu
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-smtp-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. SMTP nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. SMTP nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-health-check-nedir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Health Check nedir?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Health Check nedir?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#devops-ornegi_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevOps örneği
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-mini-lab-http-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Mini Lab — HTTP Status Codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Mini Lab — HTTP Status Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adm-1-test-klasoru-olustur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1: Test klasörü oluştur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-2-http-server-baslat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2: HTTP server başlat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-3-yeni-terminal-ac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 3: Yeni terminal aç
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-4-olmayan-dosyay-iste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4: Olmayan dosyayı iste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-5-yalnzca-header-bilgilerini-al" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5: Yalnızca header bilgilerini al
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adm-6-baglant-ayrntlarn-incele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 6: Bağlantı ayrıntılarını incele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-sozlu-mulakat-sorular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Sözlü Mülakat Soruları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-reference-hap-bilgiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Reference — Hap Bilgiler
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="application-protocols">Application Protocols</h1>
+<h2 id="1-application-layer-nedir">1. Application Layer nedir?</h2>
+<p>Application Layer, OSI modelinin 7. katmanıdır.</p>
+<p>Uygulamaların ağ üzerinden iletişim kurabilmesi
+için gerekli protokolleri içerir.</p>
+<p>Örneğin:</p>
+<ul>
+<li>Web sitesine erişmek: HTTP / HTTPS</li>
+<li>Sunucuya uzaktan bağlanmak: SSH</li>
+<li>Alan adını IP adresine çevirmek: DNS</li>
+<li>Otomatik IP adresi almak: DHCP</li>
+<li>Dosya aktarmak: SFTP / SCP</li>
+<li>Sistem saatini eşitlemek: NTP</li>
+</ul>
+<p>Bir DevOps mühendisi bu protokollerin çalışma
+mantığını ve hangi durumlarda kullanıldığını
+bilmelidir.</p>
+<hr />
+<h2 id="2-http-nedir">2. HTTP nedir?</h2>
+<p>HTTP (Hypertext Transfer Protocol),
+client ve server arasında web kaynaklarının
+aktarılmasını sağlayan bir uygulama katmanı
+protokolüdür.</p>
+<p>Varsayılan port: 80</p>
+<p>HTTP, Request-Response mantığıyla çalışır.</p>
+<ul>
+<li>Client bir istek gönderir.</li>
+<li>Server isteği işler.</li>
+<li>Server bir cevap döndürür.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Client (Browser)
+       |
+       | HTTP Request
+       v
+    Web Server
+       |
+       | HTTP Response
+       v
+Client (Browser)
+</code></pre></div>
+<h3 id="gercek-hayat-ornegi">Gerçek hayat örneği</h3>
+<p>Bir restoranda yemek siparişi verdiğimizi
+düşünelim.</p>
+<ul>
+<li>Müşteri: Client</li>
+<li>Sipariş: Request</li>
+<li>Mutfak: Server</li>
+<li>Gelen yemek: Response</li>
+</ul>
+<p>HTTP iletişimi de buna benzer.</p>
+<h3 id="devops-ornegi">DevOps örneği</h3>
+<p>Bir Django uygulamasının çalışıp çalışmadığını
+terminal üzerinden kontrol edebiliriz.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8000
+</code></pre></div>
+<p>Sunucudan gelen HTTP yanıtını görürüz.</p>
+<p>HTTP başlıklarını da görmek için:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:8000
+</code></pre></div>
+<p>Bağlantı ayrıntılarını görmek için:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://localhost:8000
+</code></pre></div>
+<hr />
+<h2 id="3-http-methods">3. HTTP Methods</h2>
+<p>HTTP metotları, client'ın server üzerinde
+hangi işlemi yapmak istediğini belirtir.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>Veri almak</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Veri göndermek / işlem başlatmak</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Kaynağı tamamen güncellemek</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>Kaynağı kısmen güncellemek</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Kaynağı silmek</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>Yanıt başlıklarını almak</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>İletişim seçeneklerini öğrenmek</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-hayat-ornegi_1">Gerçek hayat örneği</h3>
+<p>Bir film öneri uygulamasında:</p>
+<div class="highlight"><pre><span></span><code>GET    /api/films
+POST   /api/films
+PUT    /api/films/5
+PATCH  /api/films/5
+DELETE /api/films/5
+</code></pre></div>
+<ul>
+<li>GET: Filmleri listele.</li>
+<li>POST: Yeni film ekle.</li>
+<li>PUT: Film kaydını tamamen güncelle.</li>
+<li>PATCH: Film kaydının bir bölümünü güncelle.</li>
+<li>DELETE: Filmi sil.</li>
+</ul>
+<h3 id="devops-icin-onemi">DevOps için önemi</h3>
+<p>API testlerinde, health check işlemlerinde
+ve uygulama hatalarını incelerken HTTP
+metotlarıyla karşılaşırız.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>http://localhost:8000/api/films
+</code></pre></div>
+<p>Bu komut, ilgili endpoint mevcutsa
+film listesini istemek için kullanılır.</p>
+<hr />
+<h2 id="4-http-status-codes">4. HTTP Status Codes</h2>
+<p>HTTP Status Code, server'ın client'a
+gönderdiği işlemin sonucunu belirten
+sayısal koddur.</p>
+<table>
+<thead>
+<tr>
+<th>Kod grubu</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1xx</td>
+<td>Bilgilendirme</td>
+</tr>
+<tr>
+<td>2xx</td>
+<td>Başarılı</td>
+</tr>
+<tr>
+<td>3xx</td>
+<td>Yönlendirme</td>
+</tr>
+<tr>
+<td>4xx</td>
+<td>Client tarafıyla ilişkili hata</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>Server tarafıyla ilişkili hata</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-icin-onemli-http-kodlar">DevOps için önemli HTTP kodları</h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 OK</td>
+<td>İstek başarılı</td>
+</tr>
+<tr>
+<td>201 Created</td>
+<td>Kaynak oluşturuldu</td>
+</tr>
+<tr>
+<td>204 No Content</td>
+<td>Başarılı, yanıt gövdesi yok</td>
+</tr>
+<tr>
+<td>301 Moved Permanently</td>
+<td>Kalıcı yönlendirme</td>
+</tr>
+<tr>
+<td>302 Found</td>
+<td>Geçici yönlendirme</td>
+</tr>
+<tr>
+<td>400 Bad Request</td>
+<td>Geçersiz istek</td>
+</tr>
+<tr>
+<td>401 Unauthorized</td>
+<td>Kimlik doğrulama gerekli veya geçersiz</td>
+</tr>
+<tr>
+<td>403 Forbidden</td>
+<td>Erişim reddedildi</td>
+</tr>
+<tr>
+<td>404 Not Found</td>
+<td>Kaynak bulunamadı</td>
+</tr>
+<tr>
+<td>429 Too Many Requests</td>
+<td>Çok fazla istek</td>
+</tr>
+<tr>
+<td>500 Internal Server Error</td>
+<td>Sunucu içi hata</td>
+</tr>
+<tr>
+<td>502 Bad Gateway</td>
+<td>Upstream sunucudan geçersiz yanıt</td>
+</tr>
+<tr>
+<td>503 Service Unavailable</td>
+<td>Servis kullanılamıyor</td>
+</tr>
+<tr>
+<td>504 Gateway Timeout</td>
+<td>Upstream zamanında yanıt vermedi</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gercek-devops-senaryosu-502-bad-gateway">Gerçek DevOps senaryosu: 502 Bad Gateway</h3>
+<p>Bir Django uygulamasının önünde Nginx
+çalıştığını düşünelim.</p>
+<div class="highlight"><pre><span></span><code>User
+  |
+  v
+Nginx
+  |
+  v
+Django Backend
+</code></pre></div>
+<p>Django uygulaması durmuşsa veya Nginx
+yanlış backend portuna bağlanıyorsa
+kullanıcı 502 hatası alabilir.</p>
+<p>Kontrol edilecekler:</p>
+<ul>
+<li>Backend çalışıyor mu?</li>
+<li>Backend doğru portta dinliyor mu?</li>
+<li>Nginx yapılandırması doğru mu?</li>
+<li>Container çalışıyor mu?</li>
+<li>Uygulama loglarında hata var mı?</li>
+</ul>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+sudo<span class="w"> </span>ss<span class="w"> </span>-lntp
+docker<span class="w"> </span>ps
+docker<span class="w"> </span>logs<span class="w"> </span>container_name
+</code></pre></div>
+<h3 id="gercek-devops-senaryosu-504-gateway-timeout">Gerçek DevOps senaryosu: 504 Gateway Timeout</h3>
+<p>Nginx, backend uygulamasına istek gönderiyor
+ancak zamanında cevap alamıyor.</p>
+<p>Olası nedenler:</p>
+<ul>
+<li>Yavaş veritabanı sorguları.</li>
+<li>Aşırı sunucu yükü.</li>
+<li>Backend uygulamasının takılması.</li>
+<li>Ağ bağlantısı problemleri.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Mülakat bilgisi</p>
+<p>502: Gateway, upstream ile geçerli
+bir iletişim kuramadı.</p>
+<p>504: Gateway, upstream'den zamanında
+cevap alamadı.</p>
+</div>
+<hr />
+<h2 id="5-http-headers">5. HTTP Headers</h2>
+<p>HTTP Headers, istek ve yanıt hakkında
+ek bilgiler taşıyan alanlardır.</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content-Type</td>
+<td>Verinin formatını belirtir</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Kimlik doğrulama bilgisi taşır</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Hedef alan adını belirtir</td>
+</tr>
+<tr>
+<td>User-Agent</td>
+<td>Client hakkında bilgi verir</td>
+</tr>
+<tr>
+<td>Cache-Control</td>
+<td>Önbellek davranışını belirler</td>
+</tr>
+<tr>
+<td>Cookie</td>
+<td>Client'ın cookie bilgilerini taşır</td>
+</tr>
+<tr>
+<td>Set-Cookie</td>
+<td>Server'ın cookie oluşturmasını sağlar</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Yönlendirme adresini belirtir</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-ornegi_1">DevOps örneği</h3>
+<p>Bir API, JSON formatında veri bekliyor.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/api/films<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"name":"Interstellar"}'</span>
+</code></pre></div>
+<p>Bu örnekte Content-Type başlığı,
+gönderilen verinin JSON olduğunu belirtir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Authorization header içerisindeki token
+ve kimlik doğrulama bilgileri GitHub'a
+veya herkese açık loglara yazılmamalıdır.</p>
+</div>
+<hr />
+<h2 id="6-https-nedir">6. HTTPS nedir?</h2>
+<p>HTTPS (Hypertext Transfer Protocol Secure),
+HTTP iletişiminin TLS ile korunmuş halidir.</p>
+<p>Varsayılan port: 443</p>
+<p>HTTPS sayesinde:</p>
+<ul>
+<li>Veriler şifrelenir.</li>
+<li>Verilerin değiştirilmesine karşı koruma sağlanır.</li>
+<li>Sunucunun kimliği doğrulanabilir.</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_2">Gerçek hayat örneği</h3>
+<p>HTTP, açık bir kartpostal göndermek gibidir.</p>
+<p>HTTPS ise mesajı, yalnızca ilgili tarafların
+okuyabileceği korumalı bir zarfla göndermeye
+benzer.</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>HTTP</th>
+<th>HTTPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Varsayılan port</td>
+<td>80</td>
+<td>443</td>
+</tr>
+<tr>
+<td>Şifreleme</td>
+<td>Yok</td>
+<td>Var</td>
+</tr>
+<tr>
+<td>Veri bütünlüğü koruması</td>
+<td>Yok</td>
+<td>Var</td>
+</tr>
+<tr>
+<td>Sunucu kimlik doğrulaması</td>
+<td>Yok</td>
+<td>TLS sertifikasıyla</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Transport Protocol</p>
+<p>HTTP/1.1 ve HTTP/2 genellikle TCP kullanır.</p>
+<p>HTTP/3 ise UDP üzerinde çalışan
+QUIC protokolünü kullanır.</p>
+</div>
+<hr />
+<h2 id="7-tls-nedir">7. TLS nedir?</h2>
+<p>TLS (Transport Layer Security),
+ağ üzerinden gerçekleşen iletişimi
+koruyan bir güvenlik protokolüdür.</p>
+<p>TLS üç temel özellik sağlar:</p>
+<ul>
+<li>Confidentiality: Gizlilik.</li>
+<li>Integrity: Veri bütünlüğü.</li>
+<li>Authentication: Kimlik doğrulama.</li>
+</ul>
+<h3 id="ssl-ve-tls-arasndaki-fark">SSL ve TLS arasındaki fark</h3>
+<p>SSL, TLS'in eski öncülüdür.</p>
+<p>Günümüzde güvenli bağlantılar için
+TLS 1.2 ve TLS 1.3 kullanılır.</p>
+<p>SSL sertifikası ifadesi yaygın olarak
+kullanılsa da modern sistemlerde
+iletişim TLS ile korunur.</p>
+<h3 id="tls-certificate-nedir">TLS Certificate nedir?</h3>
+<p>Sunucunun kimliğinin doğrulanmasına
+yardımcı olan dijital sertifikadır.</p>
+<p>Bir sertifikada şu bilgiler bulunabilir:</p>
+<ul>
+<li>Alan adları.</li>
+<li>Geçerlilik başlangıç ve bitiş tarihi.</li>
+<li>Sertifikayı imzalayan kuruluş.</li>
+<li>Public key.</li>
+</ul>
+<h3 id="ca-nedir">CA nedir?</h3>
+<p>CA (Certificate Authority),
+dijital sertifikaları imzalayan
+sertifika otoritesidir.</p>
+<p>Örnek: Let's Encrypt.</p>
+<h3 id="tls-handshake">TLS Handshake</h3>
+<p>Basitleştirilmiş çalışma mantığı:</p>
+<div class="highlight"><pre><span></span><code>Client                 Server
+   |                      |
+   | ---- ClientHello --&gt; |
+   |                      |
+   | &lt;-- ServerHello ---- |
+   | &lt;-- Certificate ---- |
+   |                      |
+   | Kimlik doğrulama ve  |
+   | anahtar oluşturma    |
+   |                      |
+   | &lt;== Encrypted Data =&gt;|
+</code></pre></div>
+<p>Bu gösterim TLS bağlantısının genel
+mantığını anlatır. Mesajların ayrıntıları
+TLS sürümüne göre değişebilir.</p>
+<h3 id="devops-ornegi_2">DevOps örneği</h3>
+<p>Bir web sitesinin sertifikasının süresi
+dolduğunda kullanıcılar güvenlik uyarısıyla
+karşılaşabilir.</p>
+<p>Uygulama çalışıyor olsa bile HTTPS
+bağlantısı başarısız olabilir.</p>
+<p>Sertifikayı incelemek için:</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>example.com
+</code></pre></div>
+<p>Sertifika tarihlerini görmek için:</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-servername<span class="w"> </span>example.com<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-dates
+</code></pre></div>
+<p>Bu komutlar Linux veya WSL ortamında
+OpenSSL kuruluysa kullanılabilir.</p>
+<div class="admonition tip">
+<p class="admonition-title">DevOps için önemi</p>
+<p>TLS sertifikalarının süresini izlemek,
+yenileme işlemlerini otomatikleştirmek
+ve HTTPS hatalarını çözmek önemlidir.</p>
+</div>
+<hr />
+<h2 id="8-tls-termination-nedir">8. TLS Termination nedir?</h2>
+<p>TLS Termination, şifreli bağlantının
+bir proxy veya load balancer üzerinde
+sonlandırılmasıdır.</p>
+<div class="highlight"><pre><span></span><code>User
+  |
+  | HTTPS :443
+  v
+Nginx / Load Balancer
+  |
+  | HTTP :8000
+  v
+Backend Application
+</code></pre></div>
+<p>Bu örnekte Nginx, HTTPS bağlantısını
+karşılar ve backend'e HTTP isteği gönderir.</p>
+<h3 id="devops-icin-onemi_1">DevOps için önemi</h3>
+<ul>
+<li>Sertifikalar merkezi olarak yönetilebilir.</li>
+<li>Backend uygulamalarının yapılandırması
+  sadeleşebilir.</li>
+<li>Birden fazla uygulama aynı proxy
+  üzerinden yayınlanabilir.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Güvenlik</p>
+<p>Proxy ile backend arasındaki trafiğin
+HTTP olması, bu bölümün şifrelenmediği
+anlamına gelir.</p>
+<p>Güvenlik gereksinimlerine göre backend
+bağlantısında da TLS kullanılmalıdır.</p>
+</div>
+<hr />
+<h2 id="9-ssh-nedir">9. SSH nedir?</h2>
+<p>SSH (Secure Shell), uzak sistemlere
+güvenli şekilde bağlanmayı sağlayan
+bir ağ protokolüdür.</p>
+<p>Varsayılan port: 22/TCP</p>
+<p>SSH ile:</p>
+<ul>
+<li>Linux sunucularına bağlanabiliriz.</li>
+<li>Uzak sunucuda komut çalıştırabiliriz.</li>
+<li>Sistem yönetimi yapabiliriz.</li>
+<li>Dosya aktarabiliriz.</li>
+<li>Deployment işlemleri gerçekleştirebiliriz.</li>
+</ul>
+<h3 id="gercek-devops-senaryosu">Gerçek DevOps senaryosu</h3>
+<p>AWS üzerinde bir Linux sunucumuz var.</p>
+<p>Kendi bilgisayarımızdan bu sunucuya
+bağlanmak istiyoruz.</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>ubuntu@192.168.1.10
+</code></pre></div>
+<p>Bağlantı kurulduktan sonra yazdığımız
+komutlar uzak sunucu üzerinde çalışır.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+df<span class="w"> </span>-h
+free<span class="w"> </span>-h
+</code></pre></div>
+<ul>
+<li>docker ps: Çalışan container'lar.</li>
+<li>df -h: Disk kullanımı.</li>
+<li>free -h: Bellek kullanımı.</li>
+</ul>
+<h3 id="ssh-key-authentication">SSH Key Authentication</h3>
+<p>SSH bağlantısında parola yerine
+anahtar tabanlı kimlik doğrulama
+kullanılabilir.</p>
+<p>İki anahtar bulunur:</p>
+<ul>
+<li>Public Key: Açık anahtar.</li>
+<li>Private Key: Özel anahtar.</li>
+</ul>
+<p>Anahtar oluşturmak için:</p>
+<div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519
+</code></pre></div>
+<p>Public key'i sunucuya eklemek için:</p>
+<div class="highlight"><pre><span></span><code>ssh-copy-id<span class="w"> </span>user@192.168.1.10
+</code></pre></div>
+<p>Belirli bir private key ile bağlanmak için:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_ed25519<span class="w"> </span>user@192.168.1.10
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Çok önemli</p>
+<p>Private key kimseyle paylaşılmaz.</p>
+<p>GitHub'a yüklenmez.</p>
+<p>Public key ise erişim yetkisi
+tanımlanacak sunucuya eklenebilir.</p>
+</div>
+<hr />
+<h2 id="10-ssh-port-forwarding-ssh-tunnel">10. SSH Port Forwarding (SSH Tunnel)</h2>
+<p>SSH üzerinden şifreli bir tünel
+oluşturulabilir.</p>
+<h3 id="gercek-devops-senaryosu_1">Gerçek DevOps senaryosu</h3>
+<p>Bir PostgreSQL veritabanı internete
+açık değil.</p>
+<p>Veritabanına doğrudan erişemiyoruz
+ancak SSH sunucusuna erişimimiz var.</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-N<span class="w"> </span>-L<span class="w"> </span><span class="m">15432</span>:127.0.0.1:5432<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>user@192.168.1.10
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Local Computer
+127.0.0.1:15432
+       |
+       | SSH Tunnel
+       v
+Remote Server
+127.0.0.1:5432
+       |
+   PostgreSQL
+</code></pre></div>
+<p>Bu örnekte PostgreSQL, SSH sunucusunun
+üzerinde çalışmaktadır.</p>
+<p>Kendi bilgisayarımızdaki 15432 portuna
+bağlandığımızda trafik SSH tüneli
+üzerinden veritabanına ulaşır.</p>
+<p>Bu yöntem, veritabanını doğrudan
+internete açmadan erişim sağlayabilir.</p>
+<hr />
+<h2 id="11-dns-nedir">11. DNS nedir?</h2>
+<p>DNS (Domain Name System), alan adlarıyla
+ilişkili IP adreslerini ve diğer DNS
+kayıtlarını çözümleyen sistemdir.</p>
+<p>Port: 53/TCP ve 53/UDP</p>
+<p>Örneğin:</p>
+<div class="highlight"><pre><span></span><code>example.com
+     |
+     v
+DNS Resolution
+     |
+     v
+IP Address
+</code></pre></div>
+<p>DevOps'ta DNS şu alanlarda önemlidir:</p>
+<ul>
+<li>Domain yapılandırması.</li>
+<li>Cloud servisleri.</li>
+<li>Docker container iletişimi.</li>
+<li>Kubernetes service discovery.</li>
+<li>Load balancing.</li>
+<li>Uygulama bağlantı hataları.</li>
+</ul>
+<p>DNS konusunu ayrı bir bölümde
+detaylı olarak inceleyeceğiz.</p>
+<hr />
+<h2 id="12-dhcp-nedir">12. DHCP nedir?</h2>
+<p>DHCP (Dynamic Host Configuration Protocol),
+cihazlara otomatik olarak ağ yapılandırması
+sağlayan bir protokoldür.</p>
+<p>IPv4 için:</p>
+<ul>
+<li>DHCP Server: UDP 67</li>
+<li>DHCP Client: UDP 68</li>
+</ul>
+<p>DHCP ile cihazlara şu bilgiler verilebilir:</p>
+<ul>
+<li>IP Address.</li>
+<li>Subnet Mask.</li>
+<li>Default Gateway.</li>
+<li>DNS Server.</li>
+</ul>
+<h3 id="dora-sureci">DORA süreci</h3>
+<p>DHCP'nin yaygın ilk adres alma süreci:</p>
+<div class="highlight"><pre><span></span><code>D - Discover
+O - Offer
+R - Request
+A - Acknowledge
+</code></pre></div>
+<ul>
+<li>Discover: Client DHCP server arar.</li>
+<li>Offer: Server IP adresi teklif eder.</li>
+<li>Request: Client teklifi ister.</li>
+<li>Acknowledge: Server isteği onaylar.</li>
+</ul>
+<h3 id="gercek-hayat-ornegi_3">Gerçek hayat örneği</h3>
+<p>Telefonumuzla bir Wi-Fi ağına bağlandığımızda
+IP adresini genellikle elle girmeyiz.</p>
+<p>DHCP gerekli ağ bilgilerini otomatik
+olarak sağlar.</p>
+<h3 id="devops-icin-onemi_2">DevOps için önemi</h3>
+<ul>
+<li>Virtual Machine ağ yapılandırması.</li>
+<li>Cloud instance ağ ayarları.</li>
+<li>Otomatik IP adresleme.</li>
+<li>Ağ bağlantısı sorunları.</li>
+</ul>
+<hr />
+<h2 id="13-ftp-sftp-ve-scp">13. FTP, SFTP ve SCP</h2>
+<h3 id="ftp-file-transfer-protocol">FTP (File Transfer Protocol)</h3>
+<p>Dosya aktarımı için kullanılan eski
+bir protokoldür.</p>
+<p>Kontrol bağlantısı: TCP 21</p>
+<p>Veri aktarımı için ayrı bağlantılar
+kullanabilir.</p>
+<p>Standart FTP iletişimi şifrelenmez.</p>
+<h3 id="sftp-ssh-file-transfer-protocol">SFTP (SSH File Transfer Protocol)</h3>
+<p>SSH üzerinden güvenli dosya aktarımı
+sağlayan protokoldür.</p>
+<p>Genellikle TCP 22 kullanır.</p>
+<div class="highlight"><pre><span></span><code>sftp<span class="w"> </span>user@192.168.1.10
+</code></pre></div>
+<h3 id="scp-secure-copy">SCP (Secure Copy)</h3>
+<p>SSH üzerinden dosya kopyalamak için
+kullanılan komuttur.</p>
+<p>Yerel bilgisayardan sunucuya:</p>
+<div class="highlight"><pre><span></span><code>scp<span class="w"> </span>app.zip<span class="w"> </span>user@192.168.1.10:/home/user/
+</code></pre></div>
+<p>Sunucudan yerel bilgisayara:</p>
+<div class="highlight"><pre><span></span><code>scp<span class="w"> </span>user@192.168.1.10:/home/user/app.log<span class="w"> </span>.
+</code></pre></div>
+<p>Modern OpenSSH sürümlerinde scp komutu
+varsayılan olarak SFTP protokolünü
+kullanabilir.</p>
+<h3 id="devops-ornegi_3">DevOps örneği</h3>
+<p>Bir sunucudaki log dosyasını kendi
+bilgisayarımıza indirip incelemek
+istiyoruz.</p>
+<p>SCP veya SFTP kullanabiliriz.</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>FTP</th>
+<th>SFTP</th>
+<th>SCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Şifreli aktarım</td>
+<td>Hayır</td>
+<td>Evet</td>
+<td>Evet</td>
+</tr>
+<tr>
+<td>Yaygın port</td>
+<td>21 (kontrol)</td>
+<td>22</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Kullanım</td>
+<td>Eski sistemler</td>
+<td>Dosya yönetimi</td>
+<td>Dosya kopyalama</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Önemli</p>
+<p>SFTP, FTP'nin şifrelenmiş hali değildir.</p>
+<p>SSH tabanlı farklı bir protokoldür.</p>
+<p>FTPS ise FTP'nin TLS ile korunan halidir.</p>
+</div>
+<hr />
+<h2 id="14-ntp-nedir">14. NTP nedir?</h2>
+<p>NTP (Network Time Protocol),
+cihazların sistem saatlerini eşitlemek
+için kullanılan protokoldür.</p>
+<p>Varsayılan port: UDP 123</p>
+<h3 id="devops-icin-neden-onemlidir">DevOps için neden önemlidir?</h3>
+<p>Bir sistemde birden fazla sunucu,
+container ve servis çalışabilir.</p>
+<p>Bu sistemlerin saatleri farklıysa:</p>
+<ul>
+<li>Log kayıtlarını karşılaştırmak zorlaşır.</li>
+<li>TLS sertifikası doğrulaması bozulabilir.</li>
+<li>Token geçerlilik kontrolleri hata verebilir.</li>
+<li>Monitoring verileri yanlış zamanlarla
+  ilişkilendirilebilir.</li>
+</ul>
+<h3 id="gercek-devops-senaryosu_2">Gerçek DevOps senaryosu</h3>
+<p>Bir uygulama saat 14:00'te hata veriyor.</p>
+<p>Ancak veritabanı sunucusunun saati
+5 dakika geride.</p>
+<p>İki sistemin loglarını karşılaştırırken
+olayın gerçek sırasını anlamak zorlaşır.</p>
+<p>Linux sistem saatini kontrol etmek için:</p>
+<div class="highlight"><pre><span></span><code>timedatectl
+</code></pre></div>
+<p>Chrony kullanılan sistemlerde:</p>
+<div class="highlight"><pre><span></span><code>chronyc<span class="w"> </span>tracking
+chronyc<span class="w"> </span>sources
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Akılda kalsın</p>
+<p>NTP sadece saatin doğru görünmesi
+için değil, dağıtık sistemlerin
+düzgün çalışması için de önemlidir.</p>
+</div>
+<hr />
+<h2 id="15-smtp-nedir">15. SMTP nedir?</h2>
+<p>SMTP (Simple Mail Transfer Protocol),
+e-posta göndermek için kullanılan
+bir protokoldür.</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP 25</td>
+<td>Sunucular arası e-posta aktarımı</td>
+</tr>
+<tr>
+<td>TCP 587</td>
+<td>E-posta gönderimi (submission)</td>
+</tr>
+<tr>
+<td>TCP 465</td>
+<td>Implicit TLS ile submission</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devops-ornegi_4">DevOps örneği</h3>
+<p>Bir sunucunun CPU kullanımı çok yükseldi.</p>
+<p>Monitoring sistemi yöneticilere
+e-posta ile alarm gönderebilir.</p>
+<div class="highlight"><pre><span></span><code>Server
+  |
+  v
+Monitoring System
+  |
+  v
+SMTP Server
+  |
+  v
+DevOps Engineer
+</code></pre></div>
+<p>SMTP'nin ayrıntılı yönetimi başlangıç
+seviyesinde zorunlu değildir.</p>
+<p>Ne işe yaradığını bilmek yeterlidir.</p>
+<hr />
+<h2 id="16-health-check-nedir">16. Health Check nedir?</h2>
+<p>Health Check, bir uygulamanın çalışıp
+çalışmadığını kontrol etmek için
+kullanılan mekanizmadır.</p>
+<p>Örneğin bir uygulamada:</p>
+<div class="highlight"><pre><span></span><code>GET /health
+</code></pre></div>
+<p>endpoint'i bulunabilir.</p>
+<p>Uygulama sağlıklıysa:</p>
+<div class="highlight"><pre><span></span><code>HTTP 200 OK
+</code></pre></div>
+<p>yanıtı döndürebilir.</p>
+<h3 id="devops-ornegi_5">DevOps örneği</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>http://localhost:8000/health
+</code></pre></div>
+<p>Bu komut HTTP status code değerini
+görüntüler.</p>
+<p>Health check mekanizmaları:</p>
+<ul>
+<li>Docker.</li>
+<li>Kubernetes.</li>
+<li>Load Balancer.</li>
+<li>Monitoring sistemleri.</li>
+<li>CI/CD pipeline'ları.</li>
+</ul>
+<p>gibi alanlarda kullanılabilir.</p>
+<div class="admonition warning">
+<p class="admonition-title">Önemli</p>
+<p>Bir endpoint'in 200 dönmesi,
+uygulamanın tüm özelliklerinin
+sorunsuz çalıştığını kanıtlamaz.</p>
+<p>Health check kapsamı doğru
+tasarlanmalıdır.</p>
+</div>
+<hr />
+<h2 id="17-mini-lab-http-status-codes">17. Mini Lab — HTTP Status Codes</h2>
+<p>Python kurulu bir Linux veya WSL
+ortamında uygulanabilir.</p>
+<h3 id="adm-1-test-klasoru-olustur">Adım 1: Test klasörü oluştur</h3>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>http-lab
+<span class="nb">cd</span><span class="w"> </span>http-lab
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Hello DevOps"</span><span class="w"> </span>&gt;<span class="w"> </span>index.html
+</code></pre></div>
+<h3 id="adm-2-http-server-baslat">Adım 2: HTTP server başlat</h3>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1
+</code></pre></div>
+<h3 id="adm-3-yeni-terminal-ac">Adım 3: Yeni terminal aç</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/index.html
+</code></pre></div>
+<p>Beklenen sonuç:</p>
+<div class="highlight"><pre><span></span><code>HTTP/1.0 200 OK
+</code></pre></div>
+<h3 id="adm-4-olmayan-dosyay-iste">Adım 4: Olmayan dosyayı iste</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/missing.html
+</code></pre></div>
+<p>Beklenen sonuç:</p>
+<div class="highlight"><pre><span></span><code>HTTP/1.0 404 File not found
+</code></pre></div>
+<h3 id="adm-5-yalnzca-header-bilgilerini-al">Adım 5: Yalnızca header bilgilerini al</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8000/index.html
+</code></pre></div>
+<h3 id="adm-6-baglant-ayrntlarn-incele">Adım 6: Bağlantı ayrıntılarını incele</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-v<span class="w"> </span>http://127.0.0.1:8000/index.html
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Bu deneyde ne öğrendik?</p>
+<p>HTTP request ve response mantığını,
+status code değerlerini ve curl
+komutunun kullanımını gözlemledik.</p>
+<p>Test bittikten sonra Ctrl+C ile
+HTTP server'ı durdurabiliriz.</p>
+</div>
+<hr />
+<h2 id="18-sozlu-mulakat-sorular">18. Sözlü Mülakat Soruları</h2>
+<details class="question">
+<summary>HTTP ve HTTPS arasındaki fark nedir?</summary>
+<p>HTTPS, HTTP iletişimini TLS ile korur.
+Gizlilik, veri bütünlüğü ve sunucu
+kimlik doğrulaması sağlar.</p>
+</details>
+<details class="question">
+<summary>HTTP ve HTTPS hangi portları kullanır?</summary>
+<p>Varsayılan olarak HTTP 80,
+HTTPS 443 kullanır.</p>
+</details>
+<details class="question">
+<summary>401 ve 403 arasındaki fark nedir?</summary>
+<p>401, geçerli kimlik doğrulama
+bilgilerinin bulunmadığını belirtir.</p>
+<p>403, server'ın erişime izin
+vermediğini belirtir.</p>
+</details>
+<details class="question">
+<summary>502 ve 504 arasındaki fark nedir?</summary>
+<p>502, gateway'in upstream'den geçerli
+bir yanıt alamadığını belirtir.</p>
+<p>504, upstream'in zamanında yanıt
+vermediğini belirtir.</p>
+</details>
+<details class="question">
+<summary>TLS ne işe yarar?</summary>
+<p>Ağ iletişiminde gizlilik, veri
+bütünlüğü ve kimlik doğrulama sağlar.</p>
+</details>
+<details class="question">
+<summary>TLS Termination nedir?</summary>
+<p>TLS bağlantısının proxy veya load
+balancer gibi bir bileşen üzerinde
+sonlandırılmasıdır.</p>
+</details>
+<details class="question">
+<summary>SSH ne işe yarar?</summary>
+<p>Uzak sistemlere güvenli bağlantı
+kurmayı ve yönetim işlemleri
+gerçekleştirmeyi sağlar.</p>
+</details>
+<details class="question">
+<summary>SSH hangi portu kullanır?</summary>
+<p>Varsayılan olarak TCP 22.</p>
+</details>
+<details class="question">
+<summary>Private key GitHub'a yüklenebilir mi?</summary>
+<p>Hayır. Private key gizli tutulmalıdır.</p>
+</details>
+<details class="question">
+<summary>SSH Tunnel ne işe yarar?</summary>
+<p>Ağ trafiğinin SSH üzerinden
+şifreli şekilde taşınmasını sağlar.</p>
+</details>
+<details class="question">
+<summary>DHCP ne işe yarar?</summary>
+<p>Cihazlara IP adresi ve diğer ağ
+yapılandırmalarını otomatik sağlar.</p>
+</details>
+<details class="question">
+<summary>DORA nedir?</summary>
+<p>Discover, Offer, Request ve
+Acknowledge aşamalarından oluşan
+yaygın DHCP adres alma sürecidir.</p>
+</details>
+<details class="question">
+<summary>FTP ve SFTP arasındaki fark nedir?</summary>
+<p>Standart FTP şifrelenmez.</p>
+<p>SFTP, SSH üzerinden güvenli
+dosya aktarımı sağlar.</p>
+</details>
+<details class="question">
+<summary>NTP DevOps için neden önemlidir?</summary>
+<p>Sunucuların saatlerini eşitleyerek
+log, monitoring ve güvenlik
+işlemlerinin tutarlı çalışmasına
+yardımcı olur.</p>
+</details>
+<details class="question">
+<summary>Health Check nedir?</summary>
+<p>Uygulamanın sağlık durumunu
+belirlemek için kullanılan
+kontrol mekanizmasıdır.</p>
+</details>
+<details class="question">
+<summary>curl -I komutu ne yapar?</summary>
+<p>HTTP için HEAD isteği göndererek
+yanıt başlıklarını gösterir.</p>
+</details>
+<details class="question">
+<summary>curl -v komutu ne yapar?</summary>
+<p>Bağlantı ve protokol ayrıntılarını
+görüntüler.</p>
+</details>
+<hr />
+<h2 id="quick-reference-hap-bilgiler">Quick Reference — Hap Bilgiler</h2>
+<table>
+<thead>
+<tr>
+<th>Protokol</th>
+<th>Varsayılan / yaygın port</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>80</td>
+<td>Web iletişimi</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>443</td>
+<td>TLS ile korunan web iletişimi</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td>TCP 22</td>
+<td>Uzak sunucu yönetimi</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>TCP/UDP 53</td>
+<td>İsim çözümleme</td>
+</tr>
+<tr>
+<td>DHCPv4</td>
+<td>UDP 67/68</td>
+<td>Otomatik IP yapılandırması</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>TCP 21</td>
+<td>Dosya aktarımı (kontrol)</td>
+</tr>
+<tr>
+<td>SFTP</td>
+<td>TCP 22</td>
+<td>Güvenli dosya aktarımı</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>UDP 123</td>
+<td>Zaman senkronizasyonu</td>
+</tr>
+<tr>
+<td>SMTP</td>
+<td>TCP 25/465/587</td>
+<td>E-posta gönderimi</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Görevi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl -I</td>
+<td>HTTP başlıklarını inceleme</td>
+</tr>
+<tr>
+<td>curl -v</td>
+<td>Bağlantı ayrıntılarını inceleme</td>
+</tr>
+<tr>
+<td>curl -i</td>
+<td>Header ve response body görüntüleme</td>
+</tr>
+<tr>
+<td>ssh user@IP</td>
+<td>Uzak sunucuya bağlanma</td>
+</tr>
+<tr>
+<td>ssh-keygen</td>
+<td>SSH anahtarı oluşturma</td>
+</tr>
+<tr>
+<td>scp</td>
+<td>Dosya kopyalama</td>
+</tr>
+<tr>
+<td>openssl s_client</td>
+<td>TLS bağlantısını inceleme</td>
+</tr>
+<tr>
+<td>timedatectl</td>
+<td>Sistem saatini kontrol etme</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition success">
+<p class="admonition-title">DevOps için mutlaka öğren</p>
+<p>HTTP request-response mantığı.</p>
+<p>HTTP status codes.</p>
+<p>Özellikle 401, 403, 404, 500,
+502, 503 ve 504 hataları.</p>
+<p>HTTPS ve TLS.</p>
+<p>SSH ve SSH Key Authentication.</p>
+<p>SSH Tunnel.</p>
+<p>curl komutunun kullanımı.</p>
+<p>Health Check mantığı.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

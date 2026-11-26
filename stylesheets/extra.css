@@ -1,0 +1,700 @@
+/* ==========================================
+   DARK CHERRY THEME
+   Network Notes - Custom MkDocs Design
+   ========================================== */
+
+
+/* ==========================================
+   1. ANA RENK PALETİ
+   ========================================== */
+
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+
+  --md-primary-fg-color: #13080C;
+  --md-primary-fg-color--light: #261017;
+  --md-primary-fg-color--dark: #0D0508;
+
+  --md-primary-bg-color: #F4E7E9;
+  --md-accent-fg-color: #E995AC;
+
+  --md-default-bg-color: #13080C;
+  --md-default-fg-color: #F4E7E9;
+  --md-default-fg-color--light: #B39CA3;
+  --md-default-fg-color--lighter: #806870;
+  --md-default-fg-color--lightest: #38242C;
+
+  --md-typeset-color: #F4E7E9;
+  --md-typeset-a-color: #E995AC;
+
+  --md-code-bg-color: #261017;
+  --md-code-fg-color: #F4E7E9;
+
+  --md-footer-bg-color: #13080C;
+  --md-footer-bg-color--dark: #0D0508;
+
+  --cherry-background: #13080C;
+  --cherry-surface: #1D1015;
+  --cherry-border: #59303F;
+  --cherry-pink: #E995AC;
+  --cherry-text: #F4E7E9;
+  --cherry-muted: #B39CA3;
+  --cherry-hover: #301820;
+  --cherry-active: #482030;
+}
+
+
+/* ==========================================
+   2. SAYFA ARKA PLANI
+   ========================================== */
+
+body {
+  background-color: var(--cherry-background);
+}
+
+.md-main {
+  background-color: var(--cherry-background);
+}
+
+
+/* ==========================================
+   3. ÜST MENÜ
+   ========================================== */
+
+.md-header {
+  background-color: var(--cherry-background);
+  color: var(--cherry-text);
+  box-shadow: none;
+  border-bottom: 1px solid #38242C;
+}
+
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.md-header__button {
+  color: var(--cherry-text);
+}
+
+.md-tabs {
+  background-color: var(--cherry-background);
+  color: var(--cherry-text);
+}
+
+
+/* ==========================================
+   4. İÇERİK BAŞLIKLARI
+   ========================================== */
+
+.md-typeset h1 {
+  color: var(--cherry-text);
+  font-weight: 500;
+  letter-spacing: -1.2px;
+  line-height: 1.25;
+}
+
+.md-typeset h2 {
+  color: var(--cherry-pink);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.md-typeset h3 {
+  color: var(--cherry-pink);
+  font-weight: 500;
+}
+
+.md-typeset h4 {
+  color: #F1B4C5;
+  font-weight: 500;
+}
+
+.md-typeset p {
+  line-height: 1.75;
+}
+
+.md-typeset hr {
+  border-color: #38242C;
+}
+
+
+/* ==========================================
+   5. BAĞLANTILAR
+   ========================================== */
+
+.md-typeset a {
+  color: var(--cherry-pink);
+  transition: color 0.2s ease;
+}
+
+.md-typeset a:hover {
+  color: #FFC1D2;
+}
+
+
+/* ==========================================
+   6. NAVİGASYON - GENEL
+   ========================================== */
+
+.md-nav__title {
+  color: var(--cherry-pink);
+  font-weight: 600;
+}
+
+.md-nav__link {
+  color: var(--cherry-muted);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.md-nav__link:hover {
+  color: var(--cherry-text);
+}
+
+.md-nav__link--active {
+  color: var(--cherry-pink) !important;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   7. SOL MENÜ - MASAÜSTÜ
+   ========================================== */
+
+@media screen and (min-width: 76.25em) {
+
+  /* Menü çerçevesi */
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background-color: var(--cherry-surface);
+    border: 1px solid var(--cherry-border);
+    border-radius: 12px;
+
+    padding: 9px 5px;
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: #59303F transparent;
+  }
+
+  /* Menü iç boşlukları */
+
+  .md-sidebar--primary .md-sidebar__inner {
+    padding-right: 0;
+  }
+
+  .md-sidebar--primary .md-nav__item {
+    padding: 0 5px;
+  }
+
+  /* İç içe menülerin boşlukları */
+
+  .md-sidebar--primary .md-nav__item .md-nav__item {
+    padding-left: 5px;
+    padding-right: 0;
+  }
+
+  /* Menü başlıkları */
+
+  .md-sidebar--primary .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--cherry-pink);
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    padding: 5px 8px 9px;
+  }
+
+  /* Menü bağlantıları */
+
+  .md-sidebar--primary .md-nav__link {
+    font-size: 0.68rem;
+    line-height: 1.45;
+
+    margin-top: 2px;
+    padding: 4px 6px;
+
+    border-radius: 6px;
+    color: #C8B0B8;
+
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Fare ile üzerine gelindiğinde */
+
+  .md-sidebar--primary .md-nav__link:hover {
+    background-color: var(--cherry-hover);
+    color: #F2A8BF;
+  }
+
+  /* Açık olan sayfa */
+
+  .md-sidebar--primary .md-nav__link--active {
+    background-color: var(--cherry-active);
+    color: #F2A8BF !important;
+    font-weight: 600;
+  }
+
+  /* Ana kategori başlıkları */
+
+  .md-sidebar--primary .md-nav__item--section
+  > .md-nav__link {
+    color: var(--cherry-pink);
+    font-weight: 600;
+    margin-top: 8px;
+    margin-bottom: 3px;
+  }
+
+  /* Menü kaydırma çubuğu */
+
+  .md-sidebar--primary
+  .md-sidebar__scrollwrap::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .md-sidebar--primary
+  .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+    background-color: #59303F;
+    border-radius: 10px;
+  }
+
+  .md-sidebar--primary
+  .md-sidebar__scrollwrap::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+}
+
+
+/* ==========================================
+   8. SAĞ MENÜ - İÇİNDEKİLER
+   ========================================== */
+
+@media screen and (min-width: 60em) {
+
+  .md-sidebar--secondary .md-sidebar__inner {
+    border-left: 1px solid #59303F;
+    padding-left: 14px;
+  }
+
+  .md-sidebar--secondary .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--cherry-pink);
+    font-weight: 600;
+    font-size: 0.72rem;
+  }
+
+  .md-sidebar--secondary .md-nav__link {
+    font-size: 0.67rem;
+    line-height: 1.5;
+    color: var(--cherry-muted);
+  }
+
+  .md-sidebar--secondary .md-nav__link:hover {
+    color: #FFC1D2;
+  }
+
+  .md-sidebar--secondary .md-nav__link--active {
+    color: var(--cherry-pink) !important;
+    font-weight: 600;
+  }
+
+}
+
+
+/* ==========================================
+   9. ANA SAYFA GİRİŞ ALANI
+   ========================================== */
+
+.home-intro {
+  padding: 45px 0 30px;
+}
+
+.home-intro .eyebrow {
+  color: var(--cherry-pink);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.home-intro h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 20px 0;
+}
+
+.home-intro p {
+  color: var(--cherry-muted);
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+
+/* ==========================================
+   10. ANA SAYFA KARTLARI
+   ========================================== */
+
+.md-typeset .grid.cards {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  );
+
+  gap: 20px;
+}
+
+.md-typeset .grid.cards > ul {
+  gap: 20px;
+}
+
+.md-typeset .grid.cards > ul > li {
+  background-color: #F4E7E9;
+  color: #38242C;
+
+  border: 1px solid #E5CDD4;
+  border-radius: 18px;
+
+  padding: 26px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Kart başlıkları */
+
+.md-typeset .grid.cards > ul > li strong {
+  color: #261017;
+  font-size: 1.1em;
+}
+
+/* Kart açıklamaları */
+
+.md-typeset .grid.cards > ul > li p {
+  color: #38242C;
+  line-height: 1.7;
+}
+
+/* Kart bağlantıları */
+
+.md-typeset .grid.cards > ul > li a {
+  color: #963D59;
+  font-weight: 600;
+}
+
+.md-typeset .grid.cards > ul > li a:hover {
+  color: #6F2940;
+}
+
+/* Kart ayırıcı çizgileri */
+
+.md-typeset .grid.cards > ul > li hr {
+  border-color: #DCC4CC;
+}
+
+/* Kart hover efekti */
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: #E995AC;
+
+  box-shadow:
+    0 8px 25px rgba(233, 149, 172, 0.10);
+
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   11. KOD BLOKLARI
+   ========================================== */
+
+.md-typeset pre {
+  border: 1px solid #38242C;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.md-typeset pre > code {
+  border-radius: 10px;
+}
+
+.md-typeset code {
+  border-radius: 5px;
+}
+
+.md-typeset :not(pre) > code {
+  background-color: #301820;
+  color: #F2B5C6;
+  padding: 2px 5px;
+}
+
+.md-clipboard {
+  color: var(--cherry-muted);
+}
+
+.md-clipboard:hover {
+  color: var(--cherry-pink);
+}
+
+
+/* ==========================================
+   12. TABLOLAR
+   ========================================== */
+
+.md-typeset table:not([class]) {
+  background-color: #1D0E14;
+  border: 1px solid #38242C;
+  border-radius: 10px;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #301820;
+  color: var(--cherry-pink);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  border-color: #38242C;
+}
+
+.md-typeset table:not([class]) tr:hover {
+  background-color: #261017;
+}
+
+
+/* ==========================================
+   13. BİLGİ VE UYARI KUTULARI
+   ========================================== */
+
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: #1D1015;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-weight: 600;
+}
+
+.md-typeset details {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   14. ALINTILAR
+   ========================================== */
+
+.md-typeset blockquote {
+  border-left: 3px solid #963D59;
+  color: #C8B0B8;
+  padding-left: 16px;
+}
+
+
+/* ==========================================
+   15. BUTONLAR
+   ========================================== */
+
+.md-typeset .md-button {
+  border-radius: 30px;
+  border-color: var(--cherry-pink);
+  color: var(--cherry-pink);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.md-typeset .md-button--primary {
+  background-color: var(--cherry-pink);
+  color: var(--cherry-background);
+}
+
+.md-typeset .md-button:hover {
+  background-color: var(--cherry-text);
+  border-color: var(--cherry-text);
+  color: var(--cherry-background);
+}
+
+
+/* ==========================================
+   16. ARAMA KUTUSU
+   ========================================== */
+
+.md-search__form {
+  background-color: #261017;
+  border: 1px solid #38242C;
+  border-radius: 30px;
+}
+
+.md-search__input {
+  color: var(--cherry-text);
+}
+
+.md-search__input::placeholder {
+  color: var(--cherry-muted);
+}
+
+.md-search__icon {
+  color: var(--cherry-muted);
+}
+
+.md-search__output {
+  background-color: #1D1015;
+}
+
+.md-search-result__meta {
+  background-color: #261017;
+  color: var(--cherry-muted);
+}
+
+
+/* ==========================================
+   17. ALT BİLGİ
+   ========================================== */
+
+.md-footer {
+  background-color: var(--cherry-background);
+  border-top: 1px solid #38242C;
+}
+
+.md-footer-meta {
+  background-color: #0D0508;
+}
+
+.md-footer-meta__inner {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.md-copyright {
+  color: #B39CA3;
+}
+
+
+/* ==========================================
+   18. SEÇİLİ METİN
+   ========================================== */
+
+::selection {
+  background-color: var(--cherry-pink);
+  color: var(--cherry-background);
+}
+
+
+/* ==========================================
+   19. GENEL KAYDIRMA ÇUBUĞU
+   ========================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #68404E;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #963D59;
+}
+
+
+/* ==========================================
+   20. KLAVYE ERİŞİLEBİLİRLİĞİ
+   ========================================== */
+
+.md-nav__link:focus-visible,
+.md-typeset a:focus-visible,
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--cherry-pink);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   21. MOBİL UYUMLULUK
+   ========================================== */
+
+@media screen and (max-width: 76.249em) {
+
+  .md-nav--primary {
+    background-color: var(--cherry-background);
+  }
+
+  .md-nav--primary .md-nav__title {
+    background-color: var(--cherry-background);
+    color: var(--cherry-pink);
+  }
+
+  .md-typeset .grid.cards > ul > li {
+    padding: 22px;
+  }
+
+}
+
+@media screen and (max-width: 40em) {
+
+  .md-typeset h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.6px;
+  }
+
+  .md-typeset .grid.cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .md-typeset .grid.cards > ul > li {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .home-intro {
+    padding: 25px 0;
+  }
+
+}
+
+
+/* ==========================================
+   22. HAREKET AZALTMA TERCİHİ
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .md-nav__link,
+  .md-typeset a,
+  .md-typeset .md-button,
+  .md-typeset .grid.cards > ul > li {
+    transition: none;
+  }
+
+  .md-typeset .grid.cards > ul > li:hover {
+    transform: none;
+  }
+
+}
+
+
+/* ==========================================
+   END OF DARK CHERRY THEME
+   ========================================== */
